@@ -1,4 +1,6 @@
-# AURA Lab — Logo & Marks
+# AURA Lab: Logo and Marks (retired)
+
+The mark, palette, and lockups below are the lab's own earlier identity, retired on 2026-09-07 under SIUE's Visual Identity Requirements; the files are in `_retired-2026-09/`. Do not use or restore them. The current marks and rules are in `BRAND-PENDING-UMC.md` at the repository root.
 
 A vector identity for the **"Instrument, in warm paper"** system (see `DESIGN-NOTES.md`).
 Everything here is drawn from what the lab does, not decoration.
