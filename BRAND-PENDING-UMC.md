@@ -16,6 +16,8 @@
 
    So the secondary wordmark is allowed for avatars and profile icons. It is not approved for the social card.
 
+6. **2026-12-22, Crosby, on the share image proof** (the AURA Lab signature line lockup, `1_color_white` on SIUE Red, 1200 x 630), quoted: "Approved to move forward with."
+
 The master files are not in this repository. They are kept as received at `O:\20-research\aura-lab\brand\umc-marks-2026-12-09\` (secondary wordmark) and `O:\80-service-hr\service\siue-brand-guidelines\aura-lab\signature-line-2026-12-14\` (signature line lockup).
 
 ## What is in place
@@ -24,7 +26,8 @@ The master files are not in this repository. They are kept as received at `O:\20
 |---|---|
 | `src/components/Nav.astro` | Official signature line, upper left, linking to siue.edu. Black on light, white on dark. Unchanged by the 2026-12 deliveries. |
 | `public/img/siue-signature-line-*.png` | Official artwork, unmodified, from the UMC wordmarks download page. Never redraw, recolor, or crop. |
-| `public/og-card.png` (social card, 1200 x 630) | SIUE's single E on its own red field, live since 2026-10-16. Kept on the owner's 2026-10-16 ruling that a social card is the same purpose as the favicon; Harris's approval names browser tab and app icons. Under review (see Pending). |
+| `public/og-card-signature-line.png` (social card, 1200 x 630) | UMC's AURA Lab signature line lockup, digital `1_color_white`, scaled to 90% on SIUE Red `#E5182D`. Approved by UMC on 2026-12-22. The margins are at least 130 px; the required clear space is 114 px (VIR p. 19). |
+| `public/og-card.png` | The earlier card, SIUE's single E. No page points to it. It stays so that links already shared keep their image. |
 | GitHub organization avatar | The AURA LAB secondary wordmark, digital `1_color_white` on SIUE Red `#E5182D`, 500 x 500. Allowed by UMC on 2026-12-22 for avatars and profile icons. The owner uploads it in the organization settings. |
 | R Companion listing image (`media/icon.png` in AURA-Lab-SIUE/r-companion) | The same artwork at 128 x 128, allowed on the same terms. It reaches the extension stores with the next release after 0.7.6. |
 | Favicon, `icon-32.png`, `apple-touch-icon.png`, manifest icons | SIUE's single E, unchanged. Approved by Keith Harris on 2026-09-14 for browser tab and app icons; every size is a downscale of the official SIUE Android app icon at 512 px (masters at `O:\80-service-hr\service\masscomm-website-redesign\siue-brand-e\`). The lockup is not legible at these sizes. |
@@ -48,8 +51,7 @@ The master files are not in this repository. They are kept as received at `O:\20
 
 | Item | State | What moves it |
 |---|---|---|
-| Social card (`public/og-card.png`) | The E stays live; the secondary wordmark is not used here | The owner's choice of artwork. UMC suggests the AURA Lab signature line lockup. The guide (p. 7) points units to the University signature line for marketing and communications materials. |
-| AURA Lab signature line lockup | Supplied by UMC on 2026-12-14; not used on the site | A use for it, then a proof to UMC. Its clear space is the height of the two SIUE lines, on every side (VIR p. 19). |
+| AURA Lab signature line lockup | Used on the social card only | Any other use needs its own proof to UMC. Its clear space is the height of the two SIUE lines, on every side (VIR p. 19). |
 
 ## Color rule, from UMC directly
 
