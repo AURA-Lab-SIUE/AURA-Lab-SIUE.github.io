@@ -28,6 +28,8 @@ interface Props {
 const { title, description, current, updated } = Astro.props;
 ---
 <BaseLayout title={title} description={description} current={current}>
+  {/* Course pages stay out of search; students reach them from Blackboard. */}
+  <meta slot="head" name="robots" content="noindex" />
   <div class="container-page syl-wrap py-10 md:py-14">
     <slot />
     {updated && (

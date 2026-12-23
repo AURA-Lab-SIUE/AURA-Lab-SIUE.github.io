@@ -1,4 +1,4 @@
-import { cp, mkdir } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
@@ -65,6 +65,9 @@ await mkdir(dist, { recursive: true });
 // versioning but not served — e.g. masscomm-preview/_source).
 const isSource = (p) => /[\\/]_source([\\/]|$)/.test(p);
 
+// Nor the working files HTTrack left beside the student portfolios (cookies, logs, its page cache).
+const isLeftover = (p) => /[\\/](hts-cache|hts-log\.txt|cookies\.txt|[^\\/]+\.whtt)([\\/]|$)/.test(p);
+
 for (const item of items) {
   const src = path.join(root, item);
   if (!existsSync(src)) {
@@ -72,6 +75,34 @@ for (const item of items) {
     continue;
   }
   const dst = path.join(dist, item);
-  await cp(src, dst, { recursive: true, filter: (s) => !isSource(s) });
+  await cp(src, dst, { recursive: true, filter: (s) => !isSource(s) && !isLeftover(s) });
   console.log(`copied: ${item}`);
+}
+
+// Served, but kept out of search: a mock-up of the department site, former students' own work, and
+// one section's class slides. Each page needs the tag itself, because GitHub Pages cannot send an
+// X-Robots-Tag header. Never add these paths to a robots.txt Disallow for every crawler: a crawler
+// that cannot fetch the page never sees the tag.
+const NOINDEX = ['masscomm-preview', 'sample-portfolios', 'fst101/decks'];
+const TAG = '<meta name="robots" content="noindex">';
+
+async function addNoindex(dir) {
+  let n = 0;
+  for (const e of await readdir(dir, { withFileTypes: true, recursive: true })) {
+    if (!e.isFile() || !/\.html?$/i.test(e.name)) continue;
+    const file = path.join(e.parentPath ?? e.path, e.name);
+    // latin1 keeps every byte as it was; some of the student pages are not UTF-8.
+    const html = await readFile(file, 'latin1');
+    if (/<meta[^>]+name=["']?robots["']?[^>]*noindex/i.test(html)) continue;
+    const at = html.match(/<head(\s[^>]*)?>/i) ?? html.match(/<html(\s[^>]*)?>/i) ?? html.match(/<!doctype[^>]*>/i);
+    const i = at ? at.index + at[0].length : 0;
+    await writeFile(file, html.slice(0, i) + TAG + html.slice(i), 'latin1');
+    n += 1;
+  }
+  return n;
+}
+
+for (const d of NOINDEX) {
+  const dir = path.join(dist, d);
+  if (existsSync(dir)) console.log(`noindex: ${d} (${await addNoindex(dir)} pages)`);
 }

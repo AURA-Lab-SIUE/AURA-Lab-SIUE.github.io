@@ -1,4 +1,47 @@
+# Search engines and link previews are welcome. So are assistants that fetch a page to cite it.
+# AI-training crawlers may read only the paths allowed below.
+
+User-agent: __usage_ai-training
+Allow: /$
+Allow: /index.html
+Allow: /info/
+Allow: /people/
+Allow: /research/
+Allow: /publications/
+Allow: /software/
+Allow: /collaborate/
+Allow: /join/
+Allow: /v2v/
+Allow: /v2v-r/
+Disallow: /v2v/audio/
+Disallow: /
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: MistralAI-Training
+User-agent: Bytespider
+Allow: /$
+Allow: /index.html
+Allow: /info/
+Allow: /people/
+Allow: /research/
+Allow: /publications/
+Allow: /software/
+Allow: /collaborate/
+Allow: /join/
+Allow: /v2v/
+Allow: /v2v-r/
+Disallow: /v2v/audio/
+Disallow: /
+
 User-agent: *
 Allow: /
 
-Sitemap: https://aura-lab-siue.github.io/sitemap-index.xml
+Sitemap: https://aura-lab.siue.edu/sitemap-index.xml
+Sitemap: https://aura-lab.siue.edu/v2v/sitemap.xml
+Sitemap: https://aura-lab.siue.edu/v2v-hub/sitemap.xml

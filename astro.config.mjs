@@ -7,5 +7,5 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://aura-lab.siue.edu',
   output: 'static',
-  integrations: [tailwind({ applyBaseStyles: false }), sitemap(), react()],
+  integrations: [tailwind({ applyBaseStyles: false }), sitemap({ filter: (page) => !/\/(fst101|mc427)\//.test(page) }), react()],
 });
