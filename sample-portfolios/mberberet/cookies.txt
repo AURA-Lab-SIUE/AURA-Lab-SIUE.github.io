@@ -1,6 +1,0 @@
-# HTTrack Website Copier Cookie File
-# This file format is compatible with Netscape cookies
-mberberet15.wixsite.com	TRUE	/	FALSE	1999999999	XSRF-TOKEN	1735591990|WWLkGZlqTiLy
-mberberet15.wixsite.com	TRUE	/	FALSE	1999999999	SameSite	None
-mberberet15.wixsite.com	TRUE	/	FALSE	1999999999	ssr-caching	cache#desc=miss#varnish=miss#dc#desc=virginia-pub_g
-
