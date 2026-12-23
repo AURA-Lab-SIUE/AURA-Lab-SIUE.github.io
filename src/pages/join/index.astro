@@ -1,103 +1,91 @@
 ---
+import '../../styles/poster.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionDivider from '../../components/SectionDivider.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+
+const projects = (await getEntry('ongoing-projects', 'sheet'))!.data.entries;
+const branches = await Promise.all(
+  (await getCollection('questions'))
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(async (q) => {
+      const key = q.id.replace(/\.md$/, '');
+      return { key, ...q.data, Body: (await render(q)).Content, projects: projects.filter((p) => p.main === key) };
+    }),
+);
 ---
-<BaseLayout title="Collaborate" current="join"
-  description="Work with AURA Lab: co-authored research with researchers and students at any institution, and research partnerships with industry and community organizations.">
+<BaseLayout title="Join the lab" current="join" poster
+  description="AURA Lab studies four questions about people online: Avatars, Users, Relationships, and Affect. Each question is a branch, and each branch has projects that students can join.">
+  {/* Until this page took the address, /join/ was the Collaborate page. */}
+  <script is:inline slot="head">
+    if (location.pathname.indexOf('/join') === 0 && location.hash === '#working-with-the-lab') location.replace('/collaborate/' + location.hash);
+  </script>
 
-  <section class="container-page pt-24 pb-8">
-    <p class="text-muted uppercase tracking-ui text-sm">Collaborate with the lab</p>
-    <h1 class="font-display text-5xl md:text-7xl mt-4 leading-none">Collaborate.</h1>
-    <p class="mt-8 max-w-measure text-xl">
-      Researchers and students at any institution, and industry and community
-      partners, are welcome. Cross-institutional and remote collaboration are
-      normal. The lab works on questions, not on credentials.
-    </p>
-  </section>
+  <div class="poster-page">
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="poster" data-no-split>Join the lab</h1>
+        <p>AURA Lab studies four questions about people online: Avatars, Users, Relationships, and Affect. Each question is a branch of the lab’s work, and each branch has projects that students can join. You do not need research experience to start. Come with a question you care about, and be someone the rest of the project can rely on.</p>
+        <a class="btn" href="#joining">What joining means</a>
+      </div>
+    </section>
 
-  <SectionDivider kicker="Working with the lab" title="Who the lab works with." />
-  <section id="working-with-the-lab" class="container-page grid lg:grid-cols-3 gap-x-12 gap-y-10 max-w-page">
-    <article>
-      <h3 class="font-display text-2xl">Researchers</h3>
-      <p class="mt-3 text-muted max-w-measure">
-        The lab collaborates as co-authors on studies of virtual environments,
-        streaming platforms, computational methods, and virtual meetings. Alex
-        Leith also joins research teams that need computational content analysis,
-        livestream and platform data, or VR and AI communication methods.
-      </p>
-    </article>
-    <article>
-      <h3 class="font-display text-2xl">Industry and community partners</h3>
-      <p class="mt-3 text-muted max-w-measure">
-        Research partnerships that produce published work, with data handled under
-        the partner's privacy requirements.
-      </p>
-    </article>
-    <article>
-      <h3 class="font-display text-2xl">Students</h3>
-      <p class="mt-3 text-muted max-w-measure">
-        Students at SIUE and elsewhere collaborate on lab research as co-authors.
-        Funded student positions, when grants allow, are for students enrolled in
-        SIUE's Department of Mass Communications; students at other institutions are
-        funded only through their own institution's part in a shared grant. The lab
-        does not offer remote employment.
-      </p>
-    </article>
-  </section>
+    {branches.map(({ key, word, question, Body, projects }) => (
+      <section class="branch" id={key} aria-labelledby={`${key}-title`}>
+        <div class="wrap">
+          <h2 class="big" id={`${key}-title`}>{word}</h2>
+          <div class="about">
+            <p class="lead">{question}</p>
+            <Body />
+          </div>
+          <div>
+            <h3>Projects in this branch</h3>
+            <ul>{projects.map((p) => <li>{p.title}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+    ))}
 
-  <SectionDivider kicker="Common paths in" title="Where people plug in." />
-  <section class="container-page grid lg:grid-cols-2 gap-x-12 gap-y-10 max-w-page">
-    <article>
-      <h3 class="font-display text-2xl">Empirical work on existing data</h3>
-      <p class="mt-3 text-muted max-w-measure">
-        The lab maintains restricted-access corpora on Twitch chat behavior, VRChat-
-        adjacent Twitter discourse, and pandemic remote-work tweets. A focused
-        research question on one of these is a common starting point. Many
-        projects produce a conference paper inside a single semester.
-      </p>
-    </article>
-    <article>
-      <h3 class="font-display text-2xl">Methods & tool building</h3>
-      <p class="mt-3 text-muted max-w-measure">
-        Active codebases in R, Python, and web stacks (SvelteKit, Next.js,
-        TypeScript). TASS, GearOut, the v2v R package, the Mass Comm Careers
-        Dashboard: all welcome contributors.
-      </p>
-    </article>
-    <article>
-      <h3 class="font-display text-2xl">Conference co-authorship</h3>
-      <p class="mt-3 text-muted max-w-measure">
-        ICA, NCA, DiGRA, Meaningful XR, AoIR, HICSS, CHI. Most students who collaborate
-        with the lab have at least one of these on their CV before they finish.
-      </p>
-    </article>
-    <article>
-      <h3 class="font-display text-2xl">SIUE-specific (URCA, MA work)</h3>
-      <p class="mt-3 text-muted max-w-measure">
-        For students at SIUE: undergraduate research through URCA across multiple
-        departments (Mass Comm, Applied Communication Studies, Psychology,
-        Integrative Studies), MA thesis chairing in Mass Comm, and committee work
-        across the consortium.
-      </p>
-    </article>
-  </section>
-
-  <SectionDivider kicker="What the first conversation looks like" title="A workable question, honestly framed." />
-  <section class="container-page max-w-measure text-lg">
-    <p>
-      Bring a question, an interest, or a dataset. The first conversation is about
-      whether a project is workable and where the friction will be, not about
-      whether the idea is "good enough." Most workable projects don't start fully
-      formed. Most start with something specific you noticed.
-    </p>
-  </section>
-
-  <SectionDivider kicker="Reach out" title="Email is the fastest path." />
-  <section class="container-page max-w-measure">
-    <p class="text-lg">
-      <a href="mailto:aleith@siue.edu" class="link-underline text-accent-text">aleith@siue.edu</a>.
-      Short messages are fine. A sentence on who you are, a sentence on what
-      caught your interest, and a sentence on what you'd like to do is plenty.
-    </p>
-  </section>
+    <div class="terms">
+      <div class="wrap">
+        <section id="joining" aria-labelledby="joining-title">
+          <h2 id="joining-title">What joining means</h2>
+          <div>
+            <p>Joining the lab is less formal than an URCA position. You take part in one or more of the ongoing projects and work with the lab’s director, Alex Leith, and the other people on them. You learn a project’s methods by using them: reading the research behind it, following its coding instructions, and keeping careful notes on what you did. Funded student positions, when grants allow, are for students enrolled in SIUE’s Department of Mass Communications.</p>
+            <p>To ask about joining, email Leith at <a href="mailto:aleith@siue.edu">aleith@siue.edu</a>. Say which branch interests you and what you would like to learn.</p>
+          </div>
+        </section>
+        <section aria-labelledby="urca-title">
+          <h2 id="urca-title">URCA Assistants</h2>
+          <div>
+            <p>AURA Lab also hosts URCA Assistants through SIUE’s Undergraduate Research and Creative Activities program. Assistants work about six hours a week, in the AURA Lab (Dunham Hall 1017) or on Microsoft Teams. Some positions come with a $750 award for the semester and others are unpaid. Both kinds include an URCA contract and an expectation of reliability.</p>
+            <p>Applications for Spring 2027 closed on December 21, 2026. Students apply through the URCA program, not the lab: <a href="https://www.siue.edu/urca/">https://www.siue.edu/urca/</a>.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .poster-page .hero { padding-bottom: var(--s8); }
+  .poster { font-size: min(14.6vw, 24svh, 13rem); white-space: nowrap; }
+  .hero p { font-size: var(--t-lead); line-height: 1.45; max-width: 60ch; margin-top: var(--s4); }
+  .hero .btn { margin-top: var(--s4); }
+  .branch { padding-top: var(--s12); }
+  .branch .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s3) var(--s8); }
+  .branch h2 { grid-column: 1 / -1; border-top: 4px solid var(--black); padding-top: var(--s3); }
+  .about :global(p) { max-width: 62ch; }
+  .about :global(em) { font-style: italic; }
+  .branch .lead { font-size: var(--t-title); line-height: 1.3; font-weight: 700; margin-bottom: var(--s2); }
+  .branch h3 { font-size: 1.125rem; letter-spacing: 0; margin-bottom: var(--s1); }
+  .branch li { border-top: 1px solid var(--rule); padding: 12px 0; font-size: 1.25rem; line-height: 1.3; }
+  .terms { border-top: 16px solid var(--siue); margin-top: var(--s12); padding: var(--s12) 0; }
+  .terms .wrap { display: grid; gap: var(--s12); }
+  .terms section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s3) var(--s8); }
+  .terms p { max-width: 62ch; margin-bottom: var(--s2); }
+  @media (max-width: 900px) {
+    .branch .wrap, .terms section { grid-template-columns: minmax(0, 1fr); }
+    .branch { padding-top: var(--s8); }
+    .terms { margin-top: var(--s8); padding: var(--s8) 0; }
+  }
+</style>

@@ -138,7 +138,35 @@ const openSoftware = defineCollection({
   }),
 });
 
+// The four AURA questions. The file name is the key (avatars, users,
+// relationships, affect); the body is that branch's paragraph on /join/.
+const questions = defineCollection({
+  type: 'content',
+  schema: z.object({
+    word: z.string(),
+    order: z.number().int(),
+    question: z.string(),
+  }),
+});
+
+// The ongoing-project sheet on the front page and the lists on /join/.
+const QUESTION = z.enum(['avatars', 'users', 'relationships', 'affect']);
+const ongoingProjects = defineCollection({
+  type: 'data',
+  schema: z.object({
+    entries: z.array(z.object({
+      title: z.string(),
+      main: QUESTION,
+      also: z.array(QUESTION).default([]),
+    }).refine((p) => !p.also.includes(p.main) && new Set(p.also).size === p.also.length, {
+      message: '`also` must not repeat the main question or list one twice',
+    })).nonempty(),
+  }),
+});
+
 export const collections = {
+  questions,
+  'ongoing-projects': ongoingProjects,
   publications,
   projects,
   tools,

@@ -8,19 +8,22 @@ interface Props {
   title: string;
   description?: string;
   current?: string;
+  /** Front page and Join page: always light, with the plain header and footer. */
+  poster?: boolean;
 }
 
 const {
   title,
   description = 'AURA Lab at SIUE, studying the lived experience of platforms, games, and virtual worlds as social phenomena, and bringing methods to the questions that arise there.',
   current,
+  poster = false,
 } = Astro.props;
 
 const fullTitle = title === 'AURA Lab' ? title : `${title} · AURA Lab`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={poster ? 'light' : undefined} data-fixed-theme={poster ? 'light' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,9 +37,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
           var mc = document.querySelector('meta[name="theme-color"]');
           if (mc) mc.setAttribute('content', t === 'light' ? '#f6f3ec' : '#101113');
         }
-        try {
-          apply(localStorage.getItem('theme') || 'dark');
-        } catch (e) { apply('dark'); }
+        // A page that fixes its theme (data-fixed-theme) ignores the saved choice.
+        function choose() {
+          var t = document.documentElement.getAttribute('data-fixed-theme');
+          try { t = t || localStorage.getItem('theme'); } catch (e) {}
+          apply(t || 'dark');
+        }
+        choose();
         // Enable scroll-reveal (FOUC-safe: hides target elements before first paint).
         try {
           if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -44,9 +51,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
           }
         } catch (e) {}
         // Re-apply after Astro View Transitions swap the <head>.
-        document.addEventListener('astro:after-swap', function () {
-          try { apply(localStorage.getItem('theme') || 'dark'); } catch (e) {}
-        });
+        document.addEventListener('astro:after-swap', choose);
       })();
     </script>
     <link rel="canonical" href={canonical} />
@@ -77,11 +82,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:bg-brick focus:text-white focus:px-3 focus:py-2 focus:rounded">Skip to main content</a>
-    <Nav current={current} />
+    <Nav current={current} poster={poster} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer poster={poster} current={current} />
 
     <script>
       import { animate, stagger } from 'motion';

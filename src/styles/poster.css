@@ -1,0 +1,44 @@
+/* The front page and the Join page:
+   poster words on a black first screen, a white coding sheet below.
+   Everything sits under .poster-page, so no other page changes.
+   These two pages are always light (BaseLayout `poster`), so colors are the
+   approved palette by name, not the theme-switching aliases. */
+.poster-page {
+  --white: #ffffff; --black: #000000; --ink-2: #474747; --rule: #cdd0cf;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px; --s12: 96px; --s16: 128px;
+  --t-lead: 1.375rem; --t-title: 1.5rem;
+  background: var(--white); color: var(--black);
+  font-family: theme('fontFamily.sans'); font-size: 1.125rem; line-height: 1.55;
+}
+.poster-page .wrap, .topbar--poster > .container-page {
+  width: 100%; max-width: 1408px; margin-inline: auto; padding-inline: 48px;
+}
+.poster-page :is(h1, h2, h3) { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.poster-page h2 { font-size: clamp(2.25rem, 3.7vw, 3.25rem); line-height: 1.05; }
+.poster-page h2.big { font-size: clamp(2.75rem, 6.4vw, 5.5rem); line-height: 0.95; }
+.poster-page a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.poster-page :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 0; }
+.poster-page [hidden] { display: none !important; }
+
+.poster-page .btn {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--s3);
+  font-weight: 700; text-decoration: none;
+  background: var(--white); color: var(--black); border: 2px solid var(--white);
+}
+.poster-page .btn:hover { background: var(--black); color: var(--white); }
+
+.poster-page .hero { background: var(--black); color: var(--white); padding: var(--s6) 0; }
+.poster-page .poster {
+  font-weight: 800; line-height: 0.88; letter-spacing: -0.035em; margin-left: -0.04em;
+}
+
+@media (max-width: 900px) {
+  .poster-page .wrap, .topbar--poster > .container-page { padding-inline: 32px; }
+}
+@media (max-width: 640px) {
+  .poster-page .wrap, .topbar--poster > .container-page { padding-inline: 16px; }
+  .poster-page .hero { padding: var(--s4) 0 var(--s6); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.poster-page) { scroll-behavior: smooth; }
+}

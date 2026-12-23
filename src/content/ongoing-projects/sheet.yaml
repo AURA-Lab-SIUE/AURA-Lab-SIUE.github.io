@@ -1,0 +1,34 @@
+# The lab's ongoing projects, as shown on the front page and the Join page.
+# One entry per project:
+#   title  a general topic, not a paper title
+#   main   the one AURA question the project is filed under
+#   also   any other AURA questions it asks (never repeat the main one)
+# Questions: avatars | users | relationships | affect
+# Order here is the order on the page. Every count on the site comes from this file.
+
+entries:
+  # ---- Avatars ----
+  - { title: "Mirrors in social VR", main: avatars, also: [affect] }
+  - { title: "Avatars for research studies", main: avatars }
+  - { title: "The history of VRChat", main: avatars, also: [users, relationships] }
+  - { title: "Learning through play in virtual reality", main: avatars, also: [users] }
+
+  # ---- Users ----
+  - { title: "What autistic users find in VRChat", main: users, also: [avatars, relationships] }
+  - { title: "Identity tags and harassment on Twitch", main: users, also: [affect] }
+  - { title: "Twitch chat in 2018 and today", main: users }
+  - { title: "Critical fan communities", main: users, also: [relationships, affect] }
+  - { title: "Stream communities as donors", main: users, also: [relationships] }
+  - { title: "Player talk about No Man’s Sky", main: users, also: [affect] }
+
+  # ---- Relationships ----
+  - { title: "A book on parasocial relationships", main: relationships, also: [users, affect] }
+  - { title: "When a streamer breaks an audience’s trust", main: relationships, also: [users, affect] }
+  - { title: "Viewers and the online creators they watch", main: relationships, also: [users] }
+  - { title: "Loyalty policing in livestream communities", main: relationships, also: [users] }
+  - { title: "AI companions in the news", main: relationships, also: [users] }
+  - { title: "An AI helper for students learning data analysis", main: relationships, also: [users] }
+
+  # ---- Affect ----
+  - { title: "Parasocial grief", main: affect, also: [relationships] }
+  - { title: "Mirror anxiety in virtual reality", main: affect, also: [avatars] }

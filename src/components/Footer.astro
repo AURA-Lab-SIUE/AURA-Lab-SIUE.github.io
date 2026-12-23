@@ -1,13 +1,23 @@
 ---
+interface Props { poster?: boolean; current?: string }
+const { poster = false, current } = Astro.props;
 const year = new Date().getFullYear();
 const links = [
   { href: '/students/', label: 'New Students' },
-  { href: '/join/', label: 'Collaborate' },
+  { href: '/collaborate/', label: 'Collaborate' },
   { href: 'https://www.siue.edu/arts-and-sciences/mass-communications/', label: 'SIUE Mass Communications' },
   { href: 'https://github.com/AURA-Lab-SIUE', label: 'GitHub' },
   { href: 'mailto:aleith@siue.edu', label: 'aleith@siue.edu' },
 ];
 ---
+{poster ? (
+<footer class:list={['plain', { 'plain--black': current === 'join' }]}>
+  <div>
+    <p>AURA Lab, Department of Mass Communications, Southern Illinois University Edwardsville. Dunham Hall 1017.</p>
+    <p><a href="mailto:aleith@siue.edu">aleith@siue.edu</a></p>
+  </div>
+</footer>
+) : (
 <footer class="mt-32">
   <div class="brick-rule" aria-hidden="true"></div>
   <div class="container-page py-12 grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
@@ -29,8 +39,20 @@ const links = [
     </nav>
   </div>
 </footer>
+)}
 
 <style>
+  .plain { padding-block: 48px; background: var(--paper); color: var(--ink); font-family: theme('fontFamily.sans'); font-size: 1rem; }
+  .plain--black { background: var(--ink); color: var(--paper); }
+  .plain > div {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 48px;
+    max-width: 1408px; margin-inline: auto; padding-inline: 48px;
+  }
+  .plain p { max-width: none; }
+  .plain a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .plain a:focus-visible { outline: 3px solid currentColor; }
+  @media (max-width: 900px) { .plain > div { padding-inline: 32px; } }
+  @media (max-width: 640px) { .plain > div { padding-inline: 16px; } }
   .brick-rule { height: 2px; background: var(--brick); }
   .colo {
     font-family: theme('fontFamily.display');

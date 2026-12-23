@@ -35,6 +35,7 @@ AURA-Lab-SIUE.github.io/
 │   ├── components/         # Nav, Footer, FieldHero, PubItem, theories island (React), ...
 │   ├── pages/              # Astro routes (/, /framework, /research, /people,
 │   │                       #   /publications, /tools, /students, /news, /join,
+│   │                       #   /collaborate, /software,
 │   │                       #   /theories — the native constellation map)
 │   ├── content/            # YAML + Markdown content collections (Zod-validated)
 │   ├── data/               # theories.json + schema (the constellation data)

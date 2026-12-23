@@ -1,129 +1,201 @@
 ---
+import '../styles/poster.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FieldHero from '../components/FieldHero.astro';
-import SectionDivider from '../components/SectionDivider.astro';
-import ResearchAreaCard from '../components/ResearchAreaCard.astro';
-import PubItem from '../components/PubItem.astro';
-import { getEntry, getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
+import { asks, asksInWords, surnames, type QuestionKey } from '../lib/questions';
 
-const pubsEntry = await getEntry('publications', 'pubs');
-const recentPubs = [...(pubsEntry?.data.entries ?? [])]
-  .filter(p => p.featured || p.status === 'published')
-  .sort((a, b) => b.year - a.year)
-  .slice(0, 3);
+const questions = (await getCollection('questions'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((q) => ({ key: q.id.replace(/\.md$/, '') as QuestionKey, ...q.data }));
+const word = Object.fromEntries(questions.map((q) => [q.key, q.word])) as Record<QuestionKey, string>;
 
-// Dynamic content: newest news item, surfaced automatically on each build.
-const latestNews = (await getCollection('news'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())[0];
-const latestNewsDate = latestNews
-  ? latestNews.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-  : '';
+const projects = (await getEntry('ongoing-projects', 'sheet'))!.data.entries;
+const groups = questions.map((q) => ({ ...q, projects: projects.filter((p) => p.main === q.key) }));
 
-const dimensions = [
-  { word: 'Avatars',       blurb: 'How people show up when the body is rendered: embodiment and self-presentation in VR and virtual worlds.', href: '/framework/' },
-  { word: 'Users',         blurb: 'Who is in the room, and who gets left out: audiences, communities, identity tagging, and inclusion.', href: '/framework/' },
-  { word: 'Relationships', blurb: 'How connection forms across a screen: parasocial and interpersonal ties in mixed sync / async spaces.', href: '/framework/' },
-  { word: 'Affect',        blurb: 'What it feels like, measured honestly: emotion, presence, and well-being at corpus scale.', href: '/framework/' },
-];
+// The first three published works of the newest year, in the order of pubs.yaml.
+const published = (await getEntry('publications', 'pubs'))!.data.entries.filter((p) => p.status === 'published');
+const year = Math.max(...published.map((p) => p.year));
+const recent = published.filter((p) => p.year === year).slice(0, 3);
 ---
-<BaseLayout title="AURA Lab" current="home">
-  <FieldHero />
+<BaseLayout title="AURA Lab" current="home" poster>
+  <div class="poster-page">
+    <section class="hero" aria-label="AURA Lab">
+      <div class="wrap">
+        <h1 class="poster" data-no-split>
+          {questions.map((q) => <><a href={`#${q.key}`} data-hero-word={q.key}>{q.word}</a>{' '}</>)}
+        </h1>
+        <div class="side">
+          <p class="lab">AURA Lab</p>
+          <p class="lede">We study how people build relationships through livestreams, virtual reality, and AI systems.</p>
+          <a class="btn" href="/join/">Join the lab</a>
+          <p class="hint">Or choose a word to open its projects.</p>
+        </div>
+      </div>
+    </section>
 
-  <a id="below" tabindex="-1"></a>
+    <section class="research" id="research" aria-labelledby="research-title" data-filter-root>
+      <div class="wrap">
+        <div class="shead">
+          <h2 class="big" id="research-title" data-filter-title>Ongoing projects</h2>
+          <p data-filter-question hidden></p>
+          <p role="status" data-filter-status>{projects.length} projects, each with one main question and any others it asks.</p>
+          <button type="button" class="showall" data-filter-all hidden>Show all {projects.length} projects</button>
+        </div>
+        <div class="filter" role="group" aria-label="Show projects by question" data-filter-bar hidden>
+          <button type="button" data-question="" aria-pressed="true">All</button>
+          {questions.map((q) => <button type="button" data-question={q.key} aria-pressed="false">{q.word}</button>)}
+        </div>
+        <p class="codekey">Each code spells AURA in order: {questions.map((q) => q.word).join(', ')}. The black square is a project’s main question, and the words beside the code name each one in full.</p>
+        <div data-groups>
+          {groups.map((g) => (
+            <section class="group" id={g.key} data-group={g.key} aria-labelledby={`${g.key}-title`}>
+              <div>
+                <h3 id={`${g.key}-title`}><span class="main-label">Main question: </span>{g.word}</h3>
+                <p data-group-question>{g.question}</p>
+              </div>
+              <ul>
+                {g.projects.map((p) => (
+                  <li data-asks={asks(p).join(' ')}>
+                    <span class="title">{p.title}</span>
+                    <span class="words"><span class="sr-only">Asks about </span>{asksInWords(p, word)}</span>
+                    <span class="code" aria-hidden="true">
+                      {questions.map((q) => (
+                        <span class={p.main === q.key ? 'is-main' : asks(p).includes(q.key) ? '' : 'is-none'}>
+                          {asks(p).includes(q.key) ? q.word[0] : ''}
+                        </span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <p class="tools">The lab also releases its methods as open tools: the <a href="https://github.com/AURA-Lab-SIUE/v2v">v2v textbook</a>, the <a href="https://github.com/AURA-Lab-SIUE/v2v-r">v2v-r package</a>, and the <a href="https://github.com/AURA-Lab-SIUE/r-companion">AURA Lab R Companion</a>.</p>
+      </div>
+    </section>
 
-  <SectionDivider kicker="The framework · what AURA studies" title="Avatars. Users. Relationships. Affect." />
-  <section class="container-page grid gap-6 sm:grid-cols-2">
-    {dimensions.map(a => <ResearchAreaCard {...a} />)}
-  </section>
-  <div class="container-page mt-5">
-    <a href="/framework/" class="link-underline text-accent-text tap">See the whole framework →</a>
+    <section class="published" id="publications" aria-labelledby="published-title">
+      <div class="wrap">
+        <h2 id="published-title">Published in {year}</h2>
+        <div>
+          <ul>
+            {recent.map((p) => (
+              <li>
+                {p.doi ? <a href={p.doi}>{p.title}</a> : <span>{p.title}</span>}
+                <p>{surnames(p.authors)}. <i>{p.venue}</i>, {p.year}.</p>
+              </li>
+            ))}
+          </ul>
+          <p class="all"><a href="/publications/">All publications</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="join" aria-label="Join the lab">
+      <div class="wrap">
+        <p>Each question is a branch, and each branch has projects that students can join.</p>
+        <a class="btn" href="/join/">Find a branch</a>
+      </div>
+    </section>
   </div>
-
-  <section class="container-page mt-16">
-    <div class="signal">
-      {latestNews && (
-        <a class="sig-latest" href="/news/">
-          <span class="sig-k">Latest</span>
-          <time class="sig-date">{latestNewsDate}</time>
-          <span class="sig-title">{latestNews.data.title}</span>
-          <span class="sig-arr" aria-hidden="true">→</span>
-        </a>
-      )}
-      <p class="sig-studying">
-        <span class="sig-k">Currently studying</span>
-        <span id="studyLine" class="sig-val">presence in shared virtual rooms</span>
-      </p>
-    </div>
-  </section>
-
-  <SectionDivider kicker="Recent" title="What's been published." />
-  <section class="container-page">
-    <div class="max-w-3xl">
-      {recentPubs.map(p => <PubItem {...p} />)}
-    </div>
-    <p class="mt-5">
-      <a href="/publications/" class="link-underline text-accent-text tap">All publications →</a>
-    </p>
-  </section>
-
-  <SectionDivider kicker="Collaborate" title="The first conversation is short." />
-  <section class="container-page">
-    <p class="max-w-measure text-lg">
-      Researchers and students at any institution, and industry and community
-      partners, are welcome to bring a question, an interest, or a dataset. The first conversation is about whether a
-      project is workable and where the friction will be, not about whether the idea
-      is good enough.
-    </p>
-    <p class="mt-3">
-      <a href="mailto:aleith@siue.edu" class="link-underline text-accent-text tap">aleith@siue.edu →</a>
-      <span class="ml-6 text-muted">or</span>
-      <a href="/join/" class="link-underline ml-6 tap">Read the longer pitch →</a>
-    </p>
-  </section>
 </BaseLayout>
 
-<script is:inline>
-  (function () {
-    var phrases = [
-      'presence in shared virtual rooms',
-      'identity tagging on Twitch',
-      'affect at corpus scale',
-      'inclusion in virtual meetings',
-      'parasocial ties in livestreams',
-    ];
-    function run() {
-      var el = document.getElementById('studyLine');
-      if (!el || el.dataset.cycling) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      el.dataset.cycling = '1';
-      var i = 0;
-      setInterval(function () {
-        i = (i + 1) % phrases.length;
-        el.style.opacity = '0';
-        setTimeout(function () { el.textContent = phrases[i]; el.style.opacity = '1'; }, 350);
-      }, 2800);
-    }
-    run();
-    document.addEventListener('astro:page-load', run);
-  })();
+<script>
+  import { navigate } from 'astro:transitions/client';
+  import { initQuestionFilter } from '../lib/question-filter';
+  document.addEventListener('astro:page-load', () => initQuestionFilter((hash) => navigate(hash)));
 </script>
 
 <style>
-  .signal {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 16px 32px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  .hero .wrap { position: relative; }
+  .poster { font-size: min(14.6vw, 20.5svh, 14rem); }
+  .poster a { display: block; width: max-content; max-width: 100%; white-space: nowrap; text-decoration: none; }
+  .poster a:is(:hover, :focus-visible) {
+    text-decoration: underline; text-decoration-color: var(--siue); text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.07em; text-decoration-skip-ink: none;
   }
-  .sig-k {
-    font-family: theme('fontFamily.mono'); font-size: 0.75rem; font-weight: 500;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text);
+  .poster-page .poster a:focus-visible { outline-offset: 0; }
+  .side { position: absolute; right: var(--s6); top: 0; width: min(27rem, 34%); }
+  .side .lab { font-size: 2rem; line-height: 1.1; font-weight: 800; margin-bottom: var(--s2); }
+  .side .lede { font-size: var(--t-lead); line-height: 1.4; margin-bottom: var(--s3); }
+  .side .hint { margin-top: var(--s3); }
+
+  .research { padding: var(--s12) 0 var(--s16); }
+  .shead { margin-bottom: var(--s4); }
+  .shead p { font-size: var(--t-lead); margin-top: var(--s2); }
+  .showall {
+    font-weight: 700; min-height: 48px; margin-top: var(--s2); padding: 0 var(--s3);
+    border: 2px solid var(--black);
   }
-  .sig-latest { display: inline-flex; align-items: baseline; min-height: 44px; padding-block: 10px; gap: 12px; text-decoration: none; min-width: 0; }
-  .sig-date { font-family: theme('fontFamily.mono'); font-size: 0.75rem; color: var(--ink-soft); }
-  .sig-title { font-family: theme('fontFamily.display'); font-weight: 700; font-size: 0.98rem; color: var(--ink); }
-  .sig-arr { color: var(--accent-text); transition: transform 250ms var(--ease-out); }
-  .sig-latest:hover .sig-arr { transform: translateX(3px); }
-  .sig-latest:hover .sig-title { color: var(--accent-text); }
-  .sig-studying { display: inline-flex; align-items: baseline; gap: 12px; margin: 0; }
-  .sig-val { font-family: theme('fontFamily.mono'); font-size: 0.86rem; color: var(--ink); transition: opacity 0.35s var(--ease-out); }
-  @media (max-width: 720px) { .signal { flex-direction: column; align-items: flex-start; } }
+  .showall:hover { background: var(--black); color: var(--white); }
+  .filter {
+    position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap;
+    background: var(--white); border-bottom: 4px solid var(--black);
+  }
+  .filter button { font-weight: 700; min-height: 60px; padding: 0 var(--s3); }
+  .filter button:first-child { padding-left: var(--s2); }
+  .filter button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .filter button[aria-pressed="true"] { background: var(--black); color: var(--white); }
+  .poster-page .filter button:focus-visible { outline-offset: -6px; }
+  .codekey { margin-top: var(--s3); max-width: 72ch; }
+
+  .group {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s2) var(--s6);
+    padding-top: var(--s6); scroll-margin-top: 72px;
+  }
+  .group h3 { font-size: 2.25rem; line-height: 1.05; }
+  .group [data-group-question] { margin-top: var(--s1); max-width: 24ch; }
+  .main-label { display: none; }
+  .filtered .main-label { display: inline; }
+  .filtered .group h3 { font-size: var(--t-title); line-height: 1.2; }
+  .filtered [data-group-question] { display: none; }
+  .group ul { border-top: 1px solid var(--rule); container-type: inline-size; }
+  /* Words under the title where the row is narrow, right beside the code where it is wide. */
+  .group li {
+    display: grid; grid-template: "title code" auto "words code" auto / minmax(0, 1fr) auto;
+    gap: 0 var(--s3); align-items: center; border-bottom: 1px solid var(--rule); padding: 10px 0;
+  }
+  .title { grid-area: title; font-size: var(--t-title); line-height: 1.25; }
+  .words { grid-area: words; font-size: 1rem; line-height: 1.3; color: var(--ink-2); }
+  @container (min-width: 720px) {
+    .group li { grid-template: "title words code" auto / minmax(0, 1fr) 11rem auto; }
+    .words { text-align: right; text-wrap: balance; }
+  }
+  .code { grid-area: code; display: grid; grid-template-columns: repeat(4, 44px); gap: 4px; font-weight: 800; font-size: var(--t-title); line-height: 1; }
+  .code > span { height: 44px; display: grid; place-items: center; }
+  .code .is-main { background: var(--black); color: var(--white); }
+  .code .is-none::after { content: ""; width: 14px; height: 2px; background: var(--rule); }
+  .tools { margin-top: var(--s4); max-width: 72ch; }
+
+  .published { border-top: 16px solid var(--siue); padding: var(--s12) 0 var(--s16); }
+  .published .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s4) var(--s6); }
+  .published li { display: grid; gap: var(--s1); padding: var(--s3) 0; border-top: 1px solid var(--rule); }
+  .published li:first-child { border-top: 0; padding-top: 0; }
+  .published li :is(a, span) { font-weight: 600; font-size: 1.25rem; line-height: 1.35; text-decoration-color: var(--rule); }
+  .published li a:hover { text-decoration-color: currentColor; }
+  .published li p { max-width: none; color: var(--ink-2); font-size: 1rem; }
+  .published .all a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+  .join { background: var(--black); color: var(--white); padding: var(--s8) 0; }
+  .join .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); }
+  .join p { font-size: 2rem; line-height: 1.2; font-weight: 700; max-width: 30ch; }
+
+  /* Below 1100px the side text would run into the word Relationships. */
+  @media (max-width: 1100px) {
+    .side { position: static; width: auto; max-width: 34rem; margin-top: var(--s4); }
+    .poster { font-size: min(15.4vw, 9rem); }
+    .group, .published .wrap { grid-template-columns: minmax(0, 1fr); }
+    .group [data-group-question] { max-width: none; }
+  }
+  @media (max-width: 640px) {
+    .research, .published { padding: var(--s8) 0 var(--s12); }
+    .filter { justify-content: space-between; }
+    .filter button, .filter button:first-child { font-size: 1rem; padding: 0 6px; min-height: 52px; min-width: 44px; }
+    .group li { gap: 0 var(--s1); }
+    .title, .code { font-size: 1.125rem; }
+    .code { grid-template-columns: repeat(4, 30px); gap: 2px; }
+    .code > span { height: 34px; }
+    .join p { font-size: 1.5rem; }
+  }
 </style>
