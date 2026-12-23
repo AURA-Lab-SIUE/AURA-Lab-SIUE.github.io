@@ -16,7 +16,7 @@ entries:
     featured: true
 
   - title: "Balancing fun and professionalism in game development: The dark and light side of play in virtual meetings"
-    authors: ["Douzek, D.", "Foxman, M.", "Lim, C.", "Leith, A. P."]
+    authors: ["Bouzek, D.", "Foxman, M.", "Lim, C.", "Leith, A. P."]
     venue: "Frontiers in Communication"
     year: 2025
     doi: "https://doi.org/10.3389/fcomm.2025.1609776"
@@ -32,7 +32,7 @@ entries:
     areas: ["virtual-environments"]
 
   - title: "Meeting needs: How social interaction anxiety, Zoom fatigue, relatedness, and demographics predict virtual meeting feature preferences"
-    authors: ["Lim, C.", "Leith, A. P.", "Ratan, R.", "Bouzek, D."]
+    authors: ["Lim, C.", "Leith, A. P.", "Ratan, R.", "Foxman, M.", "Bouzek, D."]
     venue: "Computers in Human Behavior Reports"
     year: 2025
     doi: "https://doi.org/10.1016/j.chbr.2025.100673"
