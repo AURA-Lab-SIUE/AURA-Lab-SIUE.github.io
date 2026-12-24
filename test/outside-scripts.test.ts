@@ -90,11 +90,16 @@ describe('scripts from another site', () => {
       ['<!doctype html><html lang="en"><body><script></script>', 31],
       ['<!DOCTYPE html><title>x</title>', 15],
       ['<p>x</p>', 0],
+      ['<!-- old <head> --><html><head><script></script></head></html>', 31],
     ])('puts the policy first in %s', (html, at) => {
       const out = addPolicy(html);
       expect(out.indexOf('<meta http-equiv="Content-Security-Policy"')).toBe(at);
       expect(hasPolicy(out)).toBe(true);
       expect(addPolicy(out)).toBe(out);
+    });
+
+    it('does not count a policy inside a comment', () => {
+      expect(hasPolicy(`<!-- ${addPolicy('<html><head></head></html>')} --><html><head></head></html>`)).toBe(false);
     });
 
     it('does not count a policy that comes after a script', () => {

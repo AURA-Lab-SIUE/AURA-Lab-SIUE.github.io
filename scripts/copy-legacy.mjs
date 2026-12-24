@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { addPolicy, BLOCKED, headStart } from './script-policy.mjs';
@@ -118,4 +118,16 @@ for (const d of NOINDEX) {
 for (const d of BLOCKED) {
   const dir = path.join(dist, d);
   if (existsSync(dir)) console.log(`outside scripts blocked: ${d} (${await editPages(dir, addPolicy)} pages)`);
+}
+
+// The policy also stops SIUE's header script and Vimeo's player script on the Mass Comm preview, so its
+// pages get a small script of this site's own that opens the header menus and works the Pause button.
+const preview = path.join(dist, 'masscomm-preview');
+if (existsSync(preview)) {
+  const MC = '<script src="assets/mc.js" defer></script>';
+  const n = await editPages(preview, (html) => html.replace(MC, `<script src="assets/stand-in.js" defer></script>\n    ${MC}`));
+  const pages = (await readdir(preview)).filter((f) => f.endsWith('.html')).length;
+  if (n !== pages) throw new Error(`masscomm-preview: ${n} of ${pages} pages got the stand-in script`);
+  await copyFile(path.join(root, 'scripts/masscomm-preview-stand-in.js'), path.join(preview, 'assets/stand-in.js'));
+  console.log(`stand-in script: masscomm-preview (${n} pages)`);
 }

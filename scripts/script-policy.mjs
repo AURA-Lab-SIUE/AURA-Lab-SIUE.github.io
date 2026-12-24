@@ -16,7 +16,9 @@ const TAG = `<meta http-equiv="Content-Security-Policy" content="${POLICY}">`;
 
 /** The place just inside the head, or just after <html> or the doctype when the page has no head tag. */
 export function headStart(html) {
-  const at = html.match(/<head(\s[^>]*)?>/i) ?? html.match(/<html(\s[^>]*)?>/i) ?? html.match(/<!doctype[^>]*>/i);
+  // Comments are blanked, at the same length, so that a tag named in one is not taken for the real one.
+  const seen = html.replace(/<!--[\s\S]*?(?:-->|$)/g, (c) => ' '.repeat(c.length));
+  const at = seen.match(/<head(\s[^>]*)?>/i) ?? seen.match(/<html(\s[^>]*)?>/i) ?? seen.match(/<!doctype[^>]*>/i);
   return at ? at.index + at[0].length : 0;
 }
 
