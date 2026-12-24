@@ -1,6 +1,7 @@
 import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { addPolicy, BLOCKED, headStart } from './script-policy.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -86,23 +87,35 @@ for (const item of items) {
 const NOINDEX = ['masscomm-preview', 'sample-portfolios', 'fst101/decks'];
 const TAG = '<meta name="robots" content="noindex">';
 
-async function addNoindex(dir) {
+/** Rewrites every page under dir with edit(html), and returns how many changed. */
+async function editPages(dir, edit) {
   let n = 0;
   for (const e of await readdir(dir, { withFileTypes: true, recursive: true })) {
     if (!e.isFile() || !/\.html?$/i.test(e.name)) continue;
     const file = path.join(e.parentPath ?? e.path, e.name);
     // latin1 keeps every byte as it was; some of the student pages are not UTF-8.
     const html = await readFile(file, 'latin1');
-    if (/<meta[^>]+name=["']?robots["']?[^>]*noindex/i.test(html)) continue;
-    const at = html.match(/<head(\s[^>]*)?>/i) ?? html.match(/<html(\s[^>]*)?>/i) ?? html.match(/<!doctype[^>]*>/i);
-    const i = at ? at.index + at[0].length : 0;
-    await writeFile(file, html.slice(0, i) + TAG + html.slice(i), 'latin1');
+    const edited = edit(html);
+    if (edited === html) continue;
+    await writeFile(file, edited, 'latin1');
     n += 1;
   }
   return n;
 }
 
+function addNoindex(html) {
+  if (/<meta[^>]+name=["']?robots["']?[^>]*noindex/i.test(html)) return html;
+  const i = headStart(html);
+  return html.slice(0, i) + TAG + html.slice(i);
+}
+
 for (const d of NOINDEX) {
   const dir = path.join(dist, d);
-  if (existsSync(dir)) console.log(`noindex: ${d} (${await addNoindex(dir)} pages)`);
+  if (existsSync(dir)) console.log(`noindex: ${d} (${await editPages(dir, addNoindex)} pages)`);
+}
+
+// Last, so that the policy is the first thing in the head. outside-scripts.mjs fails the build if a page lacks it.
+for (const d of BLOCKED) {
+  const dir = path.join(dist, d);
+  if (existsSync(dir)) console.log(`outside scripts blocked: ${d} (${await editPages(dir, addPolicy)} pages)`);
 }

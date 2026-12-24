@@ -11,19 +11,15 @@
 // It cannot see an address a script builds from pieces or keeps in a variable, unless the address
 // ends in .js or is on the LOADERS list. An <iframe> is not a problem:
 // the other site's code stays inside its own frame.
+//
+// The folders in script-policy.mjs name outside scripts, and the policy that the build adds keeps those
+// from running. Every page there must carry the policy, or it fails, whatever scripts it names.
 
 import { readdir, readFile } from 'node:fs/promises';
 import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-
-// Folders known to load outside scripts, each with its reason. A folder listed here is reported but
-// does not fail, unless more files in it load outside scripts than the number here. Lower the number,
-// or take the folder off, when its pages are fixed; never raise it or add one to get past a failure.
-export const KNOWN = {
-  'sample-portfolios': { files: 59, why: 'archived student sites, served as the students built them' },
-  'masscomm-preview': { files: 7, why: 'mock-up of the department site, which loads its header and video scripts' },
-};
+import { addPolicy, blockedFolder, hasPolicy } from './script-policy.mjs';
 
 const OWN_HOSTS = new Set(['aura-lab.siue.edu', 'aura-lab-siue.github.io']);
 
@@ -104,12 +100,16 @@ export function outsideScriptsInHtml(html) {
   return [...new Set(found)];
 }
 
-/** Every page and script under the given files and folders that loads a script from another site. */
-export async function findOutsideScripts(items) {
+/**
+ * Every page and script under the given files and folders that loads a script from another site.
+ * With asBuilt, pages are read as the build will serve them, with the policy added where it adds one.
+ */
+export async function findOutsideScripts(items, { asBuilt = false } = {}) {
   const problems = [];
   const flaggedJs = [];
   const texts = [];
   let checked = 0;
+  let blocked = 0;
   for (const item of items.filter((i) => existsSync(i))) {
     const files = statSync(item).isFile()
       ? [item]
@@ -121,45 +121,40 @@ export async function findOutsideScripts(items) {
       if (/(^|\/)(node_modules|_source|hts-cache)\//.test(name)) continue;
       const isPage = /\.html?$/i.test(name);
       if (!isPage && !/\.m?js$/i.test(name)) continue;
-      const text = await readFile(file, 'utf8');
-      const found = isPage ? outsideScriptsInHtml(text) : outsideScriptsInJs(text);
+      const raw = await readFile(file, 'utf8');
       checked += 1;
-      texts.push([name, text]);
+      if (isPage && blockedFolder(name)) {
+        if (hasPolicy(asBuilt ? addPolicy(raw) : raw)) blocked += 1;
+        else problems.push({ file: name, found: ['scripts without the policy that blocks outside ones'] });
+        continue;
+      }
+      const found = isPage ? outsideScriptsInHtml(raw) : outsideScriptsInJs(raw);
+      texts.push([name, raw]);
       if (found.length) (isPage ? problems : flaggedJs).push({ file: name, found });
     }
   }
-  // A .js file counts when a page or another script refers to it.
-  for (const js of flaggedJs) {
-    const base = js.file.split('/').pop();
-    if (texts.some(([name, text]) => name !== js.file && text.includes(base))) problems.push(js);
-  }
-  return { checked, problems };
+  // A .js file counts when a page or another script refers to it. Pages with the policy do not count:
+  // it also covers the scripts they load.
+  const refersTo = (js, seen = new Set()) => {
+    if (seen.has(js)) return false;
+    seen.add(js);
+    const base = js.split('/').pop();
+    return texts.some(([name, text]) => name !== js && text.includes(base)
+      && (!blockedFolder(name) || refersTo(name, seen)));
+  };
+  for (const js of flaggedJs) if (refersTo(js.file)) problems.push(js);
+  return { checked, blocked, problems };
 }
 
-/** The KNOWN folder a file belongs to, or undefined. */
-export function knownFolder(file) {
-  return Object.keys(KNOWN).find((k) => `/${file}`.includes(`/${k}/`));
-}
-
-/** What should fail: every problem outside the KNOWN folders, and a KNOWN folder with more than its number. */
+/** One line for each problem. */
 export function failures(problems) {
-  const lines = problems.filter((p) => !knownFolder(p.file)).map((p) => `${p.file} loads ${p.found.slice(0, 3).join(', ')}`);
-  for (const [folder, { files }] of Object.entries(KNOWN)) {
-    const n = problems.filter((p) => knownFolder(p.file) === folder).length;
-    if (n > files) lines.push(`${folder} has ${n} files that load outside scripts, more than the known ${files}`);
-  }
-  return lines;
+  return problems.map((p) => `${p.file} loads ${p.found.slice(0, 3).join(', ')}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { checked, problems } = await findOutsideScripts(process.argv.length > 2 ? process.argv.slice(2) : ['dist']);
-  const failing = failures(problems);
-  for (const [folder, { why }] of Object.entries(KNOWN)) {
-    const n = problems.filter((p) => knownFolder(p.file) === folder).length;
-    if (n) console.warn(`outside scripts: ${folder} has ${n} known file(s): ${why}`);
-  }
-  for (const line of failing) console.error(`outside scripts: ${line}`);
+  const { checked, blocked, problems } = await findOutsideScripts(process.argv.length > 2 ? process.argv.slice(2) : ['dist']);
+  for (const line of failures(problems)) console.error(`outside scripts: ${line}`);
   if (checked === 0) console.error('outside scripts: no pages were checked');
-  console.log(`outside scripts: ${checked} files checked, ${failing.length} problem(s)`);
-  if (failing.length || checked === 0) process.exit(1);
+  console.log(`outside scripts: ${checked} files checked, ${blocked} of them pages that block outside scripts, ${problems.length} problem(s)`);
+  if (problems.length || checked === 0) process.exit(1);
 }

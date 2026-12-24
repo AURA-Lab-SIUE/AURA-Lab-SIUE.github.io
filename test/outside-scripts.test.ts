@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
-import { failures, findOutsideScripts, KNOWN, outsideScriptsInHtml } from '../scripts/outside-scripts.mjs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { failures, findOutsideScripts, outsideScriptsInHtml } from '../scripts/outside-scripts.mjs';
+import { addPolicy, BLOCKED, hasPolicy, POLICY } from '../scripts/script-policy.mjs';
 
 /** What the build copies into the site: the list in copy-legacy.mjs, plus public/. */
 function servedItems(): string[] {
@@ -48,15 +51,59 @@ describe('scripts from another site', () => {
     const items = servedItems();
     expect(items).toContain('methodosync');
     expect(items.filter((i) => !existsSync(i))).toEqual([]);
-    const { checked, problems } = await findOutsideScripts(items);
+    const { checked, blocked, problems } = await findOutsideScripts(items, { asBuilt: true });
     expect(checked).toBeGreaterThan(100);
+    expect(blocked).toBeGreaterThan(100);
     expect(failures(problems)).toEqual([]);
   }, 60_000);
 
-  it('fails a known folder that gains one more', () => {
-    const page = (i: number) => ({ file: `masscomm-preview/${i}.html`, found: ['https://cdn.example.org/a.js'] });
-    const known = Array.from({ length: KNOWN['masscomm-preview'].files }, (_, i) => page(i));
-    expect(failures(known)).toEqual([]);
-    expect(failures([...known, page(99)])).toHaveLength(1);
+  describe('in a folder that blocks them', () => {
+    const page = '<html><head><script src="https://cdn.example.org/a.js"></script></head></html>';
+    const check = async (files: Record<string, string>) => {
+      const dir = mkdtempSync(path.join(tmpdir(), 'outside-scripts-'));
+      for (const [name, text] of Object.entries(files)) {
+        mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+        writeFileSync(path.join(dir, name), text);
+      }
+      const { problems } = await findOutsideScripts([dir]);
+      rmSync(dir, { recursive: true });
+      return failures(problems).length;
+    };
+    const folder = BLOCKED[0];
+    const loader = 's.src = "https://cdn.example.org/a.js"';
+
+    it('passes a page with the policy and fails one without it', async () => {
+      expect(await check({ [`${folder}/a.html`]: addPolicy(page) })).toBe(0);
+      expect(await check({ [`${folder}/a.html`]: page })).toBe(1);
+      expect(await check({ [`${folder}/a.html`]: '<html><head></head></html>' })).toBe(1);
+      expect(await check({ 'other/a.html': addPolicy(page) })).toBe(1);
+    });
+
+    it('fails a loader there only when a page elsewhere uses it', async () => {
+      const files = { [`${folder}/a.html`]: addPolicy('<script src="load.js"></script>'), [`${folder}/load.js`]: loader };
+      expect(await check(files)).toBe(0);
+      expect(await check({ ...files, 'other/b.html': `<script src="../${folder}/load.js"></script>` })).toBe(1);
+    });
+
+    it.each([
+      [page, page.indexOf('<script')],
+      ['<!doctype html><html lang="en"><body><script></script>', 31],
+      ['<!DOCTYPE html><title>x</title>', 15],
+      ['<p>x</p>', 0],
+    ])('puts the policy first in %s', (html, at) => {
+      const out = addPolicy(html);
+      expect(out.indexOf('<meta http-equiv="Content-Security-Policy"')).toBe(at);
+      expect(hasPolicy(out)).toBe(true);
+      expect(addPolicy(out)).toBe(out);
+    });
+
+    it('does not count a policy that comes after a script', () => {
+      expect(hasPolicy(`<script></script>${addPolicy('<html><head></head></html>')}`)).toBe(false);
+    });
+
+    it('names no other site, and allows eval only with fetching from other sites off', () => {
+      expect(POLICY).not.toMatch(/blob:|data:|https?:|\*/);
+      expect(POLICY).toContain("connect-src 'self'");
+    });
   });
 });
