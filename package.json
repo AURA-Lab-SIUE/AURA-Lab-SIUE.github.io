@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/copy-legacy.mjs",
+    "postbuild": "node scripts/copy-legacy.mjs && node scripts/outside-scripts.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "validate:theories": "node scripts/validate-theories.mjs",

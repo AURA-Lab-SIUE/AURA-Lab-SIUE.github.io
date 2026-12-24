@@ -37,8 +37,9 @@ React 19 + TypeScript, Zustand (with `persist`) for state, Vite for the build,
 Tailwind + the shared AURA Lab **"Instrument, in warm paper"** design tokens
 (see `../DESIGN-NOTES.md`). Fonts are self-hosted via `@fontsource` (Archivo,
 Newsreader, Spline Sans Mono) so the tool matches the site with no external
-requests. Excel generation uses `exceljs`; the YouTube IFrame API drives the
-player.
+requests. Excel generation uses `exceljs`. The video is a plain YouTube `<iframe>`
+driven with `postMessage` (`src/lib/youtubeFrame.ts`), so no YouTube script runs in
+the page.
 
 ## Develop & build
 

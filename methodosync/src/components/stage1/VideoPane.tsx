@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react'
 import { Play } from 'lucide-react'
-import { useYouTubeAPI } from '../../hooks/useYouTubeAPI'
 import { useAppStore } from '../../store/useAppStore'
-import type { YTPlayer, YTPlayerEvent } from '../../types/annotation'
+import { YouTubeFrame, embedUrl } from '../../lib/youtubeFrame'
 
 export interface VideoPaneHandle {
   getCurrentTime: () => number
@@ -35,7 +34,6 @@ interface VideoPaneProps {
 
 export const VideoPane = forwardRef<VideoPaneHandle, VideoPaneProps>(
   ({ onTimeCapture }, ref) => {
-    const apiStatus = useYouTubeAPI()
     const videoId = useAppStore((s) => s.videoId)
     const videoUrl = useAppStore((s) => s.videoUrl)
     const setVideoUrl = useAppStore((s) => s.setVideoUrl)
@@ -43,42 +41,36 @@ export const VideoPane = forwardRef<VideoPaneHandle, VideoPaneProps>(
     const setPlayerState = useAppStore((s) => s.setPlayerState)
 
     const [error, setError] = useState('')
-    const playerContainerRef = useRef<HTMLDivElement>(null)
-    const playerRef = useRef<YTPlayer | null>(null)
+    const [unreachable, setUnreachable] = useState(false)
+    const iframeRef = useRef<HTMLIFrameElement>(null)
+    const playerRef = useRef<YouTubeFrame | null>(null)
 
     useImperativeHandle(ref, () => ({
       getCurrentTime: () => playerRef.current?.getCurrentTime() ?? 0,
       pauseVideo: () => playerRef.current?.pauseVideo(),
       playVideo: () => playerRef.current?.playVideo(),
       seekTo: (seconds: number) => {
-        playerRef.current?.seekTo(seconds, true)
+        playerRef.current?.seekTo(seconds)
         playerRef.current?.playVideo()
       },
     }))
 
-    // Create/recreate the player when a video is loaded and the API is ready.
+    // One player per video: the iframe below is keyed by videoId, so a new video gets a new frame.
     useEffect(() => {
-      if (apiStatus !== 'ready' || !videoId || !playerContainerRef.current) return
-
-      playerRef.current?.destroy()
-      const container = playerContainerRef.current
-      const playerDiv = document.createElement('div')
-      container.innerHTML = ''
-      container.appendChild(playerDiv)
-
-      playerRef.current = new window.YT.Player(playerDiv, {
-        videoId,
-        width: '100%',
-        height: '100%',
-        playerVars: { modestbranding: 1, rel: 0, origin: window.location.origin },
-        events: { onStateChange: (event: YTPlayerEvent) => setPlayerState(event.data) },
+      if (!videoId || !iframeRef.current) return
+      const player = new YouTubeFrame(iframeRef.current, {
+        onReady: () => setUnreachable(false),
+        onStateChange: setPlayerState,
+        onUnreachable: () => setUnreachable(true),
       })
-
+      playerRef.current = player
       return () => {
-        playerRef.current?.destroy()
+        player.destroy()
         playerRef.current = null
+        setUnreachable(false)
+        setPlayerState(-1)
       }
-    }, [apiStatus, videoId, setPlayerState])
+    }, [videoId, setPlayerState])
 
     function handleLoad() {
       setError('')
@@ -104,13 +96,9 @@ export const VideoPane = forwardRef<VideoPaneHandle, VideoPaneProps>(
             className="field-input flex-1"
             aria-describedby={error ? 'yt-url-error' : undefined}
           />
-          <button
-            onClick={handleLoad}
-            className="btn-primary shrink-0"
-            disabled={apiStatus === 'loading'}
-          >
+          <button onClick={handleLoad} className="btn-primary shrink-0">
             <Play size={15} aria-hidden="true" />
-            {apiStatus === 'loading' ? 'Loading…' : 'Load video'}
+            Load video
           </button>
         </div>
 
@@ -119,7 +107,7 @@ export const VideoPane = forwardRef<VideoPaneHandle, VideoPaneProps>(
             {error}
           </p>
         )}
-        {apiStatus === 'error' && (
+        {unreachable && (
           <p role="alert" className="text-sm" style={{ color: 'var(--brick-deep)' }}>
             Could not reach YouTube. Check your internet connection and reload.
           </p>
@@ -139,12 +127,19 @@ export const VideoPane = forwardRef<VideoPaneHandle, VideoPaneProps>(
               </p>
             </div>
           )}
-          <div
-            ref={playerContainerRef}
-            className="h-full w-full"
-            aria-label="YouTube video player"
-            style={{ display: videoId ? 'block' : 'none' }}
-          />
+          {videoId && (
+            <iframe
+              key={videoId}
+              ref={iframeRef}
+              src={embedUrl(videoId, window.location.origin)}
+              title="YouTube video player"
+              className="block h-full w-full"
+              style={{ border: 0 }}
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          )}
         </div>
 
         {videoId && (
