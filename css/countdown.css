@@ -9,7 +9,7 @@
 	--10-grey-color: #f2f2f2;
 	--90-grey-color: #1a1a1a;
 	--black-color: #000000;
-	--accent-one: #ea4335;
+	--accent-one: #c62828;
 	--header-font: "Lexend";
 	--body-font: "Public Sans";
 }
@@ -22,7 +22,7 @@ body {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	height: 100vh;
+	min-height: 100vh;
 	font-size: 1em;
 }
 
@@ -66,10 +66,14 @@ p {
 }
 
 h1{
-	font-size: 3em;
+	font-size: clamp(2em, 11vw, 3em);
 }
 
-h1, h3 {
+h2 {
+	font-size: 1.17em;
+}
+
+h1, h2 {
 	font-family: var(--header-font);
 	color: var(--accent-one);
 }
@@ -114,6 +118,14 @@ h1, h3 {
   --10-grey-color: #23262b;
   --90-grey-color: #ECEDEF;
   --black-color: #ECEDEF;
+  --accent-one: #ef5350;
   color-scheme: dark;
 }
 :root[data-theme="dark"] body { background: #101113; color: #ECEDEF; }
+
+
+/* Phones and 400% zoom: the two halves stack instead of squeezing. */
+@media (max-width: 640px) {
+  .flex-container { flex-direction: column; }
+  .game-section, .rules-section { width: auto; }
+}

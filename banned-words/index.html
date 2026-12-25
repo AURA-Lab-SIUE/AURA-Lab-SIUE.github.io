@@ -100,7 +100,7 @@
 
     <div class="controls-row">
       <div id="word-count" class="term-count">Loading word list…</div>
-      <div class="mode-toggle" role="radiogroup" aria-label="Output mode">
+      <div class="mode-toggle" role="group" aria-label="Output mode">
         <span class="label">Output</span>
         <button type="button" class="pill mode-btn" data-mode="plain" aria-pressed="true">Plain</button>
         <button type="button" class="pill mode-btn" data-mode="reviewer" aria-pressed="false">Reviewer</button>
@@ -108,11 +108,11 @@
     </div>
 
     <div class="tabs" role="tablist" aria-label="Input mode">
-      <button class="tab-btn active" role="tab" data-tab="paste" aria-selected="true">Paste sections</button>
-      <button class="tab-btn" role="tab" data-tab="upload" aria-selected="false">Upload file</button>
+      <button class="tab-btn active" role="tab" id="tabbtn-paste" aria-controls="tab-paste" data-tab="paste" aria-selected="true">Paste sections</button>
+      <button class="tab-btn" role="tab" id="tabbtn-upload" aria-controls="tab-upload" data-tab="upload" aria-selected="false">Upload file</button>
     </div>
 
-    <div id="tab-paste" class="tab-panel active" role="tabpanel">
+    <div id="tab-paste" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-paste">
       <div class="section-grid">
         <div>
           <label for="title">Title</label>
@@ -133,14 +133,17 @@
       </div>
     </div>
 
-    <div id="tab-upload" class="tab-panel" role="tabpanel">
+    <div id="tab-upload" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-upload">
       <div class="upload-area">
-        <p><strong>Upload a .docx or .pdf grant document</strong></p>
+        <p><label for="file-input"><strong>Upload a .docx or .pdf grant document</strong></label></p>
         <p class="status">The tool attempts to split it by standard NSF section headers. You can edit any section in the paste view before running the check.</p>
         <input type="file" id="file-input" accept=".pdf,.docx">
-        <p id="upload-status" class="status"></p>
       </div>
     </div>
+
+    <!-- Outside both panels: a finished upload switches to the paste view, and a
+         message left in the upload panel would be hidden with it. -->
+    <p id="upload-status" class="status" role="status"></p>
 
     <button id="run-check" class="btn-run">Run Check</button>
 
@@ -262,7 +265,9 @@ fileInput.addEventListener('change', async () => {
     document.getElementById('project_summary').value = sections.project_summary;
     document.getElementById('project_description').value = sections.project_description;
 
-    document.querySelector('.tab-btn[data-tab="paste"]').click();
+    const pasteTab = document.querySelector('.tab-btn[data-tab="paste"]');
+    pasteTab.click();
+    pasteTab.focus(); // the file field that had focus is hidden now
     uploadStatus.textContent = `Auto-detected sections from ${file.name}. Review them in the Paste Sections tab and edit if needed before running the check.`;
   } catch (e) {
     uploadStatus.textContent = 'Error parsing file: ' + e.message;

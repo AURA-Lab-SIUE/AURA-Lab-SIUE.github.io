@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 	<title>Countdown Math Game</title>
@@ -19,20 +19,22 @@
 </head>
 
 <body>
-	<div class="flex-container">
+	<main class="flex-container">
 		<div class="game-section">
 		<h1>COUNTDOWN</h1>
-		<div>
-			<label for="largeNumbers">How many large numbers?</label><br>
-			<button class="largeNumberButton" data-value="0">0</button>
-			<button class="largeNumberButton" data-value="1">1</button>
-			<button class="largeNumberButton" data-value="2">2</button>
-			<button class="largeNumberButton" data-value="3">3</button>
-			<button class="largeNumberButton" data-value="4">4</button>
+		<div role="group" aria-labelledby="largeNumbersLabel">
+			<span id="largeNumbersLabel">How many large numbers?</span><br>
+			<button class="largeNumberButton selected" data-value="0" aria-pressed="true">0</button>
+			<button class="largeNumberButton" data-value="1" aria-pressed="false">1</button>
+			<button class="largeNumberButton" data-value="2" aria-pressed="false">2</button>
+			<button class="largeNumberButton" data-value="3" aria-pressed="false">3</button>
+			<button class="largeNumberButton" data-value="4" aria-pressed="false">4</button>
 		</div>
 		<button id="generate">Generate Numbers and Target</button>
-		<div id="givenNumbers"></div>
-		<div id="targetNumber"></div>
+		<div role="status">
+			<div id="givenNumbers"></div>
+			<div id="targetNumber"></div>
+		</div>
 		<!--
 		<input type="text" id="userInput" placeholder="Enter your equation"><br>
 		<button id="submit">Submit</button>
@@ -40,16 +42,16 @@
 		-->
 	</div>
 	  <div class="rules-section">
-    <h3>GAME RULES</h3>
+    <h2>GAME RULES</h2>
     <ul>
       <li>Select the number of large numbers (0-4).</li>
       <li>Click "Generate Numbers and Target" to get your numbers and target.</li>
       <li>Use the given numbers to form an equation that reaches the target number.</li>
       <li>You may use the operations: addition (+), subtraction (-), multiplication (*), and division (/).</li>
       <li>Each given number can be used only once.</li>
-      <li>Click "Submit" to check if your equation is correct.</li>
     </ul>
   </div>
+  </main>
 </body>
 
 </html>
