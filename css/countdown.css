@@ -118,7 +118,7 @@ h1, h2 {
   --10-grey-color: #23262b;
   --90-grey-color: #ECEDEF;
   --black-color: #ECEDEF;
-  --accent-one: #ef5350;
+  --accent-one: #f36f6c; /* at least 5:1 with every ground it meets */
   color-scheme: dark;
 }
 :root[data-theme="dark"] body { background: #101113; color: #ECEDEF; }

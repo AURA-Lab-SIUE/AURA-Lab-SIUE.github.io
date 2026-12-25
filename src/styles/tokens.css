@@ -50,9 +50,10 @@
   --accent:      var(--siue);
   --accent-text: var(--ink);
 
-  /* Solid fills that carry WHITE text (calls to action). White on #e5182d
-     is 4.67:1, AA for normal text; these are used at button weight/size. */
-  --accent-fill:      var(--siue);
+  /* Solid fills that carry WHITE text (calls to action). White on #da172b
+     is 5.07:1, above the 5:1 floor; on #e5182d it is 4.67:1. The Mass Comm preview
+     uses the same shade. */
+  --accent-fill:      #da172b;
   --accent-fill-deep: var(--siue-deep);
 
   /* Back-compat aliases so existing components restyle without edits. */
