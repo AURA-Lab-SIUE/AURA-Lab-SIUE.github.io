@@ -66,6 +66,9 @@ await mkdir(dist, { recursive: true });
 // versioning but not served — e.g. masscomm-preview/_source).
 const isSource = (p) => /[\\/]_source([\\/]|$)/.test(p);
 
+// Nor the source of the two apps that are committed with their build: src/index.html there is an empty page.
+const isAppSource = (p) => /[\\/](litmap|methodosync)[\\/](src|scripts)([\\/]|$)/.test(p);
+
 // Nor the working files HTTrack left beside the student portfolios (cookies, logs, its page cache).
 const isLeftover = (p) => /[\\/](hts-cache|hts-log\.txt|cookies\.txt|[^\\/]+\.whtt)([\\/]|$)/.test(p);
 
@@ -76,7 +79,7 @@ for (const item of items) {
     continue;
   }
   const dst = path.join(dist, item);
-  await cp(src, dst, { recursive: true, filter: (s) => !isSource(s) && !isLeftover(s) });
+  await cp(src, dst, { recursive: true, filter: (s) => !isSource(s) && !isAppSource(s) && !isLeftover(s) });
   console.log(`copied: ${item}`);
 }
 

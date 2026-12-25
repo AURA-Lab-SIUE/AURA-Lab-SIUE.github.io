@@ -54,7 +54,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
         document.addEventListener('astro:after-swap', choose);
       })();
     </script>
-    <link rel="canonical" href={canonical} />
+    {!Astro.url.pathname.startsWith('/404') && <link rel="canonical" href={canonical} />}
     {/* Icons are the SIUE single E, approved for this use by Philip Sherrill and
         Keith Harris (UMC) on 2026-09-14. The source is SIUE's own Android app
         icon at 512px; every size here is a downscale of it, so nothing is
