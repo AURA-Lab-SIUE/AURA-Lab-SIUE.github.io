@@ -36,6 +36,13 @@ textarea:focus-visible, [tabindex]:focus-visible, summary:focus-visible{
 /* On the solid-red bar and dark hero, a white ring reads with more contrast. */
 .deptbar a:focus-visible, .hero a:focus-visible, .hero button:focus-visible,
 .cta-band a:focus-visible{ outline-color:#fff; }
+/* The University header, footer, bottom bar, and mockup ribbon are dark: white ring. */
+.hdrWrap :is(a,button):focus-visible, .footerContainer a:focus-visible,
+#floatingbar a:focus-visible, #mockup-banner button:focus-visible{ outline-color:#fff; }
+/* These sit against an edge that clips, so the ring goes inside. An inline link
+   around a picture draws no ring there; a block link does. */
+.hdrWrap :is(a,button):focus-visible, #floatingbar a:focus-visible{ outline-offset:-3px; }
+:is(.searchIcon,.logoEdwardsville) a{ display:block; }
 
 /* Screen-reader-only utility + a real, visible skip link. */
 .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
@@ -54,7 +61,8 @@ textarea:focus-visible, [tabindex]:focus-visible, summary:focus-visible{
 }
 
 /* ---- Mockup ribbon (review only) ---- */
-#mockup-banner{ position:fixed; bottom:0; left:0; right:0; z-index:9999; background:#111; color:#fff;
+/* In the page, above the header: a fixed ribbon hid the footer links under it. */
+#mockup-banner{ position:relative; background:#111; color:#fff;
   font-family:var(--sans); font-size:.8125rem; line-height:1.4; padding:.5rem 6.5rem .5rem 1rem; text-align:center; }
 #mockup-banner b{ color:#ff8f99; } #mockup-banner i{ color:#ffd7db; }
 #mockup-banner button{ position:absolute; right:.5rem; top:50%; transform:translateY(-50%);
@@ -235,6 +243,7 @@ textarea:focus-visible, [tabindex]:focus-visible, summary:focus-visible{
 .prose table.basic caption{ text-align:left; font-weight:700; margin-bottom:.4rem; }
 .prose table.basic th{ background:var(--soft); text-align:left; padding:.6rem .7rem; border:1px solid var(--line); }
 .prose table.basic td{ padding:.6rem .7rem; border:1px solid var(--line); vertical-align:top; }
+@media (max-width:480px){ .prose table.basic :is(th,td){ padding:.5rem; overflow-wrap:anywhere; } }
 
 /* track cards inside prose */
 .track-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin:1.4rem 0 1.2rem; }
@@ -260,7 +269,7 @@ textarea:focus-visible, [tabindex]:focus-visible, summary:focus-visible{
 
 /* ============ Degree Program Listing (SIUE DPL widget — styled replica) ============ */
 .dpl{ border:1px solid var(--line); margin:1.5rem 0 .5rem; }
-.dpl-tabs{ display:flex; border-bottom:1px solid var(--line); }
+.dpl-tabs{ display:flex; flex-wrap:wrap; border-bottom:1px solid var(--line); }
 .dpl-tabs button{ font-family:var(--sans); font-weight:700; font-size:.95rem; background:none; border:0;
   border-bottom:3px solid transparent; padding:.85rem 1.2rem; min-height:44px; cursor:pointer; color:var(--muted); }
 .dpl-tabs button[aria-selected="true"]{ color:var(--ink); border-bottom-color:var(--red); }
@@ -280,6 +289,7 @@ textarea:focus-visible, [tabindex]:focus-visible, summary:focus-visible{
 .dpl-table td:last-child{ text-align:center; }
 .dpl-table tr.group td{ background:var(--soft); font-weight:700; color:var(--ink); }
 .dpl-table tr.child td:first-child{ padding-left:2rem; }
+@media (max-width:480px){ .dpl-table :is(th,td){ padding-inline:.5rem !important; overflow-wrap:anywhere; } .dpl-table thead th:last-child{ width:7rem; } }
 .dpl-table a{ color:var(--red-deep); text-decoration:none; }
 .dpl-table a:hover{ text-decoration:underline; }
 
