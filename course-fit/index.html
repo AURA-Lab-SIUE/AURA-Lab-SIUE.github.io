@@ -22,7 +22,7 @@
   --paper:#FAF8F7; --surface:#FFFFFF; --sunk:#F2EDEB;
   --ink:#1B1719; --muted:#6E6461; --faint:#6E6461;
   --line:#E3DEDC; --line-strong:#CFC6C3;
-  --accent:#C8102E; --accent-soft:#FBE9EC; --accent-ink:#8E0A20;
+  --accent:#C8102E; --on-accent:#fff; --accent-soft:#FBE9EC; --accent-ink:#8E0A20;
   --keep:#2F6F4E; --keep-soft:#E7F1EB;
   --ask:#8A5A00; --ask-soft:#FBF0DC;
   --shadow:0 1px 2px rgba(27,23,25,.06),0 8px 24px -16px rgba(27,23,25,.35);
@@ -33,7 +33,7 @@
     --paper:#141112; --surface:#1D191A; --sunk:#242021;
     --ink:#F2EEEC; --muted:#B3A8A5; --faint:#9A8E8B;
     --line:#332D2E; --line-strong:#463E3F;
-    --accent:#F06176; --accent-soft:#35191E; --accent-ink:#FFB3BF;
+    --accent:#F06176; --on-accent:#1A1012; --accent-soft:#35191E; --accent-ink:#FFB3BF;
     --keep:#6FC49A; --keep-soft:#1B2B23;
     --ask:#E8B45E; --ask-soft:#2E2415;
     --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -18px rgba(0,0,0,.8);
@@ -43,7 +43,7 @@
   --paper:#141112; --surface:#1D191A; --sunk:#242021;
   --ink:#F2EEEC; --muted:#B3A8A5; --faint:#9A8E8B;
   --line:#332D2E; --line-strong:#463E3F;
-  --accent:#F06176; --accent-soft:#35191E; --accent-ink:#FFB3BF;
+  --accent:#F06176; --on-accent:#1A1012; --accent-soft:#35191E; --accent-ink:#FFB3BF;
   --keep:#6FC49A; --keep-soft:#1B2B23;
   --ask:#E8B45E; --ask-soft:#2E2415;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -18px rgba(0,0,0,.8);
@@ -71,8 +71,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
 .btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:7px;
   padding:9px 16px;font-weight:500;transition:border-color .12s,background .12s}
 .btn:hover{border-color:var(--ink)}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h2[tabindex]:focus,h3[tabindex]:focus{outline:none}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 
@@ -188,8 +190,8 @@ textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
   <section id="s-rate" class="hide">
     <div class="tabs">
-      <button id="tab-courses" class="on">Your courses</button>
-      <button id="tab-careers">Career list</button>
+      <button id="tab-courses" class="on" aria-pressed="true">Your courses</button>
+      <button id="tab-careers" aria-pressed="false">Career list</button>
     </div>
 
     <div id="pane-courses">
@@ -206,7 +208,7 @@ textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     </div>
 
     <div id="pane-careers" class="hide">
-      <h2 style="margin-top:24px">Does this career belong on the list?</h2>
+      <h2 style="margin-top:24px" tabindex="-1">Does this career belong on the list?</h2>
       <div class="why">
         <p><strong>What this list is.</strong> These are the careers Career Pathfinder offers students
           as Mass Communications outcomes. Choose one and the tool shows Illinois wage data, the
@@ -231,7 +233,7 @@ textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         <button class="btn" id="finish">Review my answers</button>
         <button class="btn btn-primary hide" id="send">Send my answers</button>
       </div>
-      <p class="hint" id="sendnote" style="margin-top:10px"></p>
+      <p class="hint" id="sendnote" role="status" style="margin-top:10px"></p>
       <div class="out hide" id="out"></div>
     </div>
   </section>
@@ -300,7 +302,12 @@ function start(p){
   document.getElementById("s-rate").classList.remove("hide");
   buildKD();
   render();
+  focusCourse();
 }
+
+/* A redraw removes the button that was pressed. Focus goes to the new content,
+   or to the same control in the new list, never back to the top of the page. */
+function focusCourse(){ document.querySelector("#card h3").focus(); }
 
 /* ---------- step 2: courses ---------- */
 function ans(cid){
@@ -321,9 +328,11 @@ function render(){
     const s = (DATA.seeds[cc.id]||{}).status === "ask";
     const b = document.createElement("button");
     b.className = i===idx ? "on" : "";
+    if(i===idx) b.setAttribute("aria-current", "true");
     b.innerHTML = '<span class="dot ' + (done(cc.id) ? "done" : (s ? "ask" : "")) + '"></span>' +
-                  '<span><span class="num">' + (i+1) + '</span> ' + esc(cc.id) + '</span>';
-    b.onclick = () => { idx = i; render(); };
+                  '<span><span class="num">' + (i+1) + '</span> ' + esc(cc.id) +
+                  '<span class="sr">' + railState(cc.id) + '</span></span>';
+    b.onclick = () => { idx = i; render(); focusCourse(); };
     rail.appendChild(b);
   });
 
@@ -343,7 +352,7 @@ function render(){
       '<div class="head-row"><span class="course-no">' + esc(c.id) + '</span>' +
         '<span class="status' + (ask ? " ask" : "") + '">' +
         (ask ? "Needs your judgment" : "Confirm or correct") + '</span></div>' +
-      '<h3>' + esc(c.title) + '</h3>' +
+      '<h3 tabindex="-1">' + esc(c.title) + '</h3>' +
       '<p class="desc">' + esc(c.desc || "") + '</p>' +
       '<p class="factline"><b>' + esc(trackText) + '</b>' +
         '<span class="src">stated in the 2025 checksheets, not a question</span></p>' +
@@ -398,7 +407,7 @@ function render(){
   }
 
   document.getElementById("tw").onchange = e => { a.tracksWrong = e.target.checked; a.touched = true; save(); refreshRail(); };
-  document.getElementById("skip").onchange = e => { a.skip = e.target.checked; save(); render(); };
+  document.getElementById("skip").onchange = e => { a.skip = e.target.checked; save(); render(); document.getElementById("skip").focus(); };
   document.getElementById("prev").disabled = idx === 0;
   document.getElementById("next").textContent =
     idx === person.courses.length - 1 ? "Go to the career list" : "Next course";
@@ -409,16 +418,21 @@ function toggle(a, job, on){
   if(on){ if(i < 0) a.careers.push(job); } else if(i > -1){ a.careers.splice(i,1); }
   a.touched = true; save(); refreshRail();
 }
+function railState(cid){
+  return done(cid) ? ", answered" : (DATA.seeds[cid]||{}).status === "ask" ? ", needs your judgment" : "";
+}
 function refreshRail(){
   document.querySelectorAll("#rail .dot").forEach((d,i) => {
     const cid = person.courses[i].id;
+    d.parentElement.querySelector(".sr").textContent = railState(cid);
     d.classList.toggle("done", done(cid));
     d.classList.toggle("ask", !done(cid) && (DATA.seeds[cid]||{}).status === "ask");
   });
 }
-document.getElementById("prev").onclick = () => { if(idx>0){ idx--; render(); } };
+document.getElementById("prev").onclick = () => { if(idx>0){ idx--; render(); focusCourse(); } };
 document.getElementById("next").onclick = () => {
-  if(idx < person.courses.length - 1){ idx++; render(); } else showTab("careers");
+  if(idx < person.courses.length - 1){ idx++; render(); focusCourse(); }
+  else { showTab("careers"); document.querySelector("#pane-careers h2").focus({preventScroll:true}); }
 };
 
 /* ---------- career keep / drop ---------- */
@@ -437,13 +451,15 @@ function buildKD(){
       const btns = document.createElement("div"); btns.className = "btns";
       ["keep","drop"].forEach(v => {
         const b = document.createElement("button");
-        b.type = "button"; b.dataset.v = v; b.textContent = v === "keep" ? "Keep" : "Drop";
+        b.type = "button"; b.dataset.v = v; b.dataset.job = job.title;
+        b.innerHTML = (v === "keep" ? "Keep" : "Drop") + '<span class="sr">: ' + esc(job.title) + "</span>";
         const cur = state[person.email].careers[job.title];
         b.setAttribute("aria-pressed", cur === v);
         b.onclick = () => {
           if(cur === v) delete state[person.email].careers[job.title];
           else state[person.email].careers[job.title] = v;
           save(); buildKD();
+          [...host.querySelectorAll("button")].find(x => x.dataset.v === v && x.dataset.job === job.title).focus();
         };
         btns.appendChild(b);
       });
@@ -454,11 +470,14 @@ function buildKD(){
 
 /* ---------- tabs, payload, send ---------- */
 function showTab(which){
-  document.getElementById("tab-courses").classList.toggle("on", which === "courses");
-  document.getElementById("tab-careers").classList.toggle("on", which === "careers");
+  ["courses", "careers"].forEach(t => {
+    const b = document.getElementById("tab-" + t);
+    b.classList.toggle("on", t === which);
+    b.setAttribute("aria-pressed", t === which);
+  });
   document.getElementById("pane-courses").classList.toggle("hide", which !== "courses");
   document.getElementById("pane-careers").classList.toggle("hide", which === "courses");
-  scrollTo({top:0, behavior:"smooth"});
+  scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 }
 document.getElementById("tab-courses").onclick = () => showTab("courses");
 document.getElementById("tab-careers").onclick = () => showTab("careers");
