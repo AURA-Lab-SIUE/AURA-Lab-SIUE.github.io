@@ -1,0 +1,6 @@
+{
+  "dir": "dist",
+  "site": "https://aura-lab.siue.edu/",
+  "other": ["v2v", "v2v-hub", "v2v-r"],
+  "skip": ["sample-portfolios"]
+}
