@@ -11,6 +11,8 @@
 // router's popstate handling stays out of our way; sharing is via the explicit
 // full-page link.
 
+import { navigate } from 'astro:transitions/client';
+
 const isTheorySlug = (path: string) => /^\/theories\/[^/]+\/?$/.test(path);
 
 function els() {
@@ -24,7 +26,8 @@ function els() {
 }
 
 let lastTrigger: HTMLElement | null = null;
-let mapState: unknown = null; // the map's history state while the modal is open
+let mapState: Record<string, unknown> | null = null; // the map's history state while the modal is open
+let restoring = false; // true after a reload with the modal open, until its entry is popped
 
 function show() {
   const { modal } = els();
@@ -53,10 +56,11 @@ async function openFor(href: string) {
   // The map's own entry is set to null while the modal is open because the
   // ClientRouter ignores a popstate with null state. Otherwise closing would swap
   // the whole page and lose the reader's focus, zoom, and search on the map.
+  // The modal's entry carries a copy, so a reload can put it back (see recover).
   if (modal.hidden) {
     mapState = history.state;
     history.replaceState(null, '');
-    history.pushState({ theoryModal: true }, '');
+    history.pushState({ ...mapState, theoryModal: true }, '');
   }
   if (full) full.href = href;
   show();
@@ -81,7 +85,7 @@ async function openFor(href: string) {
     panel.scrollTop = 0;
     panel.focus();
   } catch {
-    window.location.href = href; // anything unexpected: fall back to navigation
+    leave(href); // anything unexpected: fall back to navigation
   }
 }
 
@@ -90,16 +94,39 @@ function closeModal() {
   else hide();
 }
 
+// Every way out of the modal closes it first. Otherwise the map's entry stays
+// null, and coming back to it later shows the wrong page under its address.
+function leave(href: string) {
+  window.addEventListener('popstate', () => void navigate(href), { once: true });
+  history.back();
+}
+
+// A reload shows the map with no modal, but the modal's entry is still on top.
+function recover() {
+  if (!history.state?.theoryModal) return;
+  const { theoryModal: _, ...rest } = history.state;
+  mapState = rest;
+  restoring = true;
+  history.back();
+}
+
 function onClickCapture(e: MouseEvent) {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if (!document.querySelector('[data-modal]')) return; // not on the map page
   const a = (e.target as Element)?.closest?.('a[href]') as HTMLElement | null;
   if (!a) return;
-  if (a.hasAttribute('data-modal-full')) return; // explicit "open full page" link
   if (a.hasAttribute('data-modal-close')) return;
   const href = a.getAttribute('href') || '';
-  if (!href.startsWith('/theories/')) return;
-  if (!isTheorySlug(href.split('?')[0])) return; // the index itself, not a slug
+  const { modal } = els();
+  const full = a.hasAttribute('data-modal-full'); // explicit "open full page" link
+  if (full || !isTheorySlug(href.split('?')[0])) {
+    const target = a.getAttribute('target');
+    if (!modal?.contains(a) || href.startsWith('#') || (target && target !== '_self')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    leave(href);
+    return;
+  }
   // Beat Astro's ClientRouter (bubble-phase) before it navigates.
   e.preventDefault();
   e.stopImmediatePropagation();
@@ -131,9 +158,17 @@ function keepTabInside(e: KeyboardEvent, modal: HTMLElement) {
   }
 }
 
-function onPop() {
+function onPop(e: PopStateEvent) {
+  if (restoring) {
+    restoring = false;
+    history.replaceState(mapState, '');
+    return;
+  }
   // URL is unchanged while the modal is open, so any popstate means "close".
   const { modal } = els();
+  // The router ignores an entry with null state. If one is reached from another
+  // page (for example, by picking it in the browser's history list), load it.
+  if (!modal && e.state === null && location.pathname.startsWith('/theories')) location.reload();
   if (!modal || modal.hidden) return;
   history.replaceState(mapState, '');
   hide();
@@ -159,4 +194,5 @@ function bind() {
 }
 
 bind();
+recover();
 document.addEventListener('astro:page-load', wireCloseButtons);

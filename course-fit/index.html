@@ -161,7 +161,9 @@ textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
-<div class="wrap">
+</head>
+<body>
+<main id="main" class="wrap">
   <header class="top">
     <div>
       <p class="eyebrow">Mass Communications &middot; curriculum</p>
@@ -451,7 +453,7 @@ function buildKD(){
       const btns = document.createElement("div"); btns.className = "btns";
       ["keep","drop"].forEach(v => {
         const b = document.createElement("button");
-        b.type = "button"; b.dataset.v = v; b.dataset.job = job.title;
+        b.type = "button"; b.dataset.v = v; b.dataset.job = job.title; b.dataset.track = t;
         b.innerHTML = (v === "keep" ? "Keep" : "Drop") + '<span class="sr">: ' + esc(job.title) + "</span>";
         const cur = state[person.email].careers[job.title];
         b.setAttribute("aria-pressed", cur === v);
@@ -459,7 +461,7 @@ function buildKD(){
           if(cur === v) delete state[person.email].careers[job.title];
           else state[person.email].careers[job.title] = v;
           save(); buildKD();
-          [...host.querySelectorAll("button")].find(x => x.dataset.v === v && x.dataset.job === job.title).focus();
+          [...host.querySelectorAll("button")].find(x => x.dataset.v === v && x.dataset.job === job.title && x.dataset.track === t).focus();
         };
         btns.appendChild(b);
       });
