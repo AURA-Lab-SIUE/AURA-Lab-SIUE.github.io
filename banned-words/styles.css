@@ -30,6 +30,7 @@
 * { box-sizing: border-box; }
 
 html { background: var(--paper); scroll-padding-top: 4.5rem; } /* clear of the sticky top bar */
+html:has(.topbar:focus-within) { scroll-padding-top: 0; } /* inside the bar the page must not move */
 body {
   margin: 0;
   background-color: var(--paper);

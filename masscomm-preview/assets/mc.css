@@ -73,6 +73,8 @@ textarea:focus-visible, [tabindex]:focus-visible, summary:focus-visible{
    or a jump target clear of all three. */
 html{ scroll-padding:11.25rem 0 3.5rem; }
 @media (max-width:1080px),(max-height:600px){ html{ scroll-padding-top:6.5rem; } }
+/* Inside a bar nothing is covered, so the page must not move. */
+html:has(.deptbar:focus-within),html:has(.insection:focus-within){ scroll-padding-top:0; }
 
 /* ============ DEPARTMENT BAR — solid SIUE red, sticky, persistent 7-item nav ============ */
 .deptbar{ position:sticky; top:0; z-index:40; background:var(--red); color:#fff;

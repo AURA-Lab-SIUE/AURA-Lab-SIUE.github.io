@@ -141,6 +141,8 @@ const inMore = more.some((it) => it.key === current);
   @media (max-width: 640px) {
     :global(html:has(.topbar:not(.topbar--poster))) { scroll-padding-top: 6.75rem; }
   }
+  /* Inside the bar nothing is covered, so the page must not move. */
+  :global(html:has(.topbar:focus-within)) { scroll-padding-top: 0 !important; }
   .topbar {
     position: sticky; top: 0; z-index: 20;
     backdrop-filter: blur(8px);
