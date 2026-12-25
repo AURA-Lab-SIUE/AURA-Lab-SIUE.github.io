@@ -93,7 +93,7 @@ const alumni = {
               {c.dims.map(d => <span class="cdim">{d}</span>)}
             </p>
           )}
-          <a class="link-underline text-accent-text text-sm mt-2 tap" href={c.orcid}>ORCID ↗</a>
+          <a class="link-underline text-accent-text text-sm mt-2 tap" href={c.orcid}>ORCID<span class="sr-only">: {c.name}</span> ↗</a>
         </div>
       ))}
     </div>

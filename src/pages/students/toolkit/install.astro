@@ -88,13 +88,13 @@ const mac = {
   </section>
 
   <SectionDivider kicker="Step 1 · one-time setup" title="Get a package manager." />
-  <section class="container-page grid gap-8 md:grid-cols-2">
+  <section class="container-page install-grid grid gap-8 md:grid-cols-2">
     <div>
       <h3 class="font-display text-2xl mb-3">Windows · winget</h3>
       <p class="text-muted mb-3">
         Already built into Windows 11. Open <b>Windows Terminal</b> and check:
       </p>
-      <pre class="codeblock" data-copy><code>winget --version</code></pre>
+      <pre class="codeblock" data-copy="winget version check"><code>winget --version</code></pre>
       <p class="text-muted mt-3 text-sm">
         No version number? Install <b>App Installer</b> from the Microsoft Store.
         Later, <code>winget upgrade --all</code> updates everything at once.
@@ -103,7 +103,7 @@ const mac = {
     <div>
       <h3 class="font-display text-2xl mb-3">Mac · Homebrew</h3>
       <p class="text-muted mb-3">Open <b>Terminal</b> and paste this one line:</p>
-      <pre class="codeblock" data-copy><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
+      <pre class="codeblock" data-copy="Homebrew setup"><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
       <p class="text-muted mt-3 text-sm">
         Follow the prompts, then reopen Terminal. Later, <code>brew upgrade</code>
         updates everything.
@@ -112,14 +112,14 @@ const mac = {
   </section>
 
   <SectionDivider kicker="Step 2 · the essentials" title="A starter set for any major." />
-  <section class="container-page grid gap-8 lg:grid-cols-2">
+  <section class="container-page install-grid grid gap-8 lg:grid-cols-2">
     <div>
       <h3 class="font-display text-xl mb-3">Windows</h3>
-      <pre class="codeblock" data-copy><code>{win.starter.join('\n')}</code></pre>
+      <pre class="codeblock" data-copy="Windows starter set"><code>{win.starter.join('\n')}</code></pre>
     </div>
     <div>
       <h3 class="font-display text-xl mb-3">Mac</h3>
-      <pre class="codeblock" data-copy><code>{mac.starter.join('\n')}</code></pre>
+      <pre class="codeblock" data-copy="Mac starter set"><code>{mac.starter.join('\n')}</code></pre>
     </div>
   </section>
 
@@ -127,23 +127,41 @@ const mac = {
   <section class="container-page space-y-10">
     <div class="add-block">
       <h3 class="font-display text-xl">Private / local AI</h3>
-      <div class="grid gap-6 lg:grid-cols-2 mt-3">
-        <pre class="codeblock" data-copy><code>{win.ai.join('\n')}</code></pre>
-        <pre class="codeblock" data-copy><code>{mac.ai.join('\n')}</code></pre>
+      <div class="install-grid grid gap-6 lg:grid-cols-2 mt-3">
+        <div>
+          <h4 class="os">Windows</h4>
+          <pre class="codeblock" data-copy="Windows AI tools"><code>{win.ai.join('\n')}</code></pre>
+        </div>
+        <div>
+          <h4 class="os">Mac</h4>
+          <pre class="codeblock" data-copy="Mac AI tools"><code>{mac.ai.join('\n')}</code></pre>
+        </div>
       </div>
     </div>
     <div class="add-block">
       <h3 class="font-display text-xl">Media & creation</h3>
-      <div class="grid gap-6 lg:grid-cols-2 mt-3">
-        <pre class="codeblock" data-copy><code>{win.media.join('\n')}</code></pre>
-        <pre class="codeblock" data-copy><code>{mac.media.join('\n')}</code></pre>
+      <div class="install-grid grid gap-6 lg:grid-cols-2 mt-3">
+        <div>
+          <h4 class="os">Windows</h4>
+          <pre class="codeblock" data-copy="Windows media tools"><code>{win.media.join('\n')}</code></pre>
+        </div>
+        <div>
+          <h4 class="os">Mac</h4>
+          <pre class="codeblock" data-copy="Mac media tools"><code>{mac.media.join('\n')}</code></pre>
+        </div>
       </div>
     </div>
     <div class="add-block">
       <h3 class="font-display text-xl">Coding & data</h3>
-      <div class="grid gap-6 lg:grid-cols-2 mt-3">
-        <pre class="codeblock" data-copy><code>{win.code.join('\n')}</code></pre>
-        <pre class="codeblock" data-copy><code>{mac.code.join('\n')}</code></pre>
+      <div class="install-grid grid gap-6 lg:grid-cols-2 mt-3">
+        <div>
+          <h4 class="os">Windows</h4>
+          <pre class="codeblock" data-copy="Windows coding tools"><code>{win.code.join('\n')}</code></pre>
+        </div>
+        <div>
+          <h4 class="os">Mac</h4>
+          <pre class="codeblock" data-copy="Mac coding tools"><code>{mac.code.join('\n')}</code></pre>
+        </div>
       </div>
     </div>
   </section>
@@ -154,6 +172,7 @@ const mac = {
       <a href="/students/toolkit/" class="link-underline text-accent-text">full toolkit →</a>
     </p>
   </section>
+  <p class="sr-only" role="status" data-copy-status></p>
 </BaseLayout>
 
 <style>
@@ -164,14 +183,16 @@ const mac = {
     color: #eae7f2;
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
-    padding: 1rem 1.1rem;
-    overflow-x: auto;
+    padding: 2.6rem 1.1rem 1rem;  /* the top strip holds the Copy button, so it never covers a command */
     font-family: theme('fontFamily.mono');
     font-size: 0.82rem;
     line-height: 1.7;
     position: relative;
   }
-  .codeblock code { white-space: pre; }
+  /* Long commands wrap. Copy still takes each one as a single line. */
+  .codeblock code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .install-grid > * { min-width: 0; }
+  .os { font-weight: 600; margin-bottom: 0.5rem; }
   code { font-family: theme('fontFamily.mono'); font-size: 0.9em; }
   /* :global — the button is injected by JS, so Astro's scoped attribute
      never lands on it; scoped selectors would not match. */
@@ -197,21 +218,32 @@ const mac = {
 </style>
 
 <script>
+  function say(message: string) {
+    const status = document.querySelector('[data-copy-status]');
+    if (status) status.textContent = message;
+  }
   function wireCopy() {
     document.querySelectorAll<HTMLElement>('.codeblock[data-copy]').forEach((block) => {
       if (block.querySelector('.copy-btn')) return;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'copy-btn';
-      btn.textContent = 'Copy';
+      const word = document.createElement('span');
+      word.textContent = 'Copy';
+      const what = document.createElement('span');
+      what.className = 'sr-only';
+      what.textContent = ` ${block.dataset.copy}`;
+      btn.append(word, what);
       btn.addEventListener('click', async () => {
         const code = block.querySelector('code')?.textContent ?? '';
         try {
           await navigator.clipboard.writeText(code);
-          btn.textContent = 'Copied';
-          setTimeout(() => (btn.textContent = 'Copy'), 1400);
+          word.textContent = 'Copied';
+          say(`Copied: ${block.dataset.copy}.`);
+          setTimeout(() => (word.textContent = 'Copy'), 1400);
         } catch {
-          btn.textContent = 'Ctrl+C';
+          word.textContent = 'Ctrl+C';
+          say('Copying was blocked. Select the commands and press Ctrl+C.');
         }
       });
       block.appendChild(btn);
