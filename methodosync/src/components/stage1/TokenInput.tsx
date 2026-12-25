@@ -44,8 +44,7 @@ export function TokenInput({ tags, onChange, inputValue, onInputChange, id }: To
     <div
       role="group"
       aria-label="Open codes"
-      className="flex min-h-[44px] cursor-text flex-wrap gap-1.5 rounded-lg p-2.5"
-      style={{ border: '1.5px solid var(--line)', background: 'var(--card)' }}
+      className="token-field flex min-h-[44px] cursor-text flex-wrap gap-1.5 rounded-lg p-2.5"
       onClick={() => inputRef.current?.focus()}
     >
       {tags.map((tag) => (
@@ -53,7 +52,7 @@ export function TokenInput({ tags, onChange, inputValue, onInputChange, id }: To
           {tag}
           <button
             type="button"
-            onClick={(e) => { e.stopPropagation(); onChange(tags.filter((t) => t !== tag)) }}
+            onClick={(e) => { e.stopPropagation(); onChange(tags.filter((t) => t !== tag)); inputRef.current?.focus() }}
             aria-label={`Remove open code: ${tag}`}
             className="rounded-full p-0.5 transition-opacity hover:opacity-60"
           >

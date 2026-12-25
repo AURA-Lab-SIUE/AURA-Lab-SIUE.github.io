@@ -16,14 +16,14 @@ export function AppHeader() {
     <header>
       {/* Site top bar */}
       <div
-        className="sticky top-0 z-40 border-b"
+        className="site-bar z-40 border-b"
         style={{
           borderColor: 'var(--line)',
           background: 'color-mix(in srgb, var(--paper) 84%, transparent)',
           backdropFilter: 'blur(8px)',
         }}
       >
-        <div className="mx-auto flex max-w-page items-center justify-between px-4 py-3.5 md:px-8">
+        <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5 md:px-8">
           <a href="/" className="inline-flex items-baseline gap-2.5">
             <span
               aria-hidden="true"
@@ -43,8 +43,8 @@ export function AppHeader() {
               SIUE&nbsp;·&nbsp;Mass&nbsp;Communications
             </span>
           </a>
-          <nav aria-label="AURA Lab site" className="hidden md:block">
-            <ul className="flex gap-5 lg:gap-6">
+          <nav aria-label="AURA Lab site">
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 lg:gap-x-6">
               {siteLinks.map((l) => (
                 <li key={l.href}>
                   <a
@@ -63,7 +63,7 @@ export function AppHeader() {
       {/* Tool title band */}
       <div className="mx-auto max-w-page px-4 pt-12 pb-6 md:px-8">
         <p className="seclabel mb-4">A methods instrument · qualitative → quantitative</p>
-        <h1 className="font-display text-5xl leading-none md:text-6xl">MethodoSync</h1>
+        <h1 className="font-display text-4xl leading-none sm:text-5xl md:text-6xl">MethodoSync</h1>
         <p className="mt-5 max-w-measure font-serif text-lg text-ink-soft md:text-xl">
           Code a YouTube video moment by moment, cluster what you find into
           categories and themes, and turn them into a rigorous quantitative

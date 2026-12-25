@@ -58,7 +58,7 @@ export function Stage3Panel({ headingRef }: Stage3PanelProps) {
 
       <div className="card card-pad mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-sans font-semibold">Seed variables from Stage 2</p>
+          <h3 className="font-sans font-semibold tracking-normal">Seed variables from Stage 2</h3>
           <p className="text-sm text-ink-soft">
             Creates one candidate variable per theme and category. Re-seeding keeps
             edits you have already made and adds anything new.
@@ -85,14 +85,14 @@ export function Stage3Panel({ headingRef }: Stage3PanelProps) {
       </div>
 
       <div className="mt-6">
-        <button onClick={addManualRow} className="btn-secondary">
+        <button id="add-variable" onClick={addManualRow} className="btn-secondary">
           <Plus size={14} aria-hidden="true" /> Add a variable manually
         </button>
       </div>
 
       {codebookRows.length > 0 && (
         <div className="mt-10 flex flex-wrap items-center gap-3 border-t pt-6" style={{ borderColor: 'var(--line)' }}>
-          <span className="seclabel mr-auto">Export codebook</span>
+          <h3 className="seclabel mr-auto">Export codebook</h3>
           <button onClick={handleMarkdown} className="btn-secondary">
             <FileText size={14} aria-hidden="true" /> Markdown (.md)
           </button>

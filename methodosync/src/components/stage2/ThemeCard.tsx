@@ -1,15 +1,29 @@
 import { Trash2 } from 'lucide-react'
 import { useAppStore } from '../../store/useAppStore'
+import { focusNeighbor } from '../../lib/focus'
 import type { Theme } from '../../types/annotation'
 
 export function ThemeCard({ theme }: { theme: Theme }) {
   const categories = useAppStore((s) => s.categories)
   const updateTheme = useAppStore((s) => s.updateTheme)
   const deleteTheme = useAppStore((s) => s.deleteTheme)
+  const themes = useAppStore((s) => s.themes)
   const toggleCategoryInTheme = useAppStore((s) => s.toggleCategoryInTheme)
 
+  function handleDelete() {
+    const ids = themes.map((x) => `theme-${x.id}`)
+    deleteTheme(theme.id)
+    focusNeighbor(ids, ids.indexOf(`theme-${theme.id}`), 'themes-heading')
+  }
+
   return (
-    <div className="card card-pad flex flex-col gap-3">
+    <div
+      id={`theme-${theme.id}`}
+      role="group"
+      aria-label={`Theme: ${theme.label}`}
+      tabIndex={-1}
+      className="card card-pad flex flex-col gap-3"
+    >
       <div className="flex items-start gap-2">
         <input
           value={theme.label}
@@ -19,7 +33,7 @@ export function ThemeCard({ theme }: { theme: Theme }) {
           style={{ fontSize: '1rem' }}
         />
         <button
-          onClick={() => deleteTheme(theme.id)}
+          onClick={handleDelete}
           className="btn-ghost shrink-0"
           aria-label={`Delete theme ${theme.label}`}
         >

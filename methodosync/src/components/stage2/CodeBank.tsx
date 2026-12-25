@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useAppStore } from '../../store/useAppStore'
+import { focusSoon } from '../../lib/focus'
 
 /**
  * The bank of every open code the student produced in Stage 1, with how often
@@ -57,7 +58,7 @@ export function CodeBank() {
   return (
     <div className="card card-pad">
       <div className="mb-3 flex items-center justify-between">
-        <p className="seclabel">Open code bank</p>
+        <h3 className="seclabel">Open code bank</h3>
         <span className="font-mono text-xs text-ink-soft">
           {stats.length} code{stats.length !== 1 ? 's' : ''}
           {unassignedCount > 0 && <> · {unassignedCount} unassigned</>}
@@ -79,7 +80,7 @@ export function CodeBank() {
                 <span key={c.id} className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs" style={{ background: 'var(--brick-wash)', color: 'var(--brick-deep)' }}>
                   → {c.label}
                   <button
-                    onClick={() => unassignCodeFromCategory(c.id, s.code)}
+                    onClick={() => { unassignCodeFromCategory(c.id, s.code); focusSoon(`assign-${s.code}`) }}
                     aria-label={`Remove ${s.code} from ${c.label}`}
                     className="hover:opacity-60"
                   >
