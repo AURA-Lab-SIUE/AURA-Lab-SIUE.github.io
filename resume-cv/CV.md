@@ -84,7 +84,7 @@ Lim, C., Ratan, R., Foxman, M., Beyea, D., Jeong, D., & Leith, A. P. (2025). Exa
 
 Beyea, D., Lim, C., Lover, A., Foxman, M., Ratan, R., & Leith, A. P. (2025). Zoom fatigue in review: A meta-analytical examination of videoconferencing fatigue's antecedents. *Computers in Human Behavior Reports, 17*(100571). https://doi.org/10.1016/j.chbr.2024.100571
 
-Foxman, M., Beyea, D., Leith, A. P., Ratan, R. A., Chen, V. H. H., & Klebig, B. (2021). Beyond genre: Classifying virtual reality experiences. *IEEE Transactions on Games, 14*(3), 466–477. https://doi.org/10.1109/TG.2021.3119521
+Foxman, M., Beyea, D., Leith, A. P., Ratan, R. A., Chen, V. H. H., & Klebig, B. (2022). Beyond genre: Classifying virtual reality experiences. *IEEE Transactions on Games, 14*(3), 466–477. https://doi.org/10.1109/TG.2021.3119521
 
 Leith, A. P., & Gheen, E. (2022). Twitch in the time of quarantine: The role of engagement in needs fulfillment. *Psychology of Popular Media, 11*(3), 275–280. https://doi.org/10.1037/ppm0000372
 
@@ -94,7 +94,7 @@ Ratan, R. A., Fordham, J., Leith, A. P., & Williams, D. (2019). Women keep it re
 
 DeGroot, J. M., & Leith, A. P. (2018). R.I.P. Kutner: Parasocial grief following the death of a television character. *OMEGA - Journal of Death and Dying, 77*, 199–216. https://doi.org/10.1177/0030222815600450
 
-Leith, A. P., Ratan, R. A., & Wohn, D. Y. (2016). The (de-)evolution of evolution games: Analyzing the accuracy of evolution depiction in video games. *Journal of Science Education and Technology, 25*, 655–664. https://doi.org/10.1007/s10956-016-9620-x
+Leith, A. P., Ratan, R. A., & Wohn, D. Y. (2016). The (de-)evolution of evolution games: A content analysis of the representation of evolution through natural selection in digital games. *Journal of Science Education and Technology, 25*, 655–664. https://doi.org/10.1007/s10956-016-9620-x
 
 ### Editorials
 
