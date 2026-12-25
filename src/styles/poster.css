@@ -18,6 +18,9 @@
 .poster-page h2.big { font-size: clamp(2.75rem, 6.4vw, 5.5rem); line-height: 0.95; }
 .poster-page a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .poster-page :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 0; }
+/* .btn is black on white and always sits on a black field, where currentColor
+   would draw a black ring on black. */
+.poster-page .btn:focus-visible { outline-color: var(--white); }
 .poster-page [hidden] { display: none !important; }
 
 .poster-page .btn {
