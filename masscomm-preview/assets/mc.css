@@ -69,6 +69,11 @@ textarea:focus-visible, [tabindex]:focus-visible, summary:focus-visible{
   min-width:44px; min-height:44px; background:none; border:1px solid #777; color:#fff; border-radius:4px;
   cursor:pointer; font-size:1rem; }
 
+/* The department bar, the section bar, and SIUE's bottom bar stay on screen. Keep a focused link
+   or a jump target clear of all three. */
+html{ scroll-padding:11.25rem 0 3.5rem; }
+@media (max-width:1080px),(max-height:600px){ html{ scroll-padding-top:6.5rem; } }
+
 /* ============ DEPARTMENT BAR — solid SIUE red, sticky, persistent 7-item nav ============ */
 .deptbar{ position:sticky; top:0; z-index:40; background:var(--red); color:#fff;
   box-shadow:0 2px 10px rgba(0,0,0,.14); }
@@ -213,6 +218,8 @@ textarea:focus-visible, [tabindex]:focus-visible, summary:focus-visible{
 
 /* ============ Interior: In-this-section nav (replaces removed sidebar) ============ */
 .insection{ position:sticky; top:3.625rem; z-index:30; background:#fff; border-bottom:1px solid var(--line); }
+/* On a phone, or zoomed in, this bar wraps to as many as five rows. It scrolls away there. */
+@media (max-width:1080px),(max-height:600px){ .insection{ position:static; } }
 .insection-inner{ max-width:var(--wrap); margin:0 auto; padding:.6rem 1.75rem;
   display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
 .insection .label{ font-weight:700; text-transform:uppercase; letter-spacing:.07em; font-size:.7rem;

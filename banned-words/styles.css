@@ -29,7 +29,7 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--paper); }
+html { background: var(--paper); scroll-padding-top: 4.5rem; } /* clear of the sticky top bar */
 body {
   margin: 0;
   background-color: var(--paper);

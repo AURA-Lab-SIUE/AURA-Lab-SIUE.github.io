@@ -110,8 +110,16 @@ function initConstellation(): void {
     if (!dot) return;
     const cx = Number(dot.getAttribute('cx')), cy = Number(dot.getAttribute('cy'));
     const x = pose.x + pose.k * cx, y = pose.y + pose.k * cy, edge = 60;
-    if (x > edge && x < W - edge && y > edge && y < H - edge) return;
-    animateTo(W / 2 - pose.k * cx, H / 2 - pose.k * cy, pose.k);
+    const inside = x > edge && x < W - edge && y > edge && y < H - edge;
+    if (!inside) animateTo(W / 2 - pose.k * cx, H / 2 - pose.k * cy, pose.k);
+    // Then move the page if the star sits under the menu bar or past the bottom edge.
+    window.setTimeout(() => {
+      if (document.activeElement !== node) return;
+      const star = dot.getBoundingClientRect(), gap = 24;
+      const top = (document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + gap;
+      if (star.top < top) window.scrollBy(0, star.top - top);
+      else if (star.bottom > window.innerHeight - gap) window.scrollBy(0, star.bottom - window.innerHeight + gap);
+    }, inside ? 0 : 640);
   };
 
   // ---- hover-linking: light a node's edges ----

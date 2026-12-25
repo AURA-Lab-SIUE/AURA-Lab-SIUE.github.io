@@ -136,6 +136,11 @@ const inMore = more.some((it) => it.key === current);
 </script>
 
 <style>
+  /* Room for the bar that stays on screen, so it never covers a focused link or a jump target. */
+  :global(html:has(.topbar:not(.topbar--poster))) { scroll-padding-top: 8.25rem; }
+  @media (max-width: 640px) {
+    :global(html:has(.topbar:not(.topbar--poster))) { scroll-padding-top: 6.75rem; }
+  }
   .topbar {
     position: sticky; top: 0; z-index: 20;
     backdrop-filter: blur(8px);
