@@ -22,6 +22,15 @@
     return h + '</tbody></table>';
   }
 
+  // Each result box is a status region. Only the box that changed is rewritten,
+  // so a screen reader reads that one and not all three.
+  function show(id, html) {
+    var el = document.getElementById(id);
+    if (el.dataset.html === html) return;
+    el.dataset.html = html;
+    el.innerHTML = html;
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var C = window.SamplingCore;
 
@@ -30,31 +39,31 @@
         secondsPerUnit: val('secondsPerUnit'), variables: val('variables'),
         hours: val('hours'), coders: val('coders')
       });
-      document.getElementById('out-time').innerHTML = t
+      show('out-time', t
         ? statsHtml([
             ['Seconds per unit, all variables', t.perUnit.toFixed(1)],
             ['Units the hours support', '<strong>' + t.units + '</strong>'],
             ['Before the reliability reserve', t.gross]
           ]) + notesHtml(t.notes)
-        : '';
+        : '');
 
       var r = C.reliabilitySample({ corpus: val('corpus'), rarest: val('rarest') });
-      document.getElementById('out-rel').innerHTML = r
+      show('out-rel', r
         ? statsHtml([
             ['Units in the fresh reliability sample', '<strong>' + r.n + '</strong>'],
             ['Share of the corpus', r.pct.toFixed(1) + '%']
           ]) + notesHtml(r.notes)
-        : '';
+        : '');
 
       var d = C.detectable({ n: val('n'), alpha: val('alpha'), power: val('power'), df: val('df') });
-      document.getElementById('out-power').innerHTML = d
+      show('out-power', d
         ? statsHtml([
             ['Smallest detectable d, two groups of ' + d.perGroup, n2(d.d)],
             ['Smallest detectable Cram&eacute;r&rsquo;s V, df ' + d.df, noZero(d.w)],
             ['Units needed for a medium d of .50', d.nForMedium],
             ['Units needed for a medium V of .30', d.nForW3]
           ]) + notesHtml(d.notes)
-        : '';
+        : '');
     }
 
     [].slice.call(document.querySelectorAll('input, select'))

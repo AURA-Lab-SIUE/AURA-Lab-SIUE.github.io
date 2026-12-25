@@ -1,5 +1,6 @@
 import { Trash2 } from 'lucide-react'
 import { useAppStore } from '../../store/useAppStore'
+import { focusNeighbor } from '../../lib/focus'
 import type { CodebookRow, VariableType } from '../../types/annotation'
 import { VARIABLE_TYPES } from '../../types/annotation'
 import { sanitizeVariableName } from '../../lib/sanitize'
@@ -16,6 +17,8 @@ export function CodebookRowCard({ row, index }: { row: CodebookRow; index: numbe
   const update = useAppStore((s) => s.updateCodebookRow)
   const setVariableType = useAppStore((s) => s.setVariableType)
   const remove = useAppStore((s) => s.deleteCodebookRow)
+  const codebookRows = useAppStore((s) => s.codebookRows)
+  const name = `V${index + 1}${row.variableName ? ` ${row.variableName}` : ''}`
 
   const typeHint = VARIABLE_TYPES.find((t) => t.value === row.variableType)?.hint
 
@@ -29,15 +32,26 @@ export function CodebookRowCard({ row, index }: { row: CodebookRow; index: numbe
     })
   }
 
+  function handleDelete() {
+    remove(row.id)
+    focusNeighbor(codebookRows.map((r) => `variable-${r.id}`), index, 'add-variable')
+  }
+
   return (
-    <div className="card card-pad flex flex-col gap-4">
+    <div
+      id={`variable-${row.id}`}
+      role="group"
+      aria-label={`Variable ${name}`}
+      tabIndex={-1}
+      className="card card-pad flex flex-col gap-4"
+    >
       <div className="flex items-center justify-between">
         <span className="figtag">V{index + 1}</span>
         <div className="flex items-center gap-2">
           <span className="font-mono text-[0.65rem] uppercase tracking-wider text-ink-soft">
             {ORIGIN_LABEL[row.origin]}
           </span>
-          <button onClick={() => remove(row.id)} className="btn-ghost" aria-label="Delete variable">
+          <button onClick={handleDelete} className="btn-ghost" aria-label={`Delete variable ${name}`}>
             <Trash2 size={13} aria-hidden="true" />
           </button>
         </div>

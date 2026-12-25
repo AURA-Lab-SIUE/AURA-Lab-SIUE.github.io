@@ -5,6 +5,7 @@ import { useAppStore } from '../../store/useAppStore'
 import { formatTimestamp } from '../../lib/time'
 import { buildStage1Markdown } from '../../lib/markdownBuilder'
 import { downloadBlob } from '../../utils/downloadBlob'
+import { focusNeighbor, focusSoon } from '../../lib/focus'
 import type { VideoPaneHandle } from './VideoPane'
 
 interface AnnotationListProps {
@@ -38,10 +39,21 @@ export function AnnotationList({ videoRef }: AnnotationListProps) {
     setTimeout(() => setCopied(false), 1800)
   }
 
+  function handleEdit(id: string, timestamp: number) {
+    beginEdit(id)
+    announce(`Editing the annotation at ${formatTimestamp(timestamp)}.`)
+    focusSoon('observation')
+  }
+
+  function handleDelete(id: string, index: number) {
+    deleteAnnotation(id)
+    focusNeighbor(sorted.map((a) => `annotation-${a.id}`), index, 'annotations-empty')
+  }
+
   if (annotations.length === 0) {
     return (
       <div className="card card-pad text-center">
-        <p className="font-serif text-ink-soft">
+        <p id="annotations-empty" tabIndex={-1} className="font-serif text-ink-soft outline-none">
           No annotations yet. Capture a moment, write what you see, and save it —
           your list builds here.
         </p>
@@ -52,7 +64,7 @@ export function AnnotationList({ videoRef }: AnnotationListProps) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="seclabel">{annotations.length} annotation{annotations.length !== 1 ? 's' : ''}</p>
+        <h3 className="seclabel">{annotations.length} annotation{annotations.length !== 1 ? 's' : ''}</h3>
         <div className="flex gap-2">
           <button onClick={handleCopy} className="btn-ghost">
             {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
@@ -65,8 +77,8 @@ export function AnnotationList({ videoRef }: AnnotationListProps) {
       </div>
 
       <ol className="flex flex-col gap-3">
-        {sorted.map((a) => (
-          <li key={a.id} className="card card-pad">
+        {sorted.map((a, i) => (
+          <li key={a.id} id={`annotation-${a.id}`} tabIndex={-1} className="card card-pad">
             <div className="flex items-start justify-between gap-3">
               <button
                 onClick={() => videoRef.current?.seekTo(a.timestamp)}
@@ -74,13 +86,15 @@ export function AnnotationList({ videoRef }: AnnotationListProps) {
                 style={{ color: 'var(--brick-text)' }}
                 title="Jump to this moment in the video"
               >
-                ▸ {formatTimestamp(a.timestamp)}
+                <span aria-hidden="true">▸ </span>
+                <span className="sr-only">Play the video from </span>
+                {formatTimestamp(a.timestamp)}
               </button>
               <div className="flex shrink-0 gap-1">
-                <button onClick={() => beginEdit(a.id)} className="btn-ghost" aria-label="Edit annotation">
+                <button id={`edit-${a.id}`} onClick={() => handleEdit(a.id, a.timestamp)} className="btn-ghost" aria-label={`Edit annotation at ${formatTimestamp(a.timestamp)}`}>
                   <Pencil size={13} aria-hidden="true" /> Edit
                 </button>
-                <button onClick={() => deleteAnnotation(a.id)} className="btn-ghost" aria-label="Delete annotation">
+                <button onClick={() => handleDelete(a.id, i)} className="btn-ghost" aria-label={`Delete annotation at ${formatTimestamp(a.timestamp)}`}>
                   <Trash2 size={13} aria-hidden="true" /> Delete
                 </button>
               </div>

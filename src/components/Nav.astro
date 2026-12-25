@@ -73,7 +73,7 @@ const inMore = more.some((it) => it.key === current);
         </details>
       </nav>
       {!poster && (
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" title="Dark mode">
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
             <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
             <path d="M12 3.5 A8.5 8.5 0 0 0 12 20.5 Z" fill="currentColor"/>
@@ -85,7 +85,7 @@ const inMore = more.some((it) => it.key === current);
 </header>
 
 {!poster && (
-  <div class="sitename" aria-label="AURA Lab">
+  <div class="sitename">
     <div class="container-page">
       <a href="/" class="brand tap">
         <span class="name">AURA&nbsp;Lab</span>
@@ -101,10 +101,15 @@ const inMore = more.some((it) => it.key === current);
       var btn = document.getElementById('theme-toggle');
       if (!btn || btn.dataset.wired) return;
       btn.dataset.wired = '1';
+      function tell() {
+        btn.setAttribute('aria-pressed', String((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark'));
+      }
+      tell();
       btn.addEventListener('click', function () {
         var cur = document.documentElement.getAttribute('data-theme') || 'dark';
         var next = cur === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
+        tell();
         try { localStorage.setItem('theme', next); } catch (e) {}
         var mc = document.querySelector('meta[name="theme-color"]');
         if (mc) mc.setAttribute('content', next === 'light' ? '#f6f3ec' : '#101113');

@@ -12,7 +12,7 @@ const { name, blurb, href, language, repo, seeAlso } = Astro.props;
 const external = href.startsWith('http');
 const isLive = external || href.startsWith('/');
 // A live/hosted app gets an "Open" affordance; a bare repo gets "Repository".
-const primaryLabel = repo || !external ? 'Open ↗' : 'Repository ↗';
+const primaryLabel = repo || !external ? 'Open' : 'Repository';
 ---
 <article class="card p-6 flex flex-col">
   <header class="flex items-baseline justify-between gap-4">
@@ -24,10 +24,10 @@ const primaryLabel = repo || !external ? 'Open ↗' : 'Repository ↗';
   <p class="mt-1 text-muted">{blurb}</p>
   <p class="mt-1 flex flex-wrap gap-x-5 text-sm">
     <a class="link-underline text-accent-text tap" href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
-      {isLive ? primaryLabel : 'Repository ↗'}
+      {isLive ? primaryLabel : 'Repository'}<span class="sr-only">: {name}</span> ↗
     </a>
     {repo && (
-      <a class="link-underline text-muted tap" href={repo} target="_blank" rel="noopener">Source ↗</a>
+      <a class="link-underline text-muted tap" href={repo} target="_blank" rel="noopener">Source<span class="sr-only">: {name}</span> ↗</a>
     )}
     {seeAlso && (
       <a class="link-underline text-muted tap" href={seeAlso.href} target="_blank" rel="noopener">{seeAlso.label}</a>

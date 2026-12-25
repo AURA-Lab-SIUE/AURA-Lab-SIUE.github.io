@@ -264,6 +264,7 @@ const weeks = [
 
   .weeks {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     counter-reset: none;
     list-style: none;
@@ -271,7 +272,7 @@ const weeks = [
   }
   .week {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 1.5rem;
     padding: 1.75rem;
     align-items: start;
@@ -324,9 +325,10 @@ const weeks = [
     line-height: 1.45;
     color: var(--paper-muted);
   }
-  .week-steps code {
+  .week-steps :global(code) {
     font-family: theme('fontFamily.mono');
     font-size: 0.88em;
+    overflow-wrap: anywhere;
   }
   .week-meta {
     margin-top: 1rem;
@@ -353,7 +355,7 @@ const weeks = [
   .week-obj span { opacity: 0.6; margin-right: 0.3rem; }
 
   @media (max-width: 560px) {
-    .week { grid-template-columns: 1fr; gap: 0.5rem; }
+    .week { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
     .week-num { font-size: 2rem; }
   }
 </style>

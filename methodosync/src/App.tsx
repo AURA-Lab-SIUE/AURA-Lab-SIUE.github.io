@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { AppHeader } from './components/layout/AppHeader'
 import { StageNav } from './components/layout/StageNav'
 import { ProjectBar } from './components/layout/ProjectBar'
@@ -7,7 +7,6 @@ import { Stage1Panel } from './components/stage1/Stage1Panel'
 import { Stage2Panel } from './components/stage2/Stage2Panel'
 import { Stage3Panel } from './components/stage3/Stage3Panel'
 import { useAppStore } from './store/useAppStore'
-import type { Stage } from './store/useAppStore'
 
 export default function App() {
   const activeStage = useAppStore((s) => s.activeStage)
@@ -15,19 +14,24 @@ export default function App() {
   const stage1Ref = useRef<HTMLHeadingElement>(null)
   const stage2Ref = useRef<HTMLHeadingElement>(null)
   const stage3Ref = useRef<HTMLHeadingElement>(null)
-  const panelRefs: Record<Stage, React.RefObject<HTMLHeadingElement | null>> = {
-    stage1: stage1Ref,
-    stage2: stage2Ref,
-    stage3: stage3Ref,
-  }
+
+  // Every route to another stage (tab, Next button, opened project) lands on its heading.
+  const shownStage = useRef(activeStage)
+  useEffect(() => {
+    if (shownStage.current === activeStage) return
+    shownStage.current = activeStage
+    const headings = { stage1: stage1Ref, stage2: stage2Ref, stage3: stage3Ref }
+    headings[activeStage].current?.focus()
+  }, [activeStage])
 
   return (
     <div className="flex min-h-screen flex-col">
+      <a href="#main" className="skip-link">Skip to main content</a>
       <LiveRegion />
       <AppHeader />
-      <StageNav panelRefs={panelRefs} />
+      <StageNav />
 
-      <main className="mx-auto w-full max-w-page flex-1 px-4 py-8 md:px-8">
+      <main id="main" tabIndex={-1} className="outline-none mx-auto w-full max-w-page flex-1 px-4 py-8 md:px-8">
         <ProjectBar />
 
         <div

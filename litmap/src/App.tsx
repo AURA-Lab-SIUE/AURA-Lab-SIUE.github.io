@@ -12,7 +12,7 @@ export default function App() {
   const stage = useAppStore((s) => s.stage)
   return (
     <>
-      <a href="#main" className="sr-only">Skip to main content</a>
+      <a href="#main" className="skip-link">Skip to main content</a>
       <AppHeader />
       <NextStep />
       <StageNav />
@@ -32,7 +32,7 @@ export default function App() {
           LitMap follows Chapter 4 of <em>Vibes to Variables</em>. Everything runs in your
           browser: your reading is saved on this device and is never uploaded. Save a project
           file to move your work between computers, or to carry it into{' '}
-          <a className="link-underline" style={{ color: 'var(--brick)' }} href="/methodosync/">
+          <a className="link-underline" style={{ color: 'var(--brick-text)' }} href="/methodosync/">
             MethodoSync
           </a>{' '}
           when you start coding.

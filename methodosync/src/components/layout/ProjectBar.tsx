@@ -69,6 +69,7 @@ export function ProjectBar() {
             accept=".json,application/json"
             aria-label="Open a saved project file"
             className="sr-only"
+            tabIndex={-1}  /* the Open project button above opens it */
             onChange={(e) => {
               const f = e.target.files?.[0]
               if (f) handleOpenFile(f)

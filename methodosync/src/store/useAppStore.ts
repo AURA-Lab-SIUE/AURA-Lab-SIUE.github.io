@@ -107,6 +107,9 @@ interface AppState {
   announce: (message: string) => void
 }
 
+// One timer, so an earlier message's timeout cannot wipe out a newer message.
+let clearAnnouncement: ReturnType<typeof setTimeout> | undefined
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
@@ -249,7 +252,8 @@ export const useAppStore = create<AppState>()(
         set((s) => ({
           categories: s.categories.map((c) => (c.id === id ? { ...c, ...patch } : c)),
         })),
-      deleteCategory: (id) =>
+      deleteCategory: (id) => {
+        const label = get().categories.find((c) => c.id === id)?.label
         set((s) => ({
           categories: s.categories.filter((c) => c.id !== id),
           themes: s.themes.map((t) => ({
@@ -259,23 +263,31 @@ export const useAppStore = create<AppState>()(
           codebookRows: s.codebookRows.filter(
             (r) => !(r.origin === 'category' && r.sourceId === id)
           ),
-        })),
-      assignCodeToCategory: (categoryId, code) =>
+        }))
+        get().announce(`Category "${label}" deleted.`)
+      },
+      assignCodeToCategory: (categoryId, code) => {
         set((s) => ({
           categories: s.categories.map((c) =>
             c.id === categoryId && !c.openCodes.includes(code)
               ? { ...c, openCodes: [...c.openCodes, code] }
               : c
           ),
-        })),
-      unassignCodeFromCategory: (categoryId, code) =>
+        }))
+        const label = get().categories.find((c) => c.id === categoryId)?.label
+        get().announce(`"${code}" added to "${label}".`)
+      },
+      unassignCodeFromCategory: (categoryId, code) => {
         set((s) => ({
           categories: s.categories.map((c) =>
             c.id === categoryId
               ? { ...c, openCodes: c.openCodes.filter((x) => x !== code) }
               : c
           ),
-        })),
+        }))
+        const label = get().categories.find((c) => c.id === categoryId)?.label
+        get().announce(`"${code}" removed from "${label}".`)
+      },
 
       // ── Stage 2: themes ────────────────────────────────────────────────
       themes: [],
@@ -295,13 +307,16 @@ export const useAppStore = create<AppState>()(
         set((s) => ({
           themes: s.themes.map((t) => (t.id === id ? { ...t, ...patch } : t)),
         })),
-      deleteTheme: (id) =>
+      deleteTheme: (id) => {
+        const label = get().themes.find((t) => t.id === id)?.label
         set((s) => ({
           themes: s.themes.filter((t) => t.id !== id),
           codebookRows: s.codebookRows.filter(
             (r) => !(r.origin === 'theme' && r.sourceId === id)
           ),
-        })),
+        }))
+        get().announce(`Theme "${label}" deleted.`)
+      },
       toggleCategoryInTheme: (themeId, categoryId) =>
         set((s) => ({
           themes: s.themes.map((t) => {
@@ -415,8 +430,10 @@ export const useAppStore = create<AppState>()(
             }
           }),
         })),
-      deleteCodebookRow: (id) =>
-        set((s) => ({ codebookRows: s.codebookRows.filter((r) => r.id !== id) })),
+      deleteCodebookRow: (id) => {
+        set((s) => ({ codebookRows: s.codebookRows.filter((r) => r.id !== id) }))
+        get().announce(`Variable deleted. ${get().codebookRows.length} left.`)
+      },
 
       // ── Project I/O ────────────────────────────────────────────────────
       loadProject: (project) =>
@@ -450,8 +467,9 @@ export const useAppStore = create<AppState>()(
       // ── Accessibility announcements ────────────────────────────────────
       announcement: '',
       announce: (message) => {
+        clearTimeout(clearAnnouncement)
         set({ announcement: message })
-        setTimeout(() => set({ announcement: '' }), 2500)
+        clearAnnouncement = setTimeout(() => set({ announcement: '' }), 2500)
       },
     }),
     {

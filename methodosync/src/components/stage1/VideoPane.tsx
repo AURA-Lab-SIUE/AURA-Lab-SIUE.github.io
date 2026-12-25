@@ -94,6 +94,7 @@ export const VideoPane = forwardRef<VideoPaneHandle, VideoPaneProps>(
             onKeyDown={(e) => e.key === 'Enter' && handleLoad()}
             placeholder="Paste a YouTube URL or video ID…"
             className="field-input flex-1"
+            aria-invalid={error ? true : undefined}
             aria-describedby={error ? 'yt-url-error' : undefined}
           />
           <button onClick={handleLoad} className="btn-primary shrink-0">

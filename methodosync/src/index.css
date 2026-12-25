@@ -80,7 +80,8 @@
     }
   }
 
-  html { background: var(--paper); scroll-behavior: smooth; }
+  /* scroll-padding keeps a focused control clear of the two sticky bars */
+  html { background: var(--paper); scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   body {
     background-color: var(--paper);
     /* faint graph-paper grid — the "instrument" motif, sitewide and subtle */
@@ -122,6 +123,26 @@
 }
 
 @layer components {
+  .skip-link { position: absolute; left: -9999px; }
+  .skip-link:focus {
+    position: fixed; left: 12px; top: 12px; z-index: 50;
+    padding: 8px 14px; border-radius: 6px;
+    background: var(--card); color: var(--ink);
+    font-family: theme('fontFamily.sans'); font-weight: 600;
+  }
+
+  /* On phones, and at 400% zoom, the two bars would cover most of the screen:
+     the site bar scrolls away, and on a short screen so do the stage tabs. */
+  .site-bar, .stage-nav { position: static; }
+  @media (min-height: 481px) {
+    .stage-nav { position: sticky; top: 0; }
+    @media (min-width: 768px) {
+      html { scroll-padding-top: 9rem; }
+      .site-bar { position: sticky; top: 0; }
+      .stage-nav { top: 57px; }
+    }
+  }
+
   /* Mono "FIG." tag — the instrument label used across the site. */
   .figtag {
     font-family: theme('fontFamily.mono');
@@ -174,7 +195,8 @@
     transition: background 200ms var(--ease-out), transform 200ms var(--ease-out);
   }
   .btn-primary:hover { background: var(--brick-fill-deep); border-color: var(--brick-fill-deep); transform: translateY(-1px); }
-  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn-primary:disabled,
+  .btn-primary[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
 
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm;
@@ -217,9 +239,15 @@
     transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
   }
   .field-input:focus {
-    outline: none;
+    outline: 2px solid var(--brick);
+    outline-offset: 1px;
     border-color: var(--brick);
-    box-shadow: 0 0 0 3px rgba(168, 50, 42, 0.12);
+  }
+  .token-field { border: 1.5px solid var(--line); background: var(--card); }
+  .token-field:has(.token-input:focus) {
+    outline: 2px solid var(--brick);
+    outline-offset: 1px;
+    border-color: var(--brick);
   }
   /* No opacity: the placeholders carry worked examples a student reads. */
   .field-input::placeholder,
