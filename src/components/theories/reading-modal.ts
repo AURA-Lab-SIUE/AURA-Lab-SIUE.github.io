@@ -24,6 +24,7 @@ function els() {
 }
 
 let lastTrigger: HTMLElement | null = null;
+let mapState: unknown = null; // the map's history state while the modal is open
 
 function show() {
   const { modal } = els();
@@ -49,7 +50,14 @@ async function openFor(href: string) {
   if (!modal || !panel || !body) return;
 
   // one history entry represents "a modal is open" — Back returns to the map.
-  if (modal.hidden) history.pushState({ theoryModal: true }, '');
+  // The map's own entry is set to null while the modal is open because the
+  // ClientRouter ignores a popstate with null state. Otherwise closing would swap
+  // the whole page and lose the reader's focus, zoom, and search on the map.
+  if (modal.hidden) {
+    mapState = history.state;
+    history.replaceState(null, '');
+    history.pushState({ theoryModal: true }, '');
+  }
   if (full) full.href = href;
   show();
   body.innerHTML = '<p class="t-modal-loading">Loading…</p>';
@@ -105,12 +113,30 @@ function onKey(e: KeyboardEvent) {
     e.preventDefault();
     closeModal();
   }
+  if (e.key === 'Tab' && modal && !modal.hidden) keepTabInside(e, modal);
+}
+
+// The dialog says aria-modal, so Tab must not walk out to the page behind it.
+function keepTabInside(e: KeyboardEvent, modal: HTMLElement) {
+  const stops = Array.from(
+    modal.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, summary, [tabindex="0"]'),
+  ).filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0);
+  if (!stops.length) { e.preventDefault(); return; }
+  const first = stops[0], last = stops[stops.length - 1];
+  const at = document.activeElement as HTMLElement | null;
+  const inside = !!at && stops.includes(at);
+  if (e.shiftKey ? at === first || !inside : at === last || !modal.contains(at)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
 }
 
 function onPop() {
   // URL is unchanged while the modal is open, so any popstate means "close".
   const { modal } = els();
-  if (modal && !modal.hidden) hide();
+  if (!modal || modal.hidden) return;
+  history.replaceState(mapState, '');
+  hide();
 }
 
 function wireCloseButtons() {
