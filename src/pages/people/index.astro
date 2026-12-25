@@ -73,7 +73,7 @@ const alumni = {
         <li><a class="link-underline text-accent-text tap" href={director.links.orcid}>ORCID ↗</a></li>
         <li><a class="link-underline text-accent-text tap" href={director.links.website}>{director.links.website.replace('https://', '')} ↗</a></li>
         {director.links.github.map(g => (
-          <li><a class="link-underline text-accent-text tap" href={g.href}>github.com/{g.label} ↗</a></li>
+          <li><a class="link-underline text-accent-text tap" href={g.href}>{g.label} ↗</a></li>
         ))}
       </ul>
     </div>
