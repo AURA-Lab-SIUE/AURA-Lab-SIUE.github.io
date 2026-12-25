@@ -84,7 +84,7 @@ Lim, C., Ratan, R., Foxman, M., Beyea, D., Jeong, D., & Leith, A. P. (2025). Exa
 
 Beyea, D., Lim, C., Lover, A., Foxman, M., Ratan, R., & Leith, A. P. (2025). Zoom fatigue in review: A meta-analytical examination of videoconferencing fatigue's antecedents. *Computers in Human Behavior Reports, 17*(100571). https://doi.org/10.1016/j.chbr.2024.100571
 
-Foxman, M., Beyea, D., Leith, A. P., Ratan, R. A., Chen, V. H. H., & Klebig, B. (2021). Beyond genre: Classifying virtual reality experiences. *IEEE Transactions on Games, 14*(3), 466–477. https://doi.org/10.1109/TG.2021.3119521
+Foxman, M., Beyea, D., Leith, A. P., Ratan, R. A., Chen, V. H. H., & Klebig, B. (2022). Beyond genre: Classifying virtual reality experiences. *IEEE Transactions on Games, 14*(3), 466–477. https://doi.org/10.1109/TG.2021.3119521
 
 Leith, A. P., & Gheen, E. (2022). Twitch in the time of quarantine: The role of engagement in needs fulfillment. *Psychology of Popular Media, 11*(3), 275–280. https://doi.org/10.1037/ppm0000372
 
@@ -94,7 +94,7 @@ Ratan, R. A., Fordham, J., Leith, A. P., & Williams, D. (2019). Women keep it re
 
 DeGroot, J. M., & Leith, A. P. (2018). R.I.P. Kutner: Parasocial grief following the death of a television character. *OMEGA - Journal of Death and Dying, 77*, 199–216. https://doi.org/10.1177/0030222815600450
 
-Leith, A. P., Ratan, R. A., & Wohn, D. Y. (2016). The (de-)evolution of evolution games: Analyzing the accuracy of evolution depiction in video games. *Journal of Science Education and Technology, 25*, 655–664. https://doi.org/10.1007/s10956-016-9620-x
+Leith, A. P., Ratan, R. A., & Wohn, D. Y. (2016). The (de-)evolution of evolution games: A content analysis of the representation of evolution through natural selection in digital games. *Journal of Science Education and Technology, 25*, 655–664. https://doi.org/10.1007/s10956-016-9620-x
 
 ### Editorials
 
@@ -109,30 +109,6 @@ Beyea, D., Foxman, M., Ratan, R., Klebig, B., Leith, A. P., & Chen, V. H. H. (20
 ### External Funding (Awarded)
 
 **NSF FW-HTF-R Collaborative Research**, PI, SIUE award (NSF 2128813). *Virtual Meeting Support for Enhanced Well-Being and Equity for Game Developers.* $70,458 to SIUE, one of four collaborative awards totaling $1,599,851 (Michigan State University, lead; University of Oregon; University of Wisconsin–Whitewater; SIUE); 10/2021 – 04/2025.
-
-<!-- INTERNAL-ONLY-START -->
-### External Funding (Under Review)
-
-**Humanity AI, Communities Leading on AI**, Co-PI and Technical Lead (R. A. Ratan, PI; Michigan State University, lead). *Meaningful XR: Community Governance of AI in Scholarly Life.* $215,289 SIUE subaward; 07/2027 – 06/2030. Submitted 2026-10-01.
-
-**Spencer Foundation Racial Equity Research Grant**, PI. *At the Margins of Two Systems: Paraprofessionals, AI Tools, and Multilingual Neurodiverse Learners in K-5 Classrooms.* $74,911 (direct costs, no indirect); 01/2027 – 12/2028; SIUE. Submitted 2026-07-01.
-
-**Spencer Foundation Vision Grant**, PI (with L. Marianno, Co-PI). *Who Gets Told: Institutional Communication of Artificial Intelligence and the Distribution of Educational Opportunity.* $75,000 (direct costs, no indirect); 05/2027 – 10/2028; SIUE. Submitted 2026-09-16.
-
-### External Funding (Submitted, Not Awarded)
-
-**NSF FINDERS FOUNDRY (NSF 26-507)**, Planning Grant, PI. *Co-Designing AI Learning Supports with K-5 Paraprofessionals for Students Who Receive IEP Services.* $50,000; SIUE. Submitted 2026-05-27; declined 2026-08-10.
-
-**NSF Future CoRe (HCC)**, PI. *Distributed AI Agents for Scalable Interaction Modeling and Feedback Aggregation in Technical Learning.* $476,892; 01/2026 – 12/2030; SIUE. Submitted 2025-09-11; declined 2026-04-30.
-
-**NSF Collaborative Research**, PI (SIUE site; NSF Proposal 2507015). *Improving Equity and Wellbeing in Virtual Classrooms via AI-enhanced Avatars.* $562,180 collaborative total (SIUE site $49,999); 05/2025 – 05/2028. Submitted 2024-11-04; declined 2025-08-15.
-
-**Wellcome Discovery Research Award**, Co-Applicant (25% research time). *AI- and IoT-Driven Innovations for Malaria and Insect Vector Surveillance and Control.* $800,044; 2025. Partnership with the University of Zambia. Proposal fully prepared; withdrawn prior to an award decision.
-
-**Spencer Foundation**, PI. *Innovating for Inclusivity: Mixed Reality and Digital Learning Modalities as Educational Equalizers.* $249,884; 2025.
-
-**NEH Dangers and Opportunities of Technology**, Co-PI (with A. Speno, Co-PI). $149,975; 2024.
-<!-- INTERNAL-ONLY-END -->
 
 ### Internal Funding
 
@@ -200,28 +176,6 @@ Cross-unit mentoring at SIUE spanning Mass Communications, Applied Communication
 ## Intellectual Property & Technology Transfer (SIUE)
 
 **GearOut** (formerly Control Room / The Cage). Equipment reservation and checkout platform for universities; deployed at SIUE as "MassComm Checkout." 155 files, 21.5K LoC, 57 API routes, 21 models. Sole developer (300+ hours). Disclosed via SIU System OTMIR (Office of Technology Management & Industry Relations); SIUE retains the IP. Licensed to SIM-DAD LLC through OTMIR, September 2026. Repository private.
-
----
-
-<!-- INTERNAL-ONLY-START -->
-## Intellectual Contributions in Submission (Under Review)
-
-Leith, A. P., Foxman, M., Lin, Q., Boltz, L. O., & Ratan, R. A. Play to learn in VR: Affordances and constraints of virtual reality. *Journal of Computer Assisted Learning.* Submitted 2026-11-07.
-
-Leith, A. P., Milik, O., Lim, C., & Foxman, M. Nothing compares: Equivalence testing as feminist measurement of gendered affect in pandemic remote-work discourse. *Women's Studies in Communication.* Submitted 2026-10-05.
-
-Leith, A. P. When Watching Isn't Enough: Viewer Agency and the Convergent Expansion of Gamespace in Gameplay Livestreaming. *Convergence: The International Journal of Research into New Media Technologies.*
-
-### Conference Papers in Submission
-
-Leith, A. P., Foxman, M., Lin, Q., Boltz, L. O., & Ratan, R. A. Play to learn in VR: The affordances and constraints of VR as a learning platform. *International Communication Association 77th Annual Conference*, Computational Methods Division. Submitted 2026-11-01.
-
-Leith, A. P., Wolfe, C., & Foxman, M. Funding the front from the chat [Work in progress]. *International Communication Association 77th Annual Conference*, Political Communication Division. Submitted 2026-11-01.
-
-### Submitted, Not Accepted
-
-Leith, A. P. Asymmetric Ties: A Convergence Model of Parasocial and Interpersonal Relationships in Platformed Media. *Mass Communication & Society.* Submitted 2026-07-29; desk-rejected 2026-08-31.
-<!-- INTERNAL-ONLY-END -->
 
 ---
 
