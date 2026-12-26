@@ -23,6 +23,7 @@
     --brick-wash: #f1e4e1;  /* faint tint for callouts / badges               */
     --siue:       #e5182d;  /* EXACT SIUE red — institutional mark ONLY       */
     --line:       rgba(30, 27, 24, 0.14);  /* hairlines, borders             */
+    --edge:       #7d7466;  /* the border of a field: 3:1 or better (WCAG 1.4.11) */
     --grid:       rgba(30, 27, 24, 0.05);  /* faint graph-paper grid          */
 
     /* Solid fills that carry WHITE text — kept distinct from --brick so dark
@@ -62,6 +63,7 @@
     --brick-fill-deep: #b0301f;  /* white text 6.4:1            */
     --siue:       #e5182d;
     --line:       rgba(236, 237, 239, 0.15);
+    --edge:       #858a91;
     --grid:       rgba(236, 237, 239, 0.05);
     --shadow-card:       0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-card-hover: 0 16px 34px -18px rgba(0, 0, 0, 0.75);
@@ -74,7 +76,7 @@
       --brick: #e05a4a; --brick-deep: #e0705f; --brick-wash: #2b1a17; --siue: #e5182d;
       --brick-text: #e66a5a;
       --brick-fill: #c33d2e; --brick-fill-deep: #b0301f;
-      --line: rgba(236,237,239,0.15); --grid: rgba(236,237,239,0.05);
+      --line: rgba(236,237,239,0.15); --edge: #858a91; --grid: rgba(236,237,239,0.05);
       --shadow-card: 0 1px 2px rgba(0,0,0,0.4); --shadow-card-hover: 0 16px 34px -18px rgba(0,0,0,0.75);
       color-scheme: dark;
     }
@@ -219,7 +221,7 @@
   .field-input {
     @apply w-full rounded-lg px-3 py-2.5 text-sm;
     font-family: theme('fontFamily.serif');
-    border: 1.5px solid var(--line);
+    border: 1.5px solid var(--edge);
     background: var(--card);
     color: var(--ink);
     transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);

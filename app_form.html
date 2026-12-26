@@ -34,10 +34,12 @@
         label {
             cursor: pointer;
         }
+        /* A field's border has to be seen (WCAG 1.4.11, 3:1). */
+        :root input, :root textarea, :root select { border-color: #6b7280; }
     </style>
 <style id="tool-dark">
 :root[data-theme="dark"] body{background:#101113;color:#ECEDEF;}
-:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:#191b1e;color:#ECEDEF;border-color:rgba(236,237,239,.22);}
+:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:#191b1e;color:#ECEDEF;border-color:#858a91;}
 :root[data-theme="dark"] label,:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3,:root[data-theme="dark"] p{color:#ECEDEF;}
 :root[data-theme="dark"] [style*="#f8fafc"]{background:#191b1e !important;color:#ECEDEF;}
 </style>
