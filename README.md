@@ -150,6 +150,7 @@ npm install
 npm run dev               # http://localhost:4321
 npm run build             # output to ./dist (postbuild copies the standalone apps)
 npm run check             # type-check + Astro diagnostics
+npm run a11y              # WCAG 2.1 A and AA on every page of ./dist, in Chrome; a failure stops the deploy
 npm run preview           # serve ./dist locally
 npm run validate:theories # validate src/data/theories.json against its schema
 npm test                  # vitest (theory filter + utils)

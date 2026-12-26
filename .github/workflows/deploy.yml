@@ -31,6 +31,8 @@ jobs:
           key: lychee-0.24.2-${{ runner.os }}
       # The build ends with scripts/link-check.js: a broken link inside the site stops it.
       - run: npm run build
+      # WCAG 2.1 A and AA on every page, in the runner's own Chrome. A failure stops the publish.
+      - run: npm run a11y
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist

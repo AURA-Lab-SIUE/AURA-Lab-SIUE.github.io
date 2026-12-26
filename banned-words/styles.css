@@ -13,6 +13,7 @@
   --brick-wash: #f1e4e1;
   --siue:       #e5182d;
   --line:       rgba(30, 27, 24, 0.14);
+  --edge:       #7d7466;  /* the border of a field: 3:1 or better (WCAG 1.4.11) */
   --grid:       rgba(30, 27, 24, 0.05);
   --muted:      var(--ink-soft);
   --measure:    68ch;
@@ -182,7 +183,7 @@ code {
 }
 textarea, input[type="file"] {
   width: 100%; font-family: var(--font-serif); font-size: 0.95rem; color: var(--ink);
-  background: var(--card); border: 1.5px solid var(--line); border-radius: 8px;
+  background: var(--card); border: 1.5px solid var(--edge); border-radius: 8px;
   padding: 0.7rem 0.8rem;
 }
 textarea { min-height: 110px; resize: vertical; }
@@ -282,7 +283,7 @@ blockquote {
 :root[data-theme="dark"] {
   --paper: #101113; --card: #191b1e; --ink: #ECEDEF; --ink-soft: #A6A9AE;
   --brick: #e0705f; --brick-deep: #e8907f; --btn-ink: #101113; --brick-wash: #2b1a17; --siue: #e5182d;
-  --line: rgba(236,237,239,0.15); --grid: rgba(236,237,239,0.05);
+  --line: rgba(236,237,239,0.15); --edge: #858a91; --grid: rgba(236,237,239,0.05);
   --shadow-card: 0 1px 2px rgba(0,0,0,0.4); --shadow-card-hover: 0 16px 34px -18px rgba(0,0,0,0.75);
   color-scheme: dark;
 }
