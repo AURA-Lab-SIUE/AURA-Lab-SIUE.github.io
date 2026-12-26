@@ -12,6 +12,5 @@ scripts/_source-notes/
 # Python bytecode cache
 __pycache__/
 
-# Internal-only CV render (declined grants included) — this repo is public.
-resume-cv/Leith_CV_internal.pdf
-resume-cv/_CV_external.md
+# The SIUE CV and its extra sections. They are kept outside this public repository.
+resume-cv/**/*internal*

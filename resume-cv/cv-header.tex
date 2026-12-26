@@ -158,6 +158,8 @@
 
 % Long DOIs and URLs break only at punctuation (/ . - _), never mid-word.
 \AtBeginDocument{\def\UrlBreaks{\do\/\do\.\do\-\do\_\do\=\do\&\do\?}}
+% No stretch around that punctuation: a centered line opened gaps in the email.
+\AtBeginDocument{\Urlmuskip=0mu\relax}
 
 % ── Entry layout (pairs with cv.lua) ────────────────────────────────────────
 % Header: everything above the first section, centered as one block.
