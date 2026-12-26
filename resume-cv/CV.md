@@ -80,7 +80,7 @@ Ratan, R. A., Lin, Q., Lim, C., Park, R., Lover, A., Han, E., Jang, D., Leith, A
 
 Lim, C., Leith, A. P., Ratan, R., Foxman, M., & Bouzek, D. (2025). Meeting needs: How social interaction anxiety, zoom fatigue, relatedness, and demographics predict virtual meeting feature preferences. *Computers in Human Behavior Reports, 18*, 100673. https://doi.org/10.1016/j.chbr.2025.100673
 
-Lim, C., Ratan, R., Foxman, M., Beyea, D., Jeong, D., & Leith, A. P. (2025). Examining attitudes about the virtual workplace: Associations between Zoom fatigue, Impression management, and virtual meeting adoption intent. *PLOS One*. https://doi.org/10.1371/journal.pone.0312354
+Lim, C., Ratan, R., Foxman, M., Beyea, D., Jeong, D., & Leith, A. P. (2025). Examining attitudes about the virtual workplace: Associations between Zoom fatigue, impression management, and virtual meeting adoption intent. *PLOS One, 20*(2), e0312354. https://doi.org/10.1371/journal.pone.0312354
 
 Beyea, D., Lim, C., Lover, A., Foxman, M., Ratan, R., & Leith, A. P. (2025). Zoom fatigue in review: A meta-analytical examination of videoconferencing fatigue's antecedents. *Computers in Human Behavior Reports, 17*(100571). https://doi.org/10.1016/j.chbr.2024.100571
 
@@ -92,7 +92,7 @@ Leith, A. P. (2021). Parasocial cues: The ubiquity of parasocial relationships o
 
 Ratan, R. A., Fordham, J., Leith, A. P., & Williams, D. (2019). Women keep it real: Avatar gender choice in League of Legends. *Cyberpsychology, Behavior, and Social Networking, 22*, 254–257. https://doi.org/10.1089/cyber.2018.0302
 
-DeGroot, J. M., & Leith, A. P. (2018). R.I.P. Kutner: Parasocial grief following the death of a television character. *OMEGA - Journal of Death and Dying, 77*, 199–216. https://doi.org/10.1177/0030222815600450
+DeGroot, J. M., & Leith, A. P. (2018). R.I.P. Kutner: Parasocial grief following the death of a television character. *OMEGA - Journal of Death and Dying, 77*(3), 199–216. https://doi.org/10.1177/0030222815600450
 
 Leith, A. P., Ratan, R. A., & Wohn, D. Y. (2016). The (de-)evolution of evolution games: A content analysis of the representation of evolution through natural selection in digital games. *Journal of Science Education and Technology, 25*, 655–664. https://doi.org/10.1007/s10956-016-9620-x
 
@@ -136,7 +136,7 @@ Cross-unit mentoring at SIUE spanning Mass Communications, Applied Communication
 
 ### Master's Project / Thesis Committee Chair or Co-Chair
 
-- Michelle Poneleit, Integrative Studies. Co-Chair. Oct 2025 – present.
+- Michelle Poneleit, Integrative Studies. Co-Chair. Oct 2025 – Dec 2026.
 
 ### Master's Project / Thesis Committee Member
 
@@ -216,7 +216,7 @@ Cross-unit mentoring at SIUE spanning Mass Communications, Applied Communication
 
 ### Open Educational Resources
 
-Leith, A. P. (2026). *Vibes to variables: A methods package for students new to research, stats, and code.* AURA Lab @ SIUE. https://aura-lab.siue.edu/v2v/
+Leith, A. P. (2026). *Vibes to variables: A methods package for students new to research, stats, and code.* AURA Lab @ SIUE. https://doi.org/10.5281/zenodo.25584432. https://aura-lab.siue.edu/v2v/
 
   Fourteen-chapter open textbook in content-analytic research methods, published as an accessible website with a tagged PDF edition. Issued in two profiles from one source: an undergraduate edition (*Vibes to Variables*) and a graduate supplement (*Beyond Vibes*) surfaced through a reader-controlled toggle. Every figure is reproducible from shipped data, carries alternative text, and is colorblind-safe. Each chapter is additionally available as narrated audio. WCAG 2.1 AA conformant, verified by automated audit at 90 pages with zero violations. Supported by the `v2v` R package, the V2V Hub course site, and the V2V Course Workspace template.
 
@@ -236,21 +236,21 @@ Leith, A. P., & Ratan, R. A. (2017). Super Smash Bros.: Fight with the one that 
 
 ## Refereed Proceedings
 
-Lim, C., Beyea, D., Leith, A. P., Foxman, M., Klebig, B., & Ratan, R. (2025, January). The Hyperpersonal Model of Communication in virtual meetings: Exploring the roles of fatigue, social interaction anxiety, muting, and avatar use in meeting engagement. *Proceedings of the 58th Hawaii International Conference on System Sciences.*
+Lim, C., Beyea, D., Leith, A. P., Foxman, M., Klebig, B., & Ratan, R. (2025, January). The Hyperpersonal Model of Communication in virtual meetings: Exploring the roles of fatigue, social interaction anxiety, muting, and avatar use in meeting engagement. *Proceedings of the 58th Hawaii International Conference on System Sciences.* https://doi.org/10.24251/HICSS.2025.088
 
-Milik, O., Jang, D., Foxman, M., Klebig, B., Beyea, D., Leith, A. P., & Ratan, R. (2024, November). Focusing on virtual groups: A method for focus group interviews in XR/VR group settings. *AoIR Selected Papers of Internet Research, 2024.*
+Milik, O., Jang, D., Foxman, M., Klebig, B., Beyea, D., Leith, A. P., & Ratan, R. (2024, November). Focusing on virtual groups: A method for focus group interviews in XR/VR group settings. *AoIR Selected Papers of Internet Research, 2024.* https://doi.org/10.5210/spir.v2024i0.14002
 
 Milik, O., Foxman, M., Jang, D., Lin, Q., Waier, J., Zheng, A., Bouzek, D., Klebig, B., Leith, A. P., Beyea, D., & Ratan, R. A. (2024, October). Beyond Meet Space: Running a focus group study in VR. *Proceedings of Meaningful Play 2024.* Pittsburgh, PA.
 
 Key, L., Saqib, B., McDonald, W., Zheng, A., Lerner, K., Lover, A., Winn, B., Leith, A. P., Foxman, M., & Ratan, R. A. (2024, October). Designing a nondisruptive game mechanic for meetings in virtual reality. *Proceedings of Meaningful Play 2024.* Pittsburgh, PA.
 
-Foxman, M., Bouzek, D., Lim, C., Ratan, R., Klebig, B., Leith, A. P., & Beyea, D. (2024, July). Making a virtual playground: Values-based game design in meeting platforms. *DiGRA 2024 Conference: Playgrounds.*
+Foxman, M., Bouzek, D., Lim, C., Ratan, R., Klebig, B., Leith, A. P., & Beyea, D. (2024, July). Making a virtual playground: Values-based game design in meeting platforms. *DiGRA 2024 Conference: Playgrounds.* https://doi.org/10.26503/dl.v2024i2.2299
 
-Lim, C., Foxman, M., Leith, A. P., Meshi, D., & Ratan, R. (2024, July). Wanting playfulness to counter fatigue from virtual meetings. *DiGRA 2024 Conference: Playgrounds.*
+Lim, C., Foxman, M., Leith, A. P., Meshi, D., & Ratan, R. (2024, July). Wanting playfulness to counter fatigue from virtual meetings: Associations with social interaction anxiety and workaholism. *DiGRA 2024 Conference: Playgrounds.* https://doi.org/10.26503/dl.v2024i2.2267
 
-Foxman, M., Bouzek, D., Ratan, R. A., & Leith, A. (2023, June). Virtually Limited: Boundaries of Play in Virtual Reality Production. *DiGRA 2023 Conference: Limits and Margins of Games.*
+Foxman, M., Bouzek, D., Ratan, R. A., & Leith, A. (2023, June). Virtually Limited: Boundaries of Play in Virtual Reality Production. *DiGRA 2023 Conference: Limits and Margins of Games.* https://doi.org/10.26503/dl.v2023i2.1979
 
-Leith, A., Foxman, M., Onuche, M., Ratan, R., & Lim, C. (2023, June). Mixed Feelings and Realities: Joyful to Nauseating Sentiments about VR on Twitter. *DiGRA 2023 Conference: Limits and Margins of Games.*
+Leith, A., Foxman, M., Onuche, M., Ratan, R., & Lim, C. (2023, June). Mixed Feelings and Realities: Joyful to Nauseating Sentiments about VR on Twitter. *DiGRA 2023 Conference: Limits and Margins of Games.* https://doi.org/10.26503/dl.v2023i2.2105
 
 Foxman, M., Leith, A. P., Beyea, D., Klebig, B., Chen, V. H. H., & Ratan, R. (2020, November). Virtual reality genres: Comparing preferences in immersive experiences and games. *CHI PLAY '20: Extended Abstracts* (pp. 237–241). ACM. https://doi.org/10.1145/3383668.3419881
 
@@ -335,6 +335,7 @@ McKendree University: JRN 372: Web and Print Publication Design (Spring 2012) ·
 
 - **Designing Learner-Centered and Equitable Courses**: Association of College and University Educators (ACUE) microcredential, Cohort I. Six-module online program completed over eight weeks, covering clear learning outcomes, aligned assessment, and equitable grading practice. March–April 2026.
 - **Creating a Productive Learning Environment**: Association of College and University Educators (ACUE) course. Online program, 18 hours. August–October 2026.
+- **Promoting Active Learning**: Association of College and University Educators (ACUE) course. Online program, 18 hours. In progress since October 2026.
 - **Core Curriculum**: National Center for Faculty Development & Diversity (NCFDD). 2023.
 
 ---
