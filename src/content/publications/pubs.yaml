@@ -91,13 +91,13 @@ entries:
 
   - title: "R.I.P. Kutner: Parasocial grief following the death of a television character"
     authors: ["DeGroot, J. M.", "Leith, A. P."]
-    venue: "OMEGA — Journal of Death and Dying"
+    venue: "OMEGA - Journal of Death and Dying"
     year: 2018
     doi: "https://doi.org/10.1177/0030222815600450"
     status: "published"
     areas: ["streaming"]
 
-  - title: "The (de-)evolution of evolution games: Analyzing the accuracy of evolution depiction in video games"
+  - title: "The (de-)evolution of evolution games: A content analysis of the representation of evolution through natural selection in digital games"
     authors: ["Leith, A. P.", "Ratan, R. A.", "Wohn, D. Y."]
     venue: "Journal of Science Education and Technology"
     year: 2016
@@ -115,10 +115,11 @@ entries:
     areas: ["virtual-environments"]
 
   # ---- Refereed conference proceedings ----
-  - title: "The Hyperpersonal Model of Communication in virtual meetings"
-    authors: ["Lim, C.", "Leith, A. P.", "Foxman, M.", "Ratan, R.", "Klebig, B."]
+  - title: "The Hyperpersonal Model of Communication in virtual meetings: Exploring the roles of fatigue, social interaction anxiety, muting, and avatar use in meeting engagement"
+    authors: ["Lim, C.", "Beyea, D.", "Leith, A. P.", "Foxman, M.", "Klebig, B.", "Ratan, R."]
     venue: "Proceedings of the 58th Hawaii International Conference on System Sciences (HICSS)"
     year: 2025
+    doi: "https://doi.org/10.24251/HICSS.2025.088"
     status: "published"
     areas: ["meetings"]
 
@@ -126,6 +127,7 @@ entries:
     authors: ["Milik, O.", "Jang, D.", "Foxman, M.", "Klebig, B.", "Beyea, D.", "Leith, A. P.", "Ratan, R."]
     venue: "AoIR Selected Papers of Internet Research"
     year: 2024
+    doi: "https://doi.org/10.5210/spir.v2024i0.14002"
     status: "published"
     areas: ["methods"]
 
@@ -133,13 +135,15 @@ entries:
     authors: ["Foxman, M.", "Bouzek, D.", "Lim, C.", "Ratan, R.", "Klebig, B.", "Leith, A. P.", "Beyea, D."]
     venue: "DiGRA 2024 Conference: Playgrounds"
     year: 2024
+    doi: "https://doi.org/10.26503/dl.v2024i2.2299"
     status: "published"
     areas: ["meetings"]
 
-  - title: "Wanting playfulness to counter fatigue from virtual meetings"
+  - title: "Wanting playfulness to counter fatigue from virtual meetings: Associations with social interaction anxiety and workaholism"
     authors: ["Lim, C.", "Foxman, M.", "Leith, A. P.", "Meshi, D.", "Ratan, R."]
     venue: "DiGRA 2024 Conference: Playgrounds"
     year: 2024
+    doi: "https://doi.org/10.26503/dl.v2024i2.2267"
     status: "published"
     areas: ["meetings"]
 
@@ -147,6 +151,7 @@ entries:
     authors: ["Foxman, M.", "Bouzek, D.", "Ratan, R. A.", "Leith, A."]
     venue: "DiGRA 2023 Conference: Limits and Margins of Games"
     year: 2023
+    doi: "https://doi.org/10.26503/dl.v2023i2.1979"
     status: "published"
     areas: ["virtual-environments"]
 
@@ -154,18 +159,19 @@ entries:
     authors: ["Leith, A.", "Foxman, M.", "Onuche, M.", "Ratan, R.", "Lim, C."]
     venue: "DiGRA 2023 Conference: Limits and Margins of Games"
     year: 2023
+    doi: "https://doi.org/10.26503/dl.v2023i2.2105"
     status: "published"
     areas: ["virtual-environments", "methods"]
 
   - title: "Virtual reality genres: Comparing preferences in immersive experiences and games"
-    authors: ["Foxman, M.", "Beyea, D.", "Leith, A. P.", "Klebig, B.", "Chen, V. H. H.", "Ratan, R."]
+    authors: ["Foxman, M.", "Leith, A. P.", "Beyea, D.", "Klebig, B.", "Chen, V. H. H.", "Ratan, R."]
     venue: "CHI PLAY '20: Extended Abstracts"
     year: 2020
     doi: "https://doi.org/10.1145/3383668.3419881"
     status: "published"
     areas: ["virtual-environments"]
 
-  - title: "Playing games for others: Constructing a gameplay livestreaming taxonomy"
+  - title: "Playing games for others: Constructing a gameplay livestreaming typology"
     authors: ["Leith, A. P."]
     venue: "Proceedings of Meaningful Play 2018"
     year: 2019
