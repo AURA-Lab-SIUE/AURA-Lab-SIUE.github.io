@@ -57,7 +57,7 @@ const stats = [
   const dia = document.getElementById('heroDia');
   const ak = document.getElementById('heroAk');
   const at = document.getElementById('heroAt');
-  const read = document.querySelector('.aura-read');
+  const read = document.querySelector<HTMLElement>('.aura-read');
   const labs = Array.from(document.querySelectorAll('.aura-lab'));
   let cur = -1, timer = null;
   function paint(i) {

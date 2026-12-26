@@ -103,6 +103,25 @@ function initConstellation(): void {
   nodes.forEach((n) => { if (!n.dataset.href0) n.dataset.href0 = n.getAttribute('href') || ''; });
   nodes.forEach((a) => a.addEventListener('click', (e) => { if (moved) e.preventDefault(); }));
 
+  // ---- keyboard: when the map is zoomed in, bring a star reached with Tab into view ----
+  const keepInView = (node: SVGAElement) => {
+    if (!node.matches(':focus-visible')) return;
+    const dot = node.querySelector('circle');
+    if (!dot) return;
+    const cx = Number(dot.getAttribute('cx')), cy = Number(dot.getAttribute('cy'));
+    const x = pose.x + pose.k * cx, y = pose.y + pose.k * cy, edge = 60;
+    const inside = x > edge && x < W - edge && y > edge && y < H - edge;
+    if (!inside) animateTo(W / 2 - pose.k * cx, H / 2 - pose.k * cy, pose.k);
+    // Then move the page if the star sits under the menu bar or past the bottom edge.
+    window.setTimeout(() => {
+      if (document.activeElement !== node) return;
+      const star = dot.getBoundingClientRect(), gap = 24;
+      const top = (document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + gap;
+      if (star.top < top) window.scrollBy(0, star.top - top);
+      else if (star.bottom > window.innerHeight - gap) window.scrollBy(0, star.bottom - window.innerHeight + gap);
+    }, inside ? 0 : 640);
+  };
+
   // ---- hover-linking: light a node's edges ----
   nodes.forEach((node) => {
     const slug = node.dataset.slug || '';
@@ -110,7 +129,7 @@ function initConstellation(): void {
       ed.classList.toggle('is-lit', ed.dataset.edgeNode === slug || ed.dataset.edgeA === slug || ed.dataset.edgeB === slug));
     const unlite = () => { if (!activeCat) edges.forEach((ed) => ed.classList.remove('is-lit')); };
     node.addEventListener('mouseenter', lite);
-    node.addEventListener('focus', lite);
+    node.addEventListener('focus', () => { lite(); keepInView(node); });
     node.addEventListener('mouseleave', unlite);
     node.addEventListener('blur', unlite);
   });
@@ -123,7 +142,7 @@ function initConstellation(): void {
     g.classList.remove('has-focus');
     nodes.forEach((n) => { n.classList.remove('is-lit'); n.setAttribute('href', n.dataset.href0 || ''); });
     edges.forEach((ed) => ed.classList.remove('is-lit'));
-    clusters.forEach((c) => c.classList.remove('is-active'));
+    clusters.forEach((c) => { c.classList.remove('is-active'); c.setAttribute('aria-pressed', 'false'); });
   };
   const focusCat = (key: string) => {
     activeCat = key;
@@ -135,7 +154,11 @@ function initConstellation(): void {
       if (inCat && base) n.setAttribute('href', `${base}?cat=${key}`);
     });
     edges.forEach((ed) => ed.classList.toggle('is-lit', ed.dataset.edgeCat === key));
-    clusters.forEach((c) => c.classList.toggle('is-active', c.dataset.cluster === key));
+    clusters.forEach((c) => {
+      const on = c.dataset.cluster === key;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
   };
   const zoomToCluster = (key: string) => {
     const c = clusters.find((cl) => cl.dataset.cluster === key);
@@ -163,9 +186,14 @@ function initConstellation(): void {
   const searchEl = root.querySelector<HTMLInputElement>('[data-net-search]');
   const listItems = Array.from(document.querySelectorAll<HTMLElement>('.t-list-links li[data-haystack]'));
   const emptyEl = document.querySelector<HTMLElement>('[data-global-empty]');
+  // Search results change on the map and in the list, both away from the field,
+  // so the count is also said to screen readers.
+  const statusEl = root.querySelector<HTMLElement>('[data-net-status]');
+  const say = (message: string) => { if (statusEl) statusEl.textContent = message; };
   const runSearch = (raw: string) => {
     const q = raw.trim().toLowerCase();
     if (!q) {
+      say('');
       listItems.forEach((li) => (li.hidden = false));
       if (emptyEl) emptyEl.hidden = true;
       const restore = activeCat;
@@ -175,7 +203,13 @@ function initConstellation(): void {
     }
     clearFocus();
     g.classList.add('has-focus');
-    nodes.forEach((n) => n.classList.toggle('is-lit', (n.dataset.haystack || '').includes(q)));
+    let count = 0;
+    nodes.forEach((n) => {
+      const hit = (n.dataset.haystack || '').includes(q);
+      n.classList.toggle('is-lit', hit);
+      if (hit) count++;
+    });
+    say(count ? `${count} of ${nodes.length} theories match.` : 'No theories match that search.');
     let listAny = false;
     listItems.forEach((li) => {
       const hit = (li.dataset.haystack || '').includes(q);

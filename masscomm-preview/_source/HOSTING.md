@@ -3,7 +3,7 @@
 ## ✅ DEPLOYED (2026-07-16) — live now
 - **Concept preview (7 pages):** https://aura-lab.siue.edu/masscomm-preview/index.html
 - **Stylesheet for Cascade bodies:** https://aura-lab.siue.edu/mc-body.css
-- Pushed to host `apleith-dev`, docroot `/opt/the-cage/aura-lab/current/` (additive — a new
+- Pushed to host the lab web server, docroot `/opt/the-cage/aura-lab/current/` (additive — a new
   `masscomm-preview/` subfolder + `mc-body.css`; no AURA files touched). Unlinked: share by direct URL.
 
 > **One caveat — ephemeral vs. AURA redeploys.** These files live *inside* the AURA docroot, which
@@ -11,8 +11,8 @@
 > If that happens, re-run the push (from `C:\pythia\work\masscomm-redesign`, Git Bash):
 > ```
 > tar czf - index.html about.html degrees-programs.html for-students.html news.html alumni-friends.html facilities-services.html assets/mc.css assets/mc.js \
->   | ssh apleith-dev 'mkdir -p /opt/the-cage/aura-lab/current/masscomm-preview && tar xzf - -C /opt/the-cage/aura-lab/current/masscomm-preview'
-> scp body-copy/mc-body.css apleith-dev:/opt/the-cage/aura-lab/current/mc-body.css
+>   | ssh <lab-web-server> 'mkdir -p /opt/the-cage/aura-lab/current/masscomm-preview && tar xzf - -C /opt/the-cage/aura-lab/current/masscomm-preview'
+> scp body-copy/mc-body.css <lab-web-server>:/opt/the-cage/aura-lab/current/mc-body.css
 > ```
 
 ---

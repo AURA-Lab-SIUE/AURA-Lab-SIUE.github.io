@@ -48,7 +48,7 @@ export function Stage2Panel({ headingRef }: Stage2PanelProps) {
       {/* Categories */}
       <div className="mt-8">
         <div className="mb-3 flex items-center justify-between">
-          <p className="seclabel">Categories · axial coding</p>
+          <h3 id="categories-heading" tabIndex={-1} className="seclabel outline-none">Categories · axial coding</h3>
           <button onClick={() => addCategory('New category')} className="btn-secondary">
             <Plus size={14} aria-hidden="true" /> New category
           </button>
@@ -72,7 +72,7 @@ export function Stage2Panel({ headingRef }: Stage2PanelProps) {
       {/* Themes */}
       <div className="mt-8">
         <div className="mb-3 flex items-center justify-between">
-          <p className="seclabel">Themes · selective coding</p>
+          <h3 id="themes-heading" tabIndex={-1} className="seclabel outline-none">Themes · selective coding</h3>
           <button onClick={() => addTheme('New theme')} className="btn-secondary" disabled={categories.length === 0}>
             <Plus size={14} aria-hidden="true" /> New theme
           </button>

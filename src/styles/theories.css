@@ -22,6 +22,9 @@
   --rule: #cdd0cf;
   --rule-strong: #000000;
   --accent: #e5182d; /* SIUE Red (PMS 186 C), 4.67:1 on white = AA */
+  /* Restated here on purpose. The :root value resolves against the page theme,
+     so in the dark theme it arrives as white and disappears on this paper. */
+  --accent-text: var(--ink);
 
   /* Two-tone doctrine: fields are shown by POSITION (constellation clusters)
      + label, never by nine competing hues. All category vars collapse to one
@@ -808,6 +811,7 @@
 /* floating controls */
 .theories-skin .net-controls {
   position: absolute;
+  z-index: 5; /* above .t-sky-masthead, whose scrim washed the controls out */
   top: 16px;
   right: 16px;
   display: flex;

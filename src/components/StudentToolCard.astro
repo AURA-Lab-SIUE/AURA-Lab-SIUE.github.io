@@ -31,7 +31,7 @@ const LICENSE: Record<Props['license'], string> = {
   <footer class="mt-auto pt-2 flex items-center justify-between gap-3">
     <span class="platforms">{platforms.join(' · ')}</span>
     <a class="link-underline text-accent-text text-sm whitespace-nowrap tap"
-       href={href} target="_blank" rel="noopener">Get it ↗</a>
+       href={href} target="_blank" rel="noopener">Get it<span class="sr-only">: {name}</span> ↗</a>
   </footer>
 </article>
 

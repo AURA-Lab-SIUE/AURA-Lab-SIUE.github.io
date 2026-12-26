@@ -4,9 +4,9 @@
 
 *Where digital presence becomes research.*
 
-AURA Lab is a computational communication research group at SIUE that studies how people form relationships, perform identity, and experience affect across virtual environments, streaming platforms, and digital media. Directed by [Dr. Alex P. Leith](https://apleith.com), Associate Professor (Tenured) in the [Department of Mass Communications at SIUE](https://www.siue.edu/artsandsciences/mass-communications/). The lab produces peer-reviewed scholarship, open educational resources, and open-source tools.
+AURA Lab is a computational communication research group at SIUE that studies how people form relationships, perform identity, and experience affect across virtual environments, streaming platforms, and digital media. Directed by [Dr. Alex P. Leith](https://apleith.com), Associate Professor (Tenured) in the [Department of Mass Communications at SIUE](https://www.siue.edu/arts-and-sciences/mass-communications/). The lab produces peer-reviewed scholarship, open educational resources, and open-source tools.
 
-> **Rebrand note:** AURA Lab is the May 2026 rebrand of the former *SIM Lab* (Social & Interactive Media Lab). The GitHub organization was renamed `SIM-Lab-SIUE` → `AURA-Lab-SIUE`; project repos retain their existing names and GitHub auto-redirects old URLs.
+> **Rebrand note:** AURA Lab is the May 2026 rebrand of the former *SIM Lab* (Social & Interactive Media Lab).
 
 > **Note on scope:** This organization covers academic and instructional work at SIUE. Industry consulting, applied data tools, and contract software live under [SIM DAD LLC](https://github.com/SIM-DAD) separately.
 
@@ -50,12 +50,19 @@ AURA-Lab-SIUE.github.io/
 │   # build docroot by the postbuild step so they keep their original URLs:
 ├── methodosync/            # MethodoSync — Vite + React + TS qualitative-coding app
 ├── mc-careers-dashboard/   # MC Careers Dashboard — SvelteKit (compiled bundle)
+├── litmap/                 # LitMap, a literature review tool (Vite build)
+├── codebook-check/ · agreement-check/ · sampling-check/ · inferential-check/
+│                           # Single-page checkers for research methods students
 ├── banned-words/           # Concordance — configurable term checker
-├── app_form.html           # Lab application form
+├── masscomm-preview/       # Mock-up of the department site, not linked from any menu
+├── sample-portfolios/      # Six archived senior portfolios, kept as the students built them
+├── app_form.html           # Question form for the equipment checkout app
 ├── captionizer.html        # Caption helper
 ├── countdown.html          # In-class countdown timer
+│
+│   # Kept here, not published by the build:
 ├── research-methods/       # R Bookdown methods textbook (static HTML)
-├── resume-cv/ · sample-portfolios/   # Student-facing teaching resources
+├── resume-cv/              # The director's CV and the script that builds it
 │
 ├── astro.config.mjs · tailwind.config.mjs · tsconfig.json
 ├── DESIGN-NOTES.md         # Rationale for the visual system (auditable)
@@ -77,7 +84,7 @@ Browser-based qualitative research tool for video annotation and codebook genera
 ### [MC Careers Dashboard](https://github.com/AURA-Lab-SIUE/mc-careers-dashboard)
 Interactive SvelteKit dashboard mapping Mass Communications career paths, salary data, and skill requirements for student career planning.
 
-### [GearOut](https://github.com/AURA-Lab-SIUE/equipment-checkout)
+### GearOut
 Equipment-reservation platform for production gear, deployed at SIUE as **MassComm Checkout**. Built with TypeScript.
 
 ### [Communication Theories Map](https://aura-lab.siue.edu/theories/)

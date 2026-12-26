@@ -8,6 +8,7 @@
   --ink:        #1e1b18;
   --ink-soft:   #6b6357;
   --brick:      #a8322a;
+  --btn-ink:    #ffffff;
   --brick-deep: #872619;
   --brick-wash: #f1e4e1;
   --siue:       #e5182d;
@@ -28,7 +29,8 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--paper); }
+html { background: var(--paper); scroll-padding-top: 4.5rem; } /* clear of the sticky top bar */
+html:has(.topbar:focus-within) { scroll-padding-top: 0; } /* inside the bar the page must not move */
 body {
   margin: 0;
   background-color: var(--paper);
@@ -47,7 +49,7 @@ body {
 
 h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
 a { color: inherit; text-decoration: none; }
-::selection { background: var(--brick); color: #fff; }
+::selection { background: var(--brick); color: var(--btn-ink); }
 :focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; border-radius: 3px; }
 
 .container-page { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
@@ -60,7 +62,7 @@ a { color: inherit; text-decoration: none; }
 .skip-link:focus {
   position: fixed; top: 12px; left: 12px; width: auto; height: auto;
   clip: auto; margin: 0; padding: 8px 14px; background: var(--brick);
-  color: #fff; border-radius: 6px; z-index: 100;
+  color: var(--btn-ink); border-radius: 6px; z-index: 100;
 }
 
 .link-underline {
@@ -199,7 +201,7 @@ textarea:focus, input[type="file"]:focus {
 .btn-run {
   margin-top: 1.75rem; padding: 0.8rem 1.6rem; border-radius: var(--radius-pill);
   font-family: var(--font-sans); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em;
-  background: var(--brick); color: #fff; border: 1px solid var(--brick); cursor: pointer;
+  background: var(--brick); color: var(--btn-ink); border: 1px solid var(--brick); cursor: pointer;
   transition: background 200ms var(--ease-out), transform 200ms var(--ease-out);
 }
 .btn-run:hover { background: var(--brick-deep); transform: translateY(-1px); }
@@ -233,7 +235,7 @@ textarea:focus, input[type="file"]:focus {
   border: 1px solid rgba(168,50,42,0.28); border-radius: var(--radius-pill);
   padding: 0.15rem 0.6rem;
 }
-.hit-pill .source { opacity: 0.6; font-size: 0.9em; }
+.hit-pill .source { font-size: 0.9em; }
 .contexts { margin-top: 0.85rem; }
 .contexts summary { cursor: pointer; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 blockquote {
@@ -279,7 +281,7 @@ blockquote {
 /* Dark mode — mirrors the main site (same token names). Applied by /tool-theme.js. */
 :root[data-theme="dark"] {
   --paper: #101113; --card: #191b1e; --ink: #ECEDEF; --ink-soft: #A6A9AE;
-  --brick: #d64a3c; --brick-deep: #e0705f; --brick-wash: #2b1a17; --siue: #e5182d;
+  --brick: #e0705f; --brick-deep: #e8907f; --btn-ink: #101113; --brick-wash: #2b1a17; --siue: #e5182d;
   --line: rgba(236,237,239,0.15); --grid: rgba(236,237,239,0.05);
   --shadow-card: 0 1px 2px rgba(0,0,0,0.4); --shadow-card-hover: 0 16px 34px -18px rgba(0,0,0,0.75);
   color-scheme: dark;

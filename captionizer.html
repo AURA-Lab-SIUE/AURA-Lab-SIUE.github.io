@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AURA Lab @ SIUE | Social Media Captionizer</title>
     <meta name="description" content="Practice writing social media captions with the AURA Lab Captionizer. Learn platform-specific best practices and improve your content creation skills.">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
@@ -15,6 +14,12 @@
     <link href="css/style.css" rel="stylesheet" type="text/css">
     <link rel="stylesheet" href="/fontawesome/css/all.min.css">
     <style>
+        /* This page has one design, and it is dark. */
+        :root { color-scheme: dark; }
+        .tool-nav { display: flex; gap: 24px; padding: 12px 0; }
+        .tool-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+        h1 { font-size: clamp(1.5rem, 7.5vw, 5.5rem); }
+
         .platform-display {
             display: flex;
             align-items: center;
@@ -76,7 +81,8 @@
             border-radius: 8px;
         }
 
-        .tips-box h4 {
+        .tips-box h2 {
+            font-size: 1rem;
             margin-top: 0;
             margin-bottom: 12px;
             color: var(--accent-one);
@@ -110,7 +116,8 @@
             box-sizing: border-box;
             resize: vertical;
             margin-bottom: 20px;
-            color: var(--90-grey-color);
+            color: #ffffff;
+            background: #22222e;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
@@ -119,9 +126,8 @@
         }
 
         textarea:focus {
-            outline: none;
-            border-color: var(--accent-one);
-            box-shadow: 0 0 8px rgba(234, 67, 53, 0.2);
+            outline: 3px solid #f0ebe0;
+            outline-offset: 2px;
         }
 
         .button-group {
@@ -195,36 +201,21 @@
             width: 100%;
         }
     </style>
-<script src="/tool-theme.js"></script>
 </head>
 <body>
     <div class="wrapper">
         <div class="container">
-            <nav class="navbar navbar-expand-sm navbar-light pt-3 pb-1 fixed-top">
-                <div class="container">
-                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav mr-auto nav-fill w-100">
-                            <li class="nav-item">
-                                <a class="nav-link" href="index.html">HOME</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="about.html">ABOUT</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="projects.html">PROJECTS</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+            <nav class="tool-nav" aria-label="AURA Lab">
+                <a href="/">AURA Lab</a>
+                <a href="/tools/">Tools</a>
             </nav>
+
+            <main>
 
             <section class="row">
                 <div class="col-sm-12">
                     <div class="box-top">
-                        <h4>#tool</h4>
+                        <p>#tool</p>
                     </div>
                     <div class="text-box">
                         <h1>Social Media Captionizer</h1>
@@ -236,20 +227,20 @@
             <section class="row">
                 <div class="col-lg-8 col-md-12 mx-auto">
                     <div class="caption-container">
-                        <div class="platform-display">
-                            <i id="platform-icon" class="fab fa-instagram platform-icon"></i>
+                        <div class="platform-display" role="status">
+                            <i id="platform-icon" class="fab fa-instagram platform-icon" aria-hidden="true"></i>
                             <span id="platform-name" class="platform-name">Instagram</span>
                         </div>
 
-                        <div class="image-frame" role="img" aria-label="Challenge image for caption practice">
-                            <img id="challenge-image" src="" alt="Social Media Challenge Image">
+                        <div class="image-frame">
+                            <img id="challenge-image" src="" alt="">
                         </div>
                         <div class="image-credits" id="image-credits">
                             Photo by <span id="author">Loading...</span> | <a id="original-link" href="#" target="_blank" rel="noopener noreferrer">View Original</a>
                         </div>
 
                         <div class="tips-box">
-                            <h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Platform Best Practices</h4>
+                            <h2><i class="fas fa-lightbulb" aria-hidden="true"></i> Platform Best Practices</h2>
                             <ul id="platform-tips"></ul>
                         </div>
                         
@@ -263,6 +254,8 @@
                     </div>
                 </div>
             </section>
+
+            </main>
 
             <footer class="row">
                 <div class="col-sm-12">
@@ -321,7 +314,6 @@
          */
         async function generateChallenge() {
             document.getElementById('caption-input').value = '';
-            document.getElementById('caption-input').focus();
 
             const platforms = Object.keys(platformData);
             const selectedName = platforms[Math.floor(Math.random() * platforms.length)];
@@ -339,7 +331,7 @@
         function updatePlatformDisplay(platformName, platformInfo) {
             const iconEl = document.getElementById('platform-icon');
             iconEl.className = `fab ${platformInfo.icon} platform-icon`;
-            iconEl.style.color = platformInfo.color;
+            iconEl.style.color = platformInfo.color === '#000000' ? '#ffffff' : platformInfo.color;
             
             document.getElementById('platform-name').textContent = platformName;
             document.getElementById('platform-tips').innerHTML = platformInfo.tips
@@ -360,7 +352,9 @@
                 if (!response.ok) throw new Error('Failed to fetch image metadata');
                 
                 const metadata = await response.json();
-                document.getElementById('challenge-image').src = imageUrl;
+                const image = document.getElementById('challenge-image');
+                image.alt = `Random practice photo by ${metadata.author || 'an unknown photographer'}. The photo service gives no description of what it shows.`;
+                image.src = imageUrl;
                 document.getElementById('author').textContent = metadata.author || 'Unknown';
                 document.getElementById('original-link').href = metadata.url || '#';
             } catch (error) {

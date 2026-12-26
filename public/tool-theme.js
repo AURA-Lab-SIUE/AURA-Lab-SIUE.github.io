@@ -14,8 +14,12 @@
     var b = document.createElement('button');
     b.id = 'tool-theme-toggle';
     b.type = 'button';
-    b.setAttribute('aria-label', 'Toggle dark mode');
-    b.title = 'Toggle theme';
+    b.setAttribute('aria-label', 'Dark mode');
+    b.title = 'Dark mode';
+    function tell() {
+      b.setAttribute('aria-pressed', String(document.documentElement.getAttribute('data-theme') === 'dark'));
+    }
+    tell();
     b.textContent = '◑';
     b.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:99999;width:36px;height:36px;'
       + 'border-radius:999px;border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.14);'
@@ -24,6 +28,7 @@
     b.addEventListener('click', function () {
       var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       apply(next);
+      tell();
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
     document.body.appendChild(b);

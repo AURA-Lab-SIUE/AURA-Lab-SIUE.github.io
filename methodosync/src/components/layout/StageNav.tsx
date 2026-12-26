@@ -1,4 +1,3 @@
-import type { RefObject } from 'react'
 import { useAppStore } from '../../store/useAppStore'
 import type { Stage } from '../../store/useAppStore'
 
@@ -8,11 +7,7 @@ const STAGES: { id: Stage; fig: string; label: string; short: string }[] = [
   { id: 'stage3', fig: 'FIG.3', label: 'Codebook', short: 'Codebook' },
 ]
 
-interface StageNavProps {
-  panelRefs: Record<Stage, RefObject<HTMLHeadingElement | null>>
-}
-
-export function StageNav({ panelRefs }: StageNavProps) {
+export function StageNav() {
   const activeStage = useAppStore((s) => s.activeStage)
   const setActiveStage = useAppStore((s) => s.setActiveStage)
   const annotations = useAppStore((s) => s.annotations)
@@ -26,15 +21,10 @@ export function StageNav({ panelRefs }: StageNavProps) {
     stage3: codebookRows.length,
   }
 
-  function switchTo(stage: Stage) {
-    setActiveStage(stage)
-    setTimeout(() => panelRefs[stage].current?.focus(), 50)
-  }
-
   return (
     <nav
       aria-label="Coding stages"
-      className="sticky top-[57px] z-30 border-y"
+      className="stage-nav z-30 border-y"
       style={{
         borderColor: 'var(--line)',
         background: 'var(--paper)',  /* opaque: tab labels must not sit on whatever scrolls behind */
@@ -50,7 +40,7 @@ export function StageNav({ panelRefs }: StageNavProps) {
               aria-selected={isActive}
               aria-controls={`panel-${stage.id}`}
               id={`tab-${stage.id}`}
-              onClick={() => switchTo(stage.id)}
+              onClick={() => setActiveStage(stage.id)}
               className="group relative flex-1 px-2 py-3 text-left transition-colors"
               style={{ borderBottom: isActive ? '3px solid var(--brick)' : '3px solid transparent' }}
             >

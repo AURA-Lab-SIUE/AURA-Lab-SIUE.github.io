@@ -6,7 +6,7 @@ import os, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from text2path import text_path
 
-REPO="C:/Users/alexl/dev/AURA-Lab-SIUE.github.io"
+REPO=os.path.abspath(os.path.join(HERE,"..",".."))
 ARCHIVO=REPO+"/banned-words/fonts/archivo-latin-wght-normal.woff2"
 
 PAPER="#f6f3ec"; CARD="#fcfbf7"; INK="#1e1b18"; INKSOFT="#6b6357"

@@ -3,7 +3,7 @@ import os, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from text2path import text_path
 
-REPO="C:/Users/alexl/dev/AURA-Lab-SIUE.github.io"
+REPO=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..",".."))
 ARCHIVO=REPO+"/banned-words/fonts/archivo-latin-wght-normal.woff2"
 MONO=REPO+"/node_modules/@fontsource/spline-sans-mono/files/spline-sans-mono-latin-400-normal.woff2"
 MONO5=REPO+"/node_modules/@fontsource/spline-sans-mono/files/spline-sans-mono-latin-500-normal.woff2"

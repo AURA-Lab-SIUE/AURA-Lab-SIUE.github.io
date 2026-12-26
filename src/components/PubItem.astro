@@ -13,7 +13,7 @@ interface Props {
   level?: 2 | 3;
 }
 const { title, authors, venue, year, doi, preprint, status, areas, dims, level = 3 } = Astro.props;
-const Heading = `h${level}`;
+const Heading = `h${level}` as 'h2' | 'h3';
 const link = doi ?? preprint;
 const authorsRendered = authors.map(a => a.includes('Leith') ? `<strong>${a}</strong>` : a).join(', ');
 ---

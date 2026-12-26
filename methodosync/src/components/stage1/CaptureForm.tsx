@@ -4,6 +4,7 @@ import { Clock, Minus, Plus, Save, Pencil, X } from 'lucide-react'
 import { useAppStore } from '../../store/useAppStore'
 import { TokenInput } from './TokenInput'
 import { formatTimestamp } from '../../lib/time'
+import { focusSoon } from '../../lib/focus'
 import type { VideoPaneHandle } from './VideoPane'
 
 interface CaptureFormProps {
@@ -34,6 +35,7 @@ export function CaptureForm({ videoRef }: CaptureFormProps) {
   }
 
   function handleSave() {
+    if (!canSave) return
     // fold any half-typed code into the list before saving
     if (codeInput.trim()) {
       const c = codeInput.trim().replace(/,+$/, '').trim()
@@ -41,6 +43,12 @@ export function CaptureForm({ videoRef }: CaptureFormProps) {
       setCodeInput('')
     }
     saveAnnotation()
+  }
+
+  function handleCancel() {
+    const id = editingId
+    clearDraft()
+    focusSoon(`edit-${id}`)
   }
 
   return (
@@ -53,7 +61,7 @@ export function CaptureForm({ videoRef }: CaptureFormProps) {
           <span className="inline-flex items-center gap-1.5">
             <Pencil size={13} aria-hidden="true" /> Editing an existing annotation
           </span>
-          <button onClick={clearDraft} className="btn-ghost">
+          <button onClick={handleCancel} className="btn-ghost">
             <X size={13} aria-hidden="true" /> Cancel
           </button>
         </div>
@@ -136,7 +144,9 @@ export function CaptureForm({ videoRef }: CaptureFormProps) {
       </div>
 
       <div className="flex items-center gap-3">
-        <button onClick={handleSave} className="btn-primary" disabled={!canSave}>
+        {/* aria-disabled, not disabled: saving empties the form, and a button that
+            turns disabled under the keyboard drops focus to the top of the page. */}
+        <button onClick={handleSave} className="btn-primary" aria-disabled={!canSave}>
           <Save size={15} aria-hidden="true" /> {isEditing ? 'Update annotation' : 'Save annotation'}
         </button>
         {!videoId && <span className="text-xs text-ink-soft">Load a video first.</span>}

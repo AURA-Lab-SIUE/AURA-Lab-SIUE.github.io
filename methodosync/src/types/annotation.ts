@@ -95,21 +95,5 @@ export interface ProjectFile {
   codebookRows: CodebookRow[]
 }
 
-// ── YouTube IFrame API types ───────────────────────────────────────────
-
+/** The states YouTube's player reports: not started, ended, playing, paused, buffering, cued. */
 export type YTPlayerState = -1 | 0 | 1 | 2 | 3 | 5
-
-export interface YTPlayerEvent {
-  target: YTPlayer
-  data: YTPlayerState
-}
-
-export interface YTPlayer {
-  loadVideoById(videoId: string): void
-  pauseVideo(): void
-  playVideo(): void
-  seekTo(seconds: number, allowSeekAhead: boolean): void
-  getCurrentTime(): number
-  getPlayerState(): YTPlayerState
-  destroy(): void
-}

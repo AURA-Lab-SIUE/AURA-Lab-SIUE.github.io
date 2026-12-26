@@ -1,6 +1,7 @@
-import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { addPolicy, BLOCKED, headStart } from './script-policy.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -65,6 +66,9 @@ await mkdir(dist, { recursive: true });
 // versioning but not served — e.g. masscomm-preview/_source).
 const isSource = (p) => /[\\/]_source([\\/]|$)/.test(p);
 
+// Nor the source of the two apps that are committed with their build: src/index.html there is an empty page.
+const isAppSource = (p) => /[\\/](litmap|methodosync)[\\/](src|scripts)([\\/]|$)/.test(p);
+
 // Nor the working files HTTrack left beside the student portfolios (cookies, logs, its page cache).
 const isLeftover = (p) => /[\\/](hts-cache|hts-log\.txt|cookies\.txt|[^\\/]+\.whtt)([\\/]|$)/.test(p);
 
@@ -75,7 +79,7 @@ for (const item of items) {
     continue;
   }
   const dst = path.join(dist, item);
-  await cp(src, dst, { recursive: true, filter: (s) => !isSource(s) && !isLeftover(s) });
+  await cp(src, dst, { recursive: true, filter: (s) => !isSource(s) && !isAppSource(s) && !isLeftover(s) });
   console.log(`copied: ${item}`);
 }
 
@@ -86,23 +90,47 @@ for (const item of items) {
 const NOINDEX = ['masscomm-preview', 'sample-portfolios', 'fst101/decks'];
 const TAG = '<meta name="robots" content="noindex">';
 
-async function addNoindex(dir) {
+/** Rewrites every page under dir with edit(html), and returns how many changed. */
+async function editPages(dir, edit) {
   let n = 0;
   for (const e of await readdir(dir, { withFileTypes: true, recursive: true })) {
     if (!e.isFile() || !/\.html?$/i.test(e.name)) continue;
     const file = path.join(e.parentPath ?? e.path, e.name);
     // latin1 keeps every byte as it was; some of the student pages are not UTF-8.
     const html = await readFile(file, 'latin1');
-    if (/<meta[^>]+name=["']?robots["']?[^>]*noindex/i.test(html)) continue;
-    const at = html.match(/<head(\s[^>]*)?>/i) ?? html.match(/<html(\s[^>]*)?>/i) ?? html.match(/<!doctype[^>]*>/i);
-    const i = at ? at.index + at[0].length : 0;
-    await writeFile(file, html.slice(0, i) + TAG + html.slice(i), 'latin1');
+    const edited = edit(html);
+    if (edited === html) continue;
+    await writeFile(file, edited, 'latin1');
     n += 1;
   }
   return n;
 }
 
+function addNoindex(html) {
+  if (/<meta[^>]+name=["']?robots["']?[^>]*noindex/i.test(html)) return html;
+  const i = headStart(html);
+  return html.slice(0, i) + TAG + html.slice(i);
+}
+
 for (const d of NOINDEX) {
   const dir = path.join(dist, d);
-  if (existsSync(dir)) console.log(`noindex: ${d} (${await addNoindex(dir)} pages)`);
+  if (existsSync(dir)) console.log(`noindex: ${d} (${await editPages(dir, addNoindex)} pages)`);
+}
+
+// Last, so that the policy is the first thing in the head. outside-scripts.mjs fails the build if a page lacks it.
+for (const d of BLOCKED) {
+  const dir = path.join(dist, d);
+  if (existsSync(dir)) console.log(`outside scripts blocked: ${d} (${await editPages(dir, addPolicy)} pages)`);
+}
+
+// The policy also stops SIUE's header script and Vimeo's player script on the Mass Comm preview, so its
+// pages get a small script of this site's own that opens the header menus and works the Pause button.
+const preview = path.join(dist, 'masscomm-preview');
+if (existsSync(preview)) {
+  const MC = '<script src="assets/mc.js" defer></script>';
+  const n = await editPages(preview, (html) => html.replace(MC, `<script src="assets/stand-in.js" defer></script>\n    ${MC}`));
+  const pages = (await readdir(preview)).filter((f) => f.endsWith('.html')).length;
+  if (n !== pages) throw new Error(`masscomm-preview: ${n} of ${pages} pages got the stand-in script`);
+  await copyFile(path.join(root, 'scripts/masscomm-preview-stand-in.js'), path.join(preview, 'assets/stand-in.js'));
+  console.log(`stand-in script: masscomm-preview (${n} pages)`);
 }

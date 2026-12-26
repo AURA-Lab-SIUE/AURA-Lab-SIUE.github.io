@@ -73,7 +73,7 @@ const alumni = {
         <li><a class="link-underline text-accent-text tap" href={director.links.orcid}>ORCID ↗</a></li>
         <li><a class="link-underline text-accent-text tap" href={director.links.website}>{director.links.website.replace('https://', '')} ↗</a></li>
         {director.links.github.map(g => (
-          <li><a class="link-underline text-accent-text tap" href={g.href}>github.com/{g.label} ↗</a></li>
+          <li><a class="link-underline text-accent-text tap" href={g.href}>{g.label} ↗</a></li>
         ))}
       </ul>
     </div>
@@ -93,7 +93,7 @@ const alumni = {
               {c.dims.map(d => <span class="cdim">{d}</span>)}
             </p>
           )}
-          <a class="link-underline text-accent-text text-sm mt-2 tap" href={c.orcid}>ORCID ↗</a>
+          <a class="link-underline text-accent-text text-sm mt-2 tap" href={c.orcid}>ORCID<span class="sr-only">: {c.name}</span> ↗</a>
         </div>
       ))}
     </div>

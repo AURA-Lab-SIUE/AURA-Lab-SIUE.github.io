@@ -107,7 +107,7 @@ const byCategory = THEORY_CATEGORIES.map((category) => ({
           Open any star to read it.
         </p>
         <div class="t-sky-tools">
-          <div class="t-progress" data-progress-meter aria-label="Your reading progress">
+          <div class="t-progress" data-progress-meter role="group" aria-label="Your reading progress">
             <span class="t-progress-label" data-progress-label>0 of 0 read</span>
             <span class="t-progress-track"><span class="t-progress-fill" data-progress-fill></span></span>
           </div>
@@ -122,6 +122,7 @@ const byCategory = THEORY_CATEGORIES.map((category) => ({
         <button type="button" class="net-btn" data-net-zoom="in" aria-label="Zoom in">+</button>
         <button type="button" class="net-btn" data-net-zoom="out" aria-label="Zoom out">−</button>
         <button type="button" class="net-btn" data-net-reset>Reset</button>
+        <span class="sr-only" role="status" data-net-status></span>
       </div>
 
       <svg
@@ -153,7 +154,7 @@ const byCategory = THEORY_CATEGORIES.map((category) => ({
 
           {/* cluster labels (click to focus a field) */}
           {clusters.map((c) => (
-            <g class="net-cluster" data-cluster={c.key} data-cx={c.x} data-cy={c.y} tabindex="0" role="button" aria-label={`Zoom to the ${c.short} area`}>
+            <g class="net-cluster" data-cluster={c.key} data-cx={c.x} data-cy={c.y} tabindex="0" role="button" aria-pressed="false" aria-label={`Zoom to the ${c.short} area`}>
               <text class="net-cluster-label" x={c.lx} y={c.ly} text-anchor={c.anchor}>{c.short}</text>
               <text class="net-cluster-count" x={c.lx} y={c.ly + 16} text-anchor={c.anchor}>{c.count} {c.count === 1 ? 'theory' : 'theories'}</text>
             </g>
@@ -178,7 +179,7 @@ const byCategory = THEORY_CATEGORIES.map((category) => ({
       <p class="net-hint" data-net-hint>Drag to pan · scroll to zoom · click a cluster to focus</p>
     </section>
 
-    <div class="t-wrap t-list" aria-label="All theories by area">
+    <div class="t-wrap t-list">
       <div class="t-list-head">
         <h2>All theories by area</h2>
         <p data-global-empty hidden class="t-empty">No theories match that search.</p>
@@ -204,7 +205,7 @@ const byCategory = THEORY_CATEGORIES.map((category) => ({
 
     {/* shadowbox reading modal — populated client-side from the theory's own page */}
     <div class="t-modal" data-modal hidden role="dialog" aria-modal="true" aria-label="Theory reading view">
-      <button type="button" class="t-modal-backdrop" data-modal-close aria-label="Close and return to the map"></button>
+      <button type="button" class="t-modal-backdrop" data-modal-close tabindex="-1" aria-hidden="true"></button>
       <div class="t-modal-panel" data-modal-panel tabindex="-1">
         <div class="t-modal-bar">
           <a class="t-modal-full" data-modal-full target="_self" href="/theories/">View full page ↗</a>
