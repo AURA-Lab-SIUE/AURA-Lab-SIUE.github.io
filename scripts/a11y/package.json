@@ -1,0 +1,10 @@
+{
+  "name": "a11y-check",
+  "private": true,
+  "type": "module",
+  "description": "Accessibility check of a built site, before it is published. See a11y-check.js.",
+  "dependencies": {
+    "axe-core": "4.13.0",
+    "playwright-core": "1.66.1"
+  }
+}

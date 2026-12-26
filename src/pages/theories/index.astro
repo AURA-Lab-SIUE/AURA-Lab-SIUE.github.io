@@ -154,7 +154,7 @@ const byCategory = THEORY_CATEGORIES.map((category) => ({
 
           {/* cluster labels (click to focus a field) */}
           {clusters.map((c) => (
-            <g class="net-cluster" data-cluster={c.key} data-cx={c.x} data-cy={c.y} tabindex="0" role="button" aria-pressed="false" aria-label={`Zoom to the ${c.short} area`}>
+            <g class="net-cluster" data-cluster={c.key} data-cx={c.x} data-cy={c.y} tabindex="0" role="button" aria-pressed="false" aria-label={`${c.short}, ${c.count} ${c.count === 1 ? 'theory' : 'theories'}. Zoom to this area`}>
               <text class="net-cluster-label" x={c.lx} y={c.ly} text-anchor={c.anchor}>{c.short}</text>
               <text class="net-cluster-count" x={c.lx} y={c.ly + 16} text-anchor={c.anchor}>{c.count} {c.count === 1 ? 'theory' : 'theories'}</text>
             </g>

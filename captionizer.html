@@ -108,7 +108,7 @@
             width: 100%;
             height: 140px;
             padding: 15px;
-            border: 2px solid var(--90-grey-color);
+            border: 2px solid #8f8f9d; /* 4.9:1 on the field, 6.0:1 on the page (WCAG 1.4.11) */
             border-radius: 8px;
             font-size: 1rem;
             font-family: var(--body-font);
@@ -248,8 +248,8 @@
                         <textarea id="caption-input" placeholder="Type your caption here..." aria-describedby="platform-tips"></textarea>
                         
                         <div class="button-group">
-                            <button class="btn-custom btn-submit" onclick="saveCaption()" aria-label="Save your caption">Save Caption</button>
-                            <button class="btn-custom btn-refresh" onclick="generateChallenge()" aria-label="Get a new challenge with a different platform and image">Get New Challenge</button>
+                            <button class="btn-custom btn-submit" onclick="saveCaption()">Save Caption</button>
+                            <button class="btn-custom btn-refresh" onclick="generateChallenge()">Get New Challenge</button>
                         </div>
                     </div>
                 </div>
@@ -310,9 +310,9 @@
         };
 
         /**
-         * Generate a new challenge by selecting a random platform and fetching a new image
+         * Generate a new challenge by selecting a random platform and a practice photo
          */
-        async function generateChallenge() {
+        function generateChallenge() {
             document.getElementById('caption-input').value = '';
 
             const platforms = Object.keys(platformData);
@@ -320,7 +320,7 @@
             const platformInfo = platformData[selectedName];
 
             updatePlatformDisplay(selectedName, platformInfo);
-            await fetchAndDisplayImage();
+            showPhoto();
         }
 
         /**
@@ -340,27 +340,87 @@
         }
 
         /**
-         * Fetch a random image and its metadata from Picsum Photos API
+         * The practice photos. Each one has a description of what it shows, so a person who
+         * cannot see the photo can write a caption too (WCAG 1.1.1). A photo picked at random
+         * from the whole service has none. To add one: look at https://picsum.photos/id/NUMBER/800/600
+         * and write what it shows.
          */
-        async function fetchAndDisplayImage() {
-            const randomSeed = Math.floor(Math.random() * 10000);
-            const imageUrl = `https://picsum.photos/seed/${randomSeed}/800/600`;
-            const infoUrl = `https://picsum.photos/seed/${randomSeed}/info`;
+        const photos = [
+            { id: 10, author: "Paul Jarvis", url: "https://unsplash.com/photos/6J--NXulQCs",
+              alt: "A dark evergreen forest in front of a bright blue bay, with low mountains along the horizon." },
+            { id: 24, author: "Alejandro Escamilla", url: "https://unsplash.com/photos/cZhUxIQjILg",
+              alt: "An old book lying open on a wooden table, seen from its lower edge, with yellowed pages." },
+            { id: 42, author: "Luke Chesser", url: "https://unsplash.com/photos/KR2mdHJ5qMg",
+              alt: "A long wooden cafe table with two green cups of coffee and a phone. Two people sit by the window at the far end." },
+            { id: 48, author: "Luke Chesser", url: "https://unsplash.com/photos/1uxV8fAfhVM",
+              alt: "A silver laptop, half open, on a rough wooden table, with a phone beside it and a kitchen wall behind." },
+            { id: 63, author: "Justin Leibow", url: "https://unsplash.com/photos/ZJsseAxEcqM",
+              alt: "A white mug of milky coffee seen from above on a bright red surface, with a long shadow to the right." },
+            { id: 76, author: "Alexander Shustov", url: "https://unsplash.com/photos/OxzhYtL-00Y",
+              alt: "A green bicycle leaning on a weathered wooden shed with a peeling blue door." },
+            { id: 96, author: "Pawel Kadysz", url: "https://unsplash.com/photos/CuFYW1c97w8",
+              alt: "A black game controller on a table in a dark room, its small red light shining on the surface." },
+            { id: 103, author: "Ilham Rahmansyah", url: "https://unsplash.com/photos/DwTZwZYi9Ww",
+              alt: "Two feet in black canvas sneakers stretched out on dry golden grass in a wide park, under a blue sky." },
+            { id: 133, author: "Dietmar Becker", url: "https://unsplash.com/photos/8Zt0xOOK4nI",
+              alt: "Two classic cars parked side by side in front of yellow garage doors. The left one has badly worn paint, and the right one is a shiny brown." },
+            { id: 164, author: "Linh Nguyen", url: "https://unsplash.com/photos/agkblvPff5U",
+              alt: "A canal between old brick buildings in a European town, with small white boats tied along the side." },
+            { id: 180, author: "Galymzhan Abdugalimov", url: "https://unsplash.com/photos/ICW6QYOcdlg",
+              alt: "A laptop on a wooden desk beside an open notebook with sketches, a pen, white earphones, and an old camera." },
+            { id: 192, author: "Adam Przewoski", url: "https://unsplash.com/photos/umchkHwkdyM",
+              alt: "People in silhouette sitting at tables in front of a wall of tall, bright windows, in black and white." },
+            { id: 212, author: "Sylwia Bartyzel", url: "https://unsplash.com/photos/eDDQRAYKo7k",
+              alt: "A narrow city street in hazy morning light, with a row of bike racks and a bicycle with a wicker basket in front." },
+            { id: 225, author: "Vee O", url: "https://unsplash.com/photos/hGO27G5tZJ8",
+              alt: "A round glass teapot half full of pale tea beside a small cup, with yellow flowers behind it." },
+            { id: 237, author: "André Spieker", url: "https://unsplash.com/photos/8wTPqxlnKM4",
+              alt: "A black Labrador puppy sitting on wooden boards and looking up at the camera." },
+            { id: 250, author: "Nicola Perantoni", url: "https://unsplash.com/photos/irUQaBK3ydI",
+              alt: "A vintage film camera resting on piano keys." },
+            { id: 274, author: "Wojtek Witkowski", url: "https://unsplash.com/photos/h7rOzTmGxWE",
+              alt: "Times Square in New York at night, filled with bright billboards and crowds." },
+            { id: 292, author: "Webvilla", url: "https://unsplash.com/photos/hv1MrBzGGNY",
+              alt: "A red onion cut in half on a wooden board, with peppercorns, parsley, and other vegetables around it." },
+            { id: 312, author: "Sonja Langford", url: "https://unsplash.com/photos/RQHzRELE2Ss",
+              alt: "A wooden honey dipper resting on a ceramic jar of dark honey." },
+            { id: 326, author: "Dominik Martin", url: "https://unsplash.com/photos/JYFmYif4n70",
+              alt: "A hand holding a white bowl of clear tea with slices of lemon and ginger, seen from above." },
+            { id: 364, author: "José Martín", url: "https://unsplash.com/photos/Gauk-pFdvKk",
+              alt: "A white passenger jet parked at an airport gate, with a red tow vehicle at its nose." },
+            { id: 365, author: "Carli Jean", url: "https://unsplash.com/photos/15YDf39RIVc",
+              alt: "A steaming cup of tea on a sunlit bed, next to an open book with a pink flower on it." },
+            { id: 367, author: "James Tarbotton", url: "https://unsplash.com/photos/gm18kqu9TxQ",
+              alt: "A person sitting outside on the grass and reading a page of text on an e-reader." },
+            { id: 429, author: "Glen Carrie", url: "https://unsplash.com/photos/FjjUVn_KHLU",
+              alt: "A white cup filled with fresh raspberries on a white saucer." },
+            { id: 431, author: "Carli Jean", url: "https://unsplash.com/photos/UWRqlJcDCXA",
+              alt: "A latte with a leaf drawn in the foam, on a dark wooden counter beside a brass bell and a stack of receipts." },
+            { id: 452, author: "Desi Mendoza", url: "https://unsplash.com/photos/CuSHBGBdXc0",
+              alt: "A concert crowd in silhouette with arms raised toward a stage lit in blue and green." },
+            { id: 488, author: "Monstruo Estudio", url: "https://unsplash.com/photos/lQy6mHZ7fYk",
+              alt: "A brown clay bowl of colorful chopped vegetables on a light wooden board, seen from above." },
+            { id: 490, author: "Todd Quackenbush", url: "https://unsplash.com/photos/x5SRhkFajrA",
+              alt: "A dark wooden table seen from above, with a cutting board, an iron pan, knives, and small dishes of spices." },
+            { id: 513, author: "Jeff Sheldon", url: "https://unsplash.com/photos/4vr9a_sdJ78",
+              alt: "An older man seen from behind, sitting at a cafe table by a large window, with colored lamps hanging above." },
+            { id: 535, author: "Jeff Sheldon", url: "https://unsplash.com/photos/Lj1S1_KD61k",
+              alt: "A clothing rack of T-shirts on wooden hangers, in orange, black, gray, and green." }
+        ];
+        let lastPhoto = null;
 
-            try {
-                const response = await fetch(infoUrl);
-                if (!response.ok) throw new Error('Failed to fetch image metadata');
-                
-                const metadata = await response.json();
-                const image = document.getElementById('challenge-image');
-                image.alt = `Random practice photo by ${metadata.author || 'an unknown photographer'}. The photo service gives no description of what it shows.`;
-                image.src = imageUrl;
-                document.getElementById('author').textContent = metadata.author || 'Unknown';
-                document.getElementById('original-link').href = metadata.url || '#';
-            } catch (error) {
-                console.error('Error fetching image:', error);
-                document.getElementById('author').textContent = 'Picsum Photos';
-            }
+        /**
+         * Show one of the practice photos, never the same one twice in a row
+         */
+        function showPhoto() {
+            const choices = photos.filter(photo => photo !== lastPhoto);
+            const photo = choices[Math.floor(Math.random() * choices.length)];
+            lastPhoto = photo;
+            const image = document.getElementById('challenge-image');
+            image.alt = photo.alt;
+            image.src = `https://picsum.photos/id/${photo.id}/800/600.jpg`;
+            document.getElementById('author').textContent = photo.author;
+            document.getElementById('original-link').href = photo.url;
         }
 
         /**
