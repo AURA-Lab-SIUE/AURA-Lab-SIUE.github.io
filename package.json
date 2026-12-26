@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "validate:theories": "node scripts/validate-theories.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "a11y": "npm ci --prefix scripts/a11y && node scripts/a11y/a11y-check.js"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.0",

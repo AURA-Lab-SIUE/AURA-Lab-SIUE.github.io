@@ -67,7 +67,7 @@ await mkdir(dist, { recursive: true });
 const isSource = (p) => /[\\/]_source([\\/]|$)/.test(p);
 
 // Nor the source of the two apps that are committed with their build: src/index.html there is an empty page.
-const isAppSource = (p) => /[\\/](litmap|methodosync)[\\/](src|scripts)([\\/]|$)/.test(p);
+const isAppSource = (p) => /[\\/](litmap|methodosync)[\\/](src|scripts|node_modules)([\\/]|$)/.test(p);
 
 // Nor the working files HTTrack left beside the student portfolios (cookies, logs, its page cache).
 const isLeftover = (p) => /[\\/](hts-cache|hts-log\.txt|cookies\.txt|[^\\/]+\.whtt)([\\/]|$)/.test(p);

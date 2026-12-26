@@ -1,0 +1,58 @@
+{
+  "dir": "dist",
+  "states": [
+    {
+      "name": "theory open",
+      "page": "theories/",
+      "steps": [
+        {
+          "focus": ".net-node"
+        },
+        {
+          "press": "Enter"
+        }
+      ]
+    },
+    {
+      "name": "menu open on a phone",
+      "page": "index.html",
+      "width": 390,
+      "steps": [
+        {
+          "click": "text=Menu"
+        }
+      ]
+    },
+    {
+      "name": "More menu open",
+      "page": "index.html",
+      "steps": [
+        {
+          "click": "text=More"
+        }
+      ]
+    },
+    {
+      "name": "slide overview open",
+      "page": "fst101/decks/wk8.html",
+      "steps": [
+        {
+          "click": "[data-bespoke-marp-osc=overview]"
+        }
+      ]
+    }
+  ],
+  "skip": [
+    {
+      "path": "sample-portfolios/",
+      "reason": "former students' own work, kept as they made it"
+    }
+  ],
+  "allow": [
+    {
+      "check": "contrast",
+      "match": "4.66:1 #ffffff on #e5182d",
+      "reason": "white on SIUE red passes AA at 4.66:1; the 5:1 floor waits on a decision about the red"
+    }
+  ]
+}
