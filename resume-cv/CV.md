@@ -38,11 +38,11 @@ Independent research and data consulting practice | Remote · Jun 2024 – prese
 
 Applied behavioral research, UX/user research, and data analytics consulting for technology, media, and gaming clients.
 
-Develops a suite of local-first, privacy-preserving research and authoring tools: GearOut runs in production at SIUE, TASS and Lector are in closed beta, and the others are in development. All processing runs on the user's machine; no cloud dependency, no per-token metering.
+Develops a suite of local-first, privacy-preserving research and authoring tools: GearOut runs in production at SIUE, Ibis is in closed beta, and the others are in development. All processing runs on the user's machine; no cloud dependency, no per-token metering.
 
 - **TASS** (Text Analysis & Sentiment System): dictionary-based text analysis on open, citable dictionaries, with statistical group comparisons and APA-cited exports. Open-core: the Community Edition engine, CLI, and MCP server are Apache-2.0 (github.com/SIM-DAD/tass); the no-code Windows desktop application is commercial. usetass.app
 - **GearOut**: equipment reservation and checkout platform for universities; Next.js / TypeScript / PostgreSQL production web application, deployed at SIUE as *MassComm Checkout*. Sole developer.
-- **Ibis**: fully offline audio transcription for Windows. useibis.app
+- **Ibis**: fully offline audio transcription for Windows and macOS. useibis.app
 - **Lector**: authoring environment with integrated text-to-speech. uselector.app
 - **Orator**: converts documents into locally voiced narrated video. useorator.app
 - **Resero**: the workbench that houses the suite. useresero.app
@@ -72,9 +72,9 @@ Brigham Young University – Idaho
 
 ## Publications
 
-Leith, A. P., Lim, C., Foxman, M., Beyea, D., & Jeong, D. (2025). Stress and coping in VRChat: A mixed-method case study of the use of VRChat as a coping tool during the COVID-19 pandemic. *Computers in Human Behavior Reports, 20*(100843). https://doi.org/10.1016/j.chbr.2025.100843
+Leith, A. P., Lim, C., Foxman, M., Beyea, D., & Jeong, D. (2025). Stress and coping in VRChat: A mixed-method case study of the use of VRChat as a coping tool during the COVID-19 pandemic. *Computers in Human Behavior Reports, 20*, 100843. https://doi.org/10.1016/j.chbr.2025.100843
 
-Bouzek, D., Foxman, M., Lim, C., & Leith, A. P. (2025). Balancing fun and professionalism in game development: the dark and light side of play in virtual meetings. *Frontiers in Communication, 10*. https://doi.org/10.3389/fcomm.2025.1609776
+Bouzek, D., Foxman, M., Lim, C., & Leith, A. P. (2025). Balancing fun and professionalism in game development: The dark and light side of play in virtual meetings. *Frontiers in Communication, 10*, 1609776. https://doi.org/10.3389/fcomm.2025.1609776
 
 Ratan, R. A., Lin, Q., Lim, C., Park, R., Lover, A., Han, E., Jang, D., Leith, A. P., & Bailenson, J. N. (2025). Time matters in VR: Students benefit from longer VR class duration, but certain outcomes decline after 45 minutes, with large individual variance. *Computers & Education, 235*, 105328. https://doi.org/10.1016/j.compedu.2025.105328
 
@@ -82,7 +82,7 @@ Lim, C., Leith, A. P., Ratan, R., Foxman, M., & Bouzek, D. (2025). Meeting needs
 
 Lim, C., Ratan, R., Foxman, M., Beyea, D., Jeong, D., & Leith, A. P. (2025). Examining attitudes about the virtual workplace: Associations between Zoom fatigue, impression management, and virtual meeting adoption intent. *PLOS One, 20*(2), e0312354. https://doi.org/10.1371/journal.pone.0312354
 
-Beyea, D., Lim, C., Lover, A., Foxman, M., Ratan, R., & Leith, A. P. (2025). Zoom fatigue in review: A meta-analytical examination of videoconferencing fatigue's antecedents. *Computers in Human Behavior Reports, 17*(100571). https://doi.org/10.1016/j.chbr.2024.100571
+Beyea, D., Lim, C., Lover, A., Foxman, M., Ratan, R., & Leith, A. P. (2025). Zoom fatigue in review: A meta-analytical examination of videoconferencing fatigue's antecedents. *Computers in Human Behavior Reports, 17*, 100571. https://doi.org/10.1016/j.chbr.2024.100571
 
 Foxman, M., Beyea, D., Leith, A. P., Ratan, R. A., Chen, V. H. H., & Klebig, B. (2022). Beyond genre: Classifying virtual reality experiences. *IEEE Transactions on Games, 14*(3), 466–477. https://doi.org/10.1109/TG.2021.3119521
 
@@ -90,11 +90,11 @@ Leith, A. P., & Gheen, E. (2022). Twitch in the time of quarantine: The role of 
 
 Leith, A. P. (2021). Parasocial cues: The ubiquity of parasocial relationships on Twitch. *Communication Monographs, 88*(1), 111–129. https://doi.org/10.1080/03637751.2020.1868544
 
-Ratan, R. A., Fordham, J., Leith, A. P., & Williams, D. (2019). Women keep it real: Avatar gender choice in League of Legends. *Cyberpsychology, Behavior, and Social Networking, 22*, 254–257. https://doi.org/10.1089/cyber.2018.0302
+Ratan, R. A., Fordham, J., Leith, A. P., & Williams, D. (2019). Women keep it real: Avatar gender choice in League of Legends. *Cyberpsychology, Behavior, and Social Networking, 22*(4), 254–257. https://doi.org/10.1089/cyber.2018.0302
 
 DeGroot, J. M., & Leith, A. P. (2018). R.I.P. Kutner: Parasocial grief following the death of a television character. *OMEGA - Journal of Death and Dying, 77*(3), 199–216. https://doi.org/10.1177/0030222815600450
 
-Leith, A. P., Ratan, R. A., & Wohn, D. Y. (2016). The (de-)evolution of evolution games: A content analysis of the representation of evolution through natural selection in digital games. *Journal of Science Education and Technology, 25*, 655–664. https://doi.org/10.1007/s10956-016-9620-x
+Leith, A. P., Ratan, R. A., & Wohn, D. Y. (2016). The (de-)evolution of evolution games: A content analysis of the representation of evolution through natural selection in digital games. *Journal of Science Education and Technology, 25*(4), 655–664. https://doi.org/10.1007/s10956-016-9620-x
 
 ### Editorials
 
@@ -168,14 +168,14 @@ Cross-unit mentoring at SIUE spanning Mass Communications, Applied Communication
 
 ### Senior Assignment Supervision
 
-- Thomas Yancey, Integrative Studies. *Thomas Yancey Website Portfolio.* Sep 2021 – Feb 2021.
+- Thomas Yancey, Integrative Studies. *Thomas Yancey Website Portfolio.* Sep 2021 – Feb 2022.
 - Stephanie Schrage, Integrative Studies. Jan – May 2020.
 
 ---
 
 ## Intellectual Property & Technology Transfer (SIUE)
 
-**GearOut** (formerly Control Room / The Cage). Equipment reservation and checkout platform for universities; deployed at SIUE as "MassComm Checkout." 155 files, 21.5K LoC, 57 API routes, 21 models. Sole developer (300+ hours). Disclosed via SIU System OTMIR (Office of Technology Management & Industry Relations); SIUE retains the IP. Licensed to SIM-DAD LLC through OTMIR, September 2026. Repository private.
+**GearOut** (formerly Control Room / The Cage). Equipment reservation and checkout platform for universities; deployed at SIUE as "MassComm Checkout." Sole developer (300+ hours). Disclosed via SIU System OTMIR (Office of Technology Management & Industry Relations); SIUE retains the IP. Licensed to SIM-DAD LLC through OTMIR, September 2026. Repository private.
 
 ---
 
@@ -226,11 +226,11 @@ Leith, A. P. (2024). *Quantitative research in mass communications: R and RStudi
 
 ### Book Chapters
 
-Fordham, J., Leith, A. P., & Ratan. R. A. (2017). League of Legends: Summoning a league of their own. In J. Banks, R. Mejia, & A. Adams (Eds.), *100 greatest video game franchises* (pp. 102–104). Rowman & Littlefield.
+Fordham, J., Leith, A. P., & Ratan, R. A. (2017). League of Legends: Summoning a league of their own. In R. Mejia, J. Banks, & A. Adams (Eds.), *100 greatest video game franchises* (pp. 102–104). Rowman & Littlefield.
 
-Leith, A. P., & Fordham, J. (2017). Assassin's Creed: Leap of faith through historiophoty. In J. Banks, R. Mejia, & A. Adams (Eds.), *100 greatest video game franchises* (pp. 11–12). Rowman & Littlefield.
+Leith, A. P., & Fordham, J. (2017). Assassin's Creed: Leap of faith through historiophoty. In R. Mejia, J. Banks, & A. Adams (Eds.), *100 greatest video game franchises* (pp. 11–12). Rowman & Littlefield.
 
-Leith, A. P., & Ratan, R. A. (2017). Super Smash Bros.: Fight with the one that brung ya. In J. Banks, R. Mejia, & A. Adams (Eds.), *100 greatest video game franchises* (pp. 178–180). Rowman & Littlefield.
+Leith, A. P., & Ratan, R. A. (2017). Super Smash Bros.: Fight with the one that brung ya. In R. Mejia, J. Banks, & A. Adams (Eds.), *100 greatest video game franchises* (pp. 178–180). Rowman & Littlefield.
 
 ---
 
@@ -240,17 +240,17 @@ Lim, C., Beyea, D., Leith, A. P., Foxman, M., Klebig, B., & Ratan, R. (2025, Jan
 
 Milik, O., Jang, D., Foxman, M., Klebig, B., Beyea, D., Leith, A. P., & Ratan, R. (2024, November). Focusing on virtual groups: A method for focus group interviews in XR/VR group settings. *AoIR Selected Papers of Internet Research, 2024.* https://doi.org/10.5210/spir.v2024i0.14002
 
-Milik, O., Foxman, M., Jang, D., Lin, Q., Waier, J., Zheng, A., Bouzek, D., Klebig, B., Leith, A. P., Beyea, D., & Ratan, R. A. (2024, October). Beyond Meet Space: Running a focus group study in VR. *Proceedings of Meaningful Play 2024.* Pittsburgh, PA.
+Milik, O., Foxman, M., Jang, D., Lin, Q., Waier, J., Zheng, A., Bouzek, D., Klebig, B., Leith, A. P., Beyea, D., & Ratan, R. A. (2024, October). Beyond Meet Space: Running a focus group study in VR. *Proceedings of Meaningful Play 2024.* Pittsburgh, PA. https://doi.org/10.17613/3x1p8-56929
 
-Key, L., Saqib, B., McDonald, W., Zheng, A., Lerner, K., Lover, A., Winn, B., Leith, A. P., Foxman, M., & Ratan, R. A. (2024, October). Designing a nondisruptive game mechanic for meetings in virtual reality. *Proceedings of Meaningful Play 2024.* Pittsburgh, PA.
+Key, L., Saqib, B., McDonald, W., Zheng, A., Lerner, K., Lover, A., Winn, B., Leith, A. P., Foxman, M., & Ratan, R. A. (2024, October). Designing a nondisruptive game mechanic for meetings in virtual reality. *Proceedings of Meaningful Play 2024.* Pittsburgh, PA. https://doi.org/10.17613/3x1p8-56929
 
 Foxman, M., Bouzek, D., Lim, C., Ratan, R., Klebig, B., Leith, A. P., & Beyea, D. (2024, July). Making a virtual playground: Values-based game design in meeting platforms. *DiGRA 2024 Conference: Playgrounds.* https://doi.org/10.26503/dl.v2024i2.2299
 
 Lim, C., Foxman, M., Leith, A. P., Meshi, D., & Ratan, R. (2024, July). Wanting playfulness to counter fatigue from virtual meetings: Associations with social interaction anxiety and workaholism. *DiGRA 2024 Conference: Playgrounds.* https://doi.org/10.26503/dl.v2024i2.2267
 
-Foxman, M., Bouzek, D., Ratan, R. A., & Leith, A. (2023, June). Virtually Limited: Boundaries of Play in Virtual Reality Production. *DiGRA 2023 Conference: Limits and Margins of Games.* https://doi.org/10.26503/dl.v2023i2.1979
+Foxman, M., Bouzek, D., Ratan, R. A., & Leith, A. P. (2023, June). Virtually Limited: Boundaries of Play in Virtual Reality Production. *DiGRA 2023 Conference: Limits and Margins of Games.* https://doi.org/10.26503/dl.v2023i2.1979
 
-Leith, A., Foxman, M., Onuche, M., Ratan, R., & Lim, C. (2023, June). Mixed Feelings and Realities: Joyful to Nauseating Sentiments about VR on Twitter. *DiGRA 2023 Conference: Limits and Margins of Games.* https://doi.org/10.26503/dl.v2023i2.2105
+Leith, A. P., Foxman, M., Onuche, M., Ratan, R., & Lim, C. (2023, June). Mixed Feelings and Realities: Joyful to Nauseating Sentiments about VR on Twitter. *DiGRA 2023 Conference: Limits and Margins of Games.* https://doi.org/10.26503/dl.v2023i2.2105
 
 Foxman, M., Leith, A. P., Beyea, D., Klebig, B., Chen, V. H. H., & Ratan, R. (2020, November). Virtual reality genres: Comparing preferences in immersive experiences and games. *CHI PLAY '20: Extended Abstracts* (pp. 237–241). ACM. https://doi.org/10.1145/3383668.3419881
 
@@ -286,7 +286,7 @@ Leith, A. P., & Baker, S. (2020, November). Cmonbruh, trihard: Using machine-lea
 
 Leith, A. P. (2020, May). Communicating closeness: Verbal immediacy as a predictor of parasocial relationships on Twitch. *ICA 70th Annual Conference.*
 
-Leith, A. P. (2019, August). The affective messaging of gameplay livestream viewers. *Digital Games and Research Association Conference.* Kyoto, Japan.
+Leith, A. P. (2019, August). The affective messaging of gameplay livestream viewers. *Digital Games Research Association Conference.* Kyoto, Japan.
 
 Leith, A. P., Ratan, R. A., & Wohn, D. Y. (2013, June). The (de-)evolution of evolution games. *ICA 63rd Annual Conference.*
 
@@ -312,11 +312,15 @@ DeGroot, J. M., & Leith, A. P. (2011, November). R.I.P. Kutner: Parasocial relat
 
 ### Teaching Assistant: Michigan State University
 
-COM 803: Intro to Quantitative Research Methods (Fall 2011) · TC 401: Social Media in Society (Fall 2013) · TC 401: Science Fiction, Communication, and Technology (Spring–Fall 2013) · MI 201: Introduction to Media and Information Technologies and Industries (Spring–Fall 2016) · MI 101: Understanding Media (Spring 2015 – Spring 2017)
+COM 803: Intro to Quantitative Research Methods (Fall 2012) · TC 401: Social Media in Society (Fall 2013) · TC 401: Science Fiction, Communication, and Technology (Spring–Fall 2013) · MI 201: Introduction to Media and Information Technologies and Industries (Spring–Fall 2016) · MI 101: Understanding Media (Spring 2015 – Spring 2017)
 
 ### Adjunct Instructor
 
-McKendree University: JRN 372: Web and Print Publication Design (Spring 2012) · St. Louis College of Pharmacy: EN 3100: Professional Communication (Fall 2011 – Spring 2012) · SIUE: SPC 105: Public Speaking (Fall 2011), SPC 103: Interpersonal Communication (Fall 2010 – Fall 2011)
+McKendree University: JRN 372: Web and Print Publication Design (Spring 2012) · St. Louis College of Pharmacy: EN 3100: Professional Communication (Fall 2011 – Spring 2012) · SIUE: SPC 105: Public Speaking (Fall 2011), SPC 103: Interpersonal Communication (Fall 2011)
+
+### Graduate Assistant: Southern Illinois University Edwardsville
+
+SPC 103: Interpersonal Communication (Fall 2010, Spring 2011)
 
 ---
 
@@ -366,7 +370,7 @@ Both arising from the Meaningful XR conference; each is a single special issue /
 
 ### Peer Review: Journals
 
-Behaviour & Information Technology · British Journal of Criminology · Communication and Sports · Communication Monographs · Computers & Education · Cyberpsychology, Behavior, and Social Networking · Death & Dying · Games & Culture · Information & Management · International Journal of Communication · Journal of Communication Technology · Journal of Gaming & Virtual Worlds · Mass Communication & Society · Media Psychology · Psychology of Popular Media · Technology, Mind, & Behavior
+Behaviour & Information Technology · British Journal of Criminology · Communication & Sport · Communication Monographs · Computers & Education · Cyberpsychology, Behavior, and Social Networking · Games & Culture · Information & Management · International Journal of Communication · Journal of Communication Technology · Journal of Gaming & Virtual Worlds · Mass Communication & Society · Media Psychology · OMEGA - Journal of Death and Dying · Psychology of Popular Media · Technology, Mind, & Behavior
 
 ### Peer Review: Conferences
 
